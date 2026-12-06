@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lee Sinho | Local Shop Web Demos &amp; Media Kit</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #1f2421;
+      --muted: #5c635e;
+      --line: #e6e1d8;
+      --accent: #2c5e4f;
+      --accent-soft: #eef5f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .banner {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .banner p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    h2 {
+      margin: 30px 0 14px;
+      font-size: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+    .card h3 {
+      margin: 2px 0 0;
+      font-size: 16px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .link {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .link:hover { text-decoration: underline; }
+    footer {
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="avatar" src="./brand_kit/avatar_leesinho_512.png" alt="Lee Sinho desk" />
+      <div>
+        <h1>Lee Sinho</h1>
+        <p class="lead">Fast single-page sites for local businesses, clean spreadsheets, and practical AI workflow teardowns.</p>
+      </div>
+    </header>
+
+    <section class="banner">
+      <div>
+        <strong>AI Creator Media Kit &amp; Demo Packages</strong>
+        <p>Rates, turnaround, and recent product walkthrough samples for software teams.</p>
+      </div>
+      <a class="btn" href="./ai_creator_mediakit.html">View Media Kit</a>
+    </section>
+
+    <h2>Local Business Demo Sites (15)</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="meta">Demo 01 · College St, Toronto</div>
+        <h3>Aroma Spa and Nail Salon</h3>
+        <p>Aroma Spa and Nail Salon at 605 College Street, Toronto. Manicures, gel nails, spa pedicures, and waxing. Call +1-647-350-9299.</p>
+        <a class="link" href="./demos/01_aroma_spa_nail_salon_toronto.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 02 · Flushing, NY</div>
+        <h3>Kyaw &amp; Tan Dental PC</h3>
+        <p>Kyaw and Tan Dental PC at 42-60 Main St, Suite 2J, Flushing, NY 11355. Family and restorative dentistry by Dr. Maung M. Kyaw and Dr. Yin Yin Tan. Call (718) 461-4678.</p>
+        <a class="link" href="./demos/02_kyaw_tan_dental_flushing.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 03 · Plumbing &amp; Heating, Toronto</div>
+        <h3>Prime Mechanical Co.</h3>
+        <p>Prime Mechanical Co. at 938 Queen Street East, Toronto, ON M4M 1J7. Local plumbing, water heater service, and heating repair in Leslieville and East Toronto. Call (416) 466-6923.</p>
+        <a class="link" href="./demos/03_prime_mechanical_toronto.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 04 · South Indian Street Food, Shoreditch London</div>
+        <h3>Calm Indian Cow</h3>
+        <p>Calm Indian Cow at 40 Clifton Street, London EC2A 4DX. Weekday South Indian street food lunches and private event catering in Shoreditch. Call +44 7711 888810.</p>
+        <a class="link" href="./demos/04_calm_indian_cow_london.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 05 · North Lamar, Austin TX</div>
+        <h3>LJ Barber Shop</h3>
+        <p>LJ Barber Shop at 7601 North Lamar Boulevard, Ste H, Austin, TX 78752. Haircuts, fades, beard trims, and lineups Tuesday through Saturday. Call (512) 680-9870.</p>
+        <a class="link" href="./demos/05_lj_barber_shop_austin.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 06 · 635 Bloor St W, Toronto</div>
+        <h3>Maya Hair Salon</h3>
+        <p>Maya Hair Salon at 635 Bloor Street West, Toronto, ON M6G 1K8. Haircuts, coloring, perms, and styling in Koreatown &amp; Bloorcourt. Walk-ins welcome. Call (416) 588-1480.</p>
+        <a class="link" href="./demos/06_maya_hair_salon_toronto.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 07 · Belltown, Seattle WA</div>
+        <h3>Perfection Nails Salon</h3>
+        <p>Perfection Nails Salon at 2133 5th Avenue, Suite B, Seattle, WA 98121. Gel manicures, dip powder, acrylic sets, and spa pedicures in Belltown. Call (206) 441-5881.</p>
+        <a class="link" href="./demos/07_perfection_nails_seattle.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 08 · Logan Square, Chicago IL</div>
+        <h3>Taqueria Moran</h3>
+        <p>Taqueria Moran at 2226 North California Avenue, Chicago, IL 60647. Tacos, burritos, quesadillas, and Mexican breakfast by the California Blue Line. Call (773) 235-2663.</p>
+        <a class="link" href="./demos/08_taqueria_moran_chicago.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 09 · Beacon Hill, Seattle WA</div>
+        <h3>Saigon Barber &amp; Beauty Shop</h3>
+        <p>Saigon Barber and Beauty Shop at 4856 Beacon Avenue South, Seattle, WA 98108. Neighborhood haircuts, trims, and styling in Beacon Hill. Call (206) 760-0697.</p>
+        <a class="link" href="./demos/09_saigon_barber_seattle.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 10 · Ottawa, ON</div>
+        <h3>J.I. Plumbing &amp; Heating Ltd.</h3>
+        <p>J.I. Plumbing and Heating Ltd. at 1566 Laperriere Avenue, Ottawa, ON K1Z 7T2. Plumbing, piping, and heating contractor in West Ottawa. Call (613) 722-8638.</p>
+        <a class="link" href="./demos/10_ji_plumbing_ottawa.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 11 · Old Ottawa South, ON</div>
+        <h3>Sunnyside Barber Shop</h3>
+        <p>Sunnyside Barber Shop at 1096 Bank Street, Old Ottawa South, Ottawa, ON K1S 0R4. Classic haircuts, fades, beard trims, and hot shaves. Call (613) 523-1110.</p>
+        <a class="link" href="./demos/11_sunnyside_barber_ottawa.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 12 · Ancoats, Manchester M4</div>
+        <h3>New Cross Dental Surgery</h3>
+        <p>New Cross Dental Surgery at 50-52 Oldham Road, Ancoats, Manchester M4 5EE. General and NHS dental care by Dr. Sean Hasnain. Call 0161 236 0458.</p>
+        <a class="link" href="./demos/12_new_cross_dental_manchester.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 13 · Great Ducie St, Manchester M3</div>
+        <h3>Happy Valley Cafe</h3>
+        <p>Happy Valley Hong Kong Style Cafe at Unit 4, 153 Great Ducie Street, Manchester M3 1FB. Cha chaan teng rice plates, noodle soups, buns, and milk tea daily. Call 0161 312 2674.</p>
+        <a class="link" href="./demos/13_happy_valley_cafe_manchester.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 14 · Oxford St, Bulimba Brisbane</div>
+        <h3>Mayfair Nails</h3>
+        <p>Mayfair Nails at Shop 5-6, 151-155 Oxford Street, Bulimba QLD 4171. Manicures, SNS dipping powder, acrylics, gel extensions, and spa pedicures seven days. Call (07) 3399 9393.</p>
+        <a class="link" href="./demos/14_mayfair_nails_brisbane.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Demo 15 · Windsor, Brisbane QLD</div>
+        <h3>Narei Sushi</h3>
+        <p>Narei Sushi at 142 Newmarket Road, Unit 204, Windsor QLD 4030. Fresh sushi rolls, teriyaki bento boxes, udon, and rice bowls for dine-in or takeaway. Call 0422 567 982.</p>
+        <a class="link" href="./demos/15_narei_sushi_brisbane.html">Open live preview</a>
+      </article>
+    </div>
+
+    <footer>
+      Built by Lee Sinho · Contact: <a href="mailto:leesinho52@gmail.com">leesinho52@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lee Sinho | Indie Builder &amp; AI Workflow Teardowns</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #1f2421;
+      --muted: #5c635e;
+      --line: #e6e1d8;
+      --accent: #2c5e4f;
+      --accent-soft: #eef5f2;
+      --warm: #b86b35;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+      background: #ece7df;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    section {
+      margin-top: 32px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0 0 12px; color: #2d332f; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .price {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .samples {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .samples li {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .samples strong { font-size: 15px; }
+    .samples span { font-size: 13px; color: var(--muted); display: block; }
+    .pill {
+      font-size: 12px;
+      color: var(--warm);
+      border: 1px solid #ead8c9;
+      background: #fdf7f2;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .contact {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="avatar" src="./brand_kit/avatar_leesinho_512.png" alt="Lee Sinho workspace" />
+      <div>
+        <h1>Lee Sinho</h1>
+        <p class="tagline">Indie builder testing AI tools and Web3 apps on real client workflows. Short video demos, honest teardowns, and tutorials.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>What I produce for software teams</h2>
+      <p>Most product launches lose signups because landing pages explain features instead of showing a real task from start to finish. I take your tool, run it through an actual workflow (building a site, cleaning data, automating outreach, or moving funds), and publish a clear breakdown your target users can copy in under two minutes.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="price">$200 to $350 / video</span>
+          <h3>Short Demo Video (60 to 90s)</h3>
+          <p>Vertical 1080x1920 screen walkthrough with English voiceover, clean captions, and a real before/after task. Delivered with raw MP4 rights for your own ads or socials.</p>
+        </div>
+        <div class="card">
+          <span class="price">$150 to $250 / bundle</span>
+          <h3>Written Teardown + X Thread</h3>
+          <p>Step-by-step Google Doc or blog guide paired with a plain-English X thread and custom comparison graphics showing exact clicks and timing.</p>
+        </div>
+        <div class="card">
+          <span class="price">Hybrid + 20% to 40% rev-share</span>
+          <h3>Creator Affiliate Partnership</h3>
+          <p>Lower upfront booking paired with a 12-month recurring affiliate link (PartnerStack, Rewardful, or Tolt) so incentives stay aligned on paying users.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Recent work samples</h2>
+      <ul class="samples">
+        <li>
+          <div>
+            <strong>TokenPocket Multi-Chain Transfer Walkthrough</strong>
+            <span>78-second vertical explainer + public step-by-step transfer guide</span>
+          </div>
+          <span class="pill">Video + Guide</span>
+        </li>
+        <li>
+          <div>
+            <strong>Raenest Global Multi-Currency Workflow</strong>
+            <span>83-second freelancer payout breakdown + fee comparison diagrams</span>
+          </div>
+          <span class="pill">Fintech Explainer</span>
+        </li>
+        <li>
+          <div>
+            <strong>Small Business Web &amp; Spreadsheet Automation Kit</strong>
+            <span>334-formula KPI tracker + mobile-ready local business sites</span>
+          </div>
+          <span class="pill">Client Builds</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Book a test or send affiliate details</h2>
+      <div class="contact">
+        <div>
+          <strong>Fastest way to reach me</strong>
+          <p style="margin:4px 0 0;font-size:14px;color:var(--muted);">Email your product URL, target use case, and whether you run PartnerStack, Rewardful, or direct invoicing.</p>
+        </div>
+        <a class="btn" href="mailto:leesinho52@gmail.com?subject=Product%20Demo%20%2F%20Creator%20Partnership">leesinho52@gmail.com</a>
+      </div>
+    </section>
+
+    <footer>
+      Lee Sinho · Invoices via PayPal, Wise, or USDC. Turnaround is 48 to 72 hours after sandbox access.
+    </footer>
+  </div>
+</body>
+</html>
