@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aroma Spa and Nail Salon | College St, Toronto</title>
+  <meta name="description" content="Aroma Spa and Nail Salon at 605 College Street, Toronto. Manicures, gel nails, spa pedicures, and waxing. Call +1-647-350-9299.">
+  <style>
+    :root {
+      --bg: #faf6f2;
+      --surface: #ffffff;
+      --surface-soft: #f3ebe4;
+      --ink: #2b2123;
+      --muted: #6e5b5f;
+      --accent: #8c4a54;
+      --accent-dark: #6c353d;
+      --border: #e7dad2;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 76px;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand { font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--accent-dark); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.94rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--accent); color: var(--accent-dark); }
+    .btn-outline:hover { background: var(--surface-soft); }
+
+    /* Hero */
+    .hero { padding: 56px 0 48px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: 1.06rem; max-width: 540px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(43, 33, 35, 0.05);
+    }
+    .info-row { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .info-val { font-weight: 600; margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head { margin-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    .section-head h2 { font-size: 1.85rem; }
+    .section-head p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Filter Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .service-card h3 { font-size: 1.08rem; margin-bottom: 4px; font-family: inherit; font-weight: 600; }
+    .service-card p { font-size: 0.88rem; color: var(--muted); }
+    .price { font-weight: 700; color: var(--accent-dark); white-space: nowrap; font-size: 1rem; }
+
+    /* Hours & Map */
+    .two-col { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; align-items: stretch; }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .hours-table td { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.94rem; }
+    .hours-table td:last-child { text-align: right; font-weight: 600; }
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-frame { width: 100%; height: 320px; border: 0; display: block; }
+    .map-footer {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .mobile-call-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 50;
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-call-bar { display: flex; }
+      .mobile-call-bar .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">Aroma Spa &amp; Nail Salon</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services">Services</a>
+        <a href="#hours">Hours</a>
+        <a href="#location">Location</a>
+      </nav>
+      <a href="tel:+16473509299" class="btn btn-primary">Call (647) 350-9299</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Little Italy &amp; College St, Toronto</span>
+          <h1>Clean nails, quiet care, and unhurried spa pedicures.</h1>
+          <p>Walk in or call ahead at 605 College Street. We keep our tools sanitized, take our time on cuticle work, and offer shellac, bio-gel, and relaxing foot care seven days a week.</p>
+          <div class="hero-actions">
+            <a href="tel:+16473509299" class="btn btn-primary">Call to Book: (647) 350-9299</a>
+            <a href="#location" class="btn btn-outline">Directions &amp; Hours</a>
+          </div>
+        </div>
+
+        <aside class="info-card" aria-label="Salon Quick Info">
+          <div class="info-row">
+            <div class="info-label">Address</div>
+            <div class="info-val">605 College Street, Toronto, ON M6G 1B5</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Phone</div>
+            <div class="info-val"><a href="tel:+16473509299">+1 (647) 350-9299</a></div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Hours</div>
+            <div class="info-val">Mon - Sat: 10:00 AM - 8:00 PM<br>Sunday: 11:00 AM - 7:00 PM</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Services &amp; Menu</h2>
+            <p>Sample menu pricing in CAD. Call for group bookings or custom nail art.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Service Categories">
+          <button class="tab-btn active" data-cat="all" type="button">All Services</button>
+          <button class="tab-btn" data-cat="nails" type="button">Manicures &amp; Gel</button>
+          <button class="tab-btn" data-cat="pedi" type="button">Spa Pedicures</button>
+          <button class="tab-btn" data-cat="wax" type="button">Waxing &amp; Add-Ons</button>
+        </div>
+
+        <div class="menu-grid" id="serviceGrid">
+          <article class="service-card" data-cat="nails">
+            <div>
+              <h3>Classic Manicure</h3>
+              <p>Nail shaping, cuticle care, hand massage, and regular polish.</p>
+            </div>
+            <span class="price">$28</span>
+          </article>
+          <article class="service-card" data-cat="nails">
+            <div>
+              <h3>Shellac / Gel Manicure</h3>
+              <p>Long-wear UV gel color with gentle removal and cuticle tidy.</p>
+            </div>
+            <span class="price">$42</span>
+          </article>
+          <article class="service-card" data-cat="nails">
+            <div>
+              <h3>Bio-Gel Full Set</h3>
+              <p>Lightweight sculpted extensions or natural nail overlay.</p>
+            </div>
+            <span class="price">$65</span>
+          </article>
+          <article class="service-card" data-cat="pedi">
+            <div>
+              <h3>Classic Spa Pedicure</h3>
+              <p>Warm soak, heel buff, nail tidy, massage, and polish.</p>
+            </div>
+            <span class="price">$40</span>
+          </article>
+          <article class="service-card" data-cat="pedi">
+            <div>
+              <h3>Aroma Hot Stone Pedicure</h3>
+              <p>Sugar scrub, hydrating mask, warm stones, and extended foot massage.</p>
+            </div>
+            <span class="price">$58</span>
+          </article>
+          <article class="service-card" data-cat="pedi">
+            <div>
+              <h3>Shellac Mani &amp; Pedi Combo</h3>
+              <p>Full gel manicure paired with a classic relaxing pedicure.</p>
+            </div>
+            <span class="price">$78</span>
+          </article>
+          <article class="service-card" data-cat="wax">
+            <div>
+              <h3>Eyebrow Shaping</h3>
+              <p>Clean, natural arch shaping with sensitive-skin wax.</p>
+            </div>
+            <span class="price">$16</span>
+          </article>
+          <article class="service-card" data-cat="wax">
+            <div>
+              <h3>Gel Removal &amp; Nail Strengthener</h3>
+              <p>Safe soak-off removal followed by nourishing cuticle oil.</p>
+            </div>
+            <span class="price">$15</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <div class="container two-col" id="location">
+        <div class="info-card">
+          <h2>Opening Hours</h2>
+          <p style="color: var(--muted); font-size: 0.92rem; margin-top: 4px;">Walk-ins welcome. Calling ahead helps us hold your preferred time.</p>
+          <table class="hours-table" aria-label="Opening Hours">
+            <tr><td>Monday</td><td>10:00 AM - 8:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>10:00 AM - 8:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>10:00 AM - 8:00 PM</td></tr>
+            <tr><td>Thursday</td><td>10:00 AM - 8:00 PM</td></tr>
+            <tr><td>Friday</td><td>10:00 AM - 8:00 PM</td></tr>
+            <tr><td>Saturday</td><td>10:00 AM - 8:00 PM</td></tr>
+            <tr><td>Sunday</td><td>11:00 AM - 7:00 PM</td></tr>
+          </table>
+          <div style="margin-top: 20px;">
+            <a href="tel:+16473509299" class="btn btn-primary" style="width: 100%;">Call +1 (647) 350-9299</a>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <iframe
+            class="map-frame"
+            title="Map showing Aroma Spa and Nail Salon at 605 College Street, Toronto"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-79.4183%2C43.6525%2C-79.4103%2C43.6575&layer=mapnik&marker=43.6550204%2C-79.4142827">
+          </iframe>
+          <div class="map-footer">
+            <span><strong>605 College Street</strong>, Toronto, ON M6G 1B5</span>
+            <a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=605+College+Street+Toronto+ON+M6G+1B5">Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Aroma Spa and Nail Salon &middot; 605 College Street, Toronto, ON M6G 1B5 &middot; (647) 350-9299
+    </div>
+  </footer>
+
+  <div class="mobile-call-bar">
+    <a href="tel:+16473509299" class="btn btn-primary">Call Now</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=605+College+Street+Toronto+ON+M6G+1B5" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Directions</a>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.service-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        cards.forEach((card) => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

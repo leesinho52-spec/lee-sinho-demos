@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Cross Dental Surgery | Ancoats, Manchester M4</title>
+  <meta name="description" content="New Cross Dental Surgery at 50-52 Oldham Road, Ancoats, Manchester M4 5EE. General and NHS dental care by Dr. Sean Hasnain. Call 0161 236 0458.">
+  <style>
+    :root {
+      --bg: #f5f9fb;
+      --surface: #ffffff;
+      --ink: #0f2537;
+      --muted: #4b6577;
+      --teal: #0b5d7a;
+      --teal-dark: #07445a;
+      --soft: #e4f2f7;
+      --border: #d5e5ed;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 78px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand { font-weight: 700; font-size: 1.12rem; color: var(--teal); }
+    .brand span { display: block; font-size: 0.76rem; font-weight: 500; color: var(--muted); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--teal); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-outline { border: 1.5px solid var(--teal); color: var(--teal); background: #fff; }
+    .btn-outline:hover { background: var(--soft); }
+
+    .hero { padding: 50px 0 40px; }
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--soft);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.85rem, 3.6vw, 2.65rem); line-height: 1.18; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .contact-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .contact-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .contact-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-item small { display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .contact-item strong { font-size: 0.95rem; }
+
+    section { padding: 44px 0; }
+    h2 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card h3 { font-size: 1.06rem; margin-bottom: 6px; color: var(--teal); }
+    .card p { font-size: 0.91rem; color: var(--muted); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; }
+    .hours-list { list-style: none; margin-top: 12px; }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .hours-list li:last-child { border-bottom: none; }
+
+    .map-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-wrap iframe { width: 100%; height: 315px; border: 0; display: block; }
+    .map-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    @media (max-width: 820px) {
+      .hero-box, .two-col { grid-template-columns: 1fr; }
+      .hero-box { padding: 24px; }
+      .nav-links { display: none; }
+      .mobile-bar { display: flex; }
+      .mobile-bar .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">New Cross Dental Surgery<span>Ancoats &amp; New Cross, Manchester M4</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#services">Treatments</a>
+        <a href="#hours">Opening Hours</a>
+        <a href="#location">Directions</a>
+      </nav>
+      <a href="tel:+441612360458" class="btn btn-primary">Call 0161 236 0458</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-box">
+          <div>
+            <span class="pill">NHS &amp; Private Care &middot; Wheelchair Accessible</span>
+            <h1>Routine dental care and checkups on Oldham Road in Ancoats.</h1>
+            <p>Led by Dr. Sean Hasnain at 50-52 Oldham Road, New Cross Dental Surgery provides everyday checkups, fillings, and urgent toothache visits for local Manchester patients. Call reception to check current NHS and private appointment availability.</p>
+            <div class="cta-row">
+              <a href="tel:+441612360458" class="btn btn-primary">Call Reception: 0161 236 0458</a>
+              <a href="mailto:newcrossdental@live.co.uk" class="btn btn-outline">Email Practice</a>
+            </div>
+          </div>
+
+          <aside class="contact-panel" aria-label="Surgery Contact Info">
+            <div class="contact-item">
+              <small>Address</small>
+              <strong>50-52 Oldham Road, Ancoats, Manchester M4 5EE</strong>
+            </div>
+            <div class="contact-item">
+              <small>Telephone</small>
+              <strong><a href="tel:+441612360458">0161 236 0458</a></strong>
+            </div>
+            <div class="contact-item">
+              <small>Email</small>
+              <strong><a href="mailto:newcrossdental@live.co.uk">newcrossdental@live.co.uk</a></strong>
+            </div>
+            <div class="contact-item">
+              <small>Hours (Placeholder)</small>
+              <strong>Mon - Fri: 9:00 AM - 5:30 PM</strong>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2>Dental Treatments</h2>
+        <p class="sub">Clear advice and practical care. Please telephone reception to confirm current NHS patient intake and private fee bands.</p>
+        <div class="cards-grid">
+          <article class="card">
+            <h3>Dental Checkups &amp; X-Rays</h3>
+            <p>Routine oral exams, digital X-rays, gum checks, and clear treatment plans.</p>
+          </article>
+          <article class="card">
+            <h3>Scale &amp; Polish Cleanings</h3>
+            <p>Plaque and tartar removal to keep gums healthy and catch early decay.</p>
+          </article>
+          <article class="card">
+            <h3>Fillings &amp; Restorations</h3>
+            <p>White composite and standard fillings for cavities, chips, and worn enamel.</p>
+          </article>
+          <article class="card">
+            <h3>Crowns, Bridges &amp; Dentures</h3>
+            <p>Custom restorations and well-fitted partial or full dentures for comfortable chewing.</p>
+          </article>
+          <article class="card">
+            <h3>Root Canal &amp; Extractions</h3>
+            <p>Careful pain-managed procedures to save damaged teeth or safely remove problem teeth.</p>
+          </article>
+          <article class="card">
+            <h3>Emergency Appointments</h3>
+            <p>Ring 0161 236 0458 first thing in the morning for sudden tooth pain, swelling, or lost crowns.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <div class="container two-col" id="location">
+        <div class="card">
+          <h2>Surgery Hours (Placeholder)</h2>
+          <p style="color:var(--muted); font-size:0.91rem;">Placeholder hours shown below. Please call 0161 236 0458 to confirm daily opening times and lunch closures.</p>
+          <ul class="hours-list">
+            <li><span>Monday</span><strong>9:00 AM - 5:30 PM</strong></li>
+            <li><span>Tuesday</span><strong>9:00 AM - 5:30 PM</strong></li>
+            <li><span>Wednesday</span><strong>9:00 AM - 5:30 PM</strong></li>
+            <li><span>Thursday</span><strong>9:00 AM - 5:30 PM</strong></li>
+            <li><span>Friday</span><strong>9:00 AM - 5:30 PM</strong></li>
+            <li><span>Saturday &amp; Sunday</span><strong>Closed</strong></li>
+          </ul>
+          <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="tel:+441612360458" class="btn btn-primary" style="flex:1;">Call 0161 236 0458</a>
+            <a href="mailto:newcrossdental@live.co.uk" class="btn btn-outline" style="flex:1;">Email Reception</a>
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <iframe
+            title="Map for New Cross Dental Surgery at 50-52 Oldham Rd, Manchester"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-2.2345%2C53.4832%2C-2.2265%2C53.4882&layer=mapnik&marker=53.4856676%2C-2.23048">
+          </iframe>
+          <div class="map-bar">
+            <span><strong>50-52 Oldham Road</strong>, Manchester M4 5EE</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=50-52+Oldham+Road+Manchester+M4+5EE" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open in Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      New Cross Dental Surgery &middot; 50-52 Oldham Road, Ancoats, Manchester M4 5EE &middot; 0161 236 0458
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+441612360458" class="btn btn-primary">Call Surgery</a>
+    <a href="mailto:newcrossdental@live.co.uk" class="btn btn-outline">Email Clinic</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saigon Barber &amp; Beauty Shop | Beacon Hill, Seattle WA</title>
+  <meta name="description" content="Saigon Barber and Beauty Shop at 4856 Beacon Avenue South, Seattle, WA 98108. Neighborhood haircuts, trims, and styling in Beacon Hill. Call (206) 760-0697.">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --navy: #14213d;
+      --surface: #ffffff;
+      --muted: #525d73;
+      --copper: #b45309;
+      --copper-dark: #92400e;
+      --border: #dfe4ec;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.6;
+      padding-bottom: 78px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand { font-weight: 800; font-size: 1.12rem; color: var(--navy); letter-spacing: -0.01em; }
+    .brand span { color: var(--copper); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--copper); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: #1e325c; }
+    .btn-accent { background: var(--copper); color: #fff; }
+    .btn-accent:hover { background: var(--copper-dark); }
+    .btn-outline { border: 1.5px solid var(--navy); color: var(--navy); background: transparent; }
+
+    .hero {
+      background: linear-gradient(135deg, #14213d 0%, #1d3158 100%);
+      color: #fff;
+      padding: 54px 0 46px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(180, 83, 9, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.95rem, 3.8vw, 2.8rem); line-height: 1.15; margin-bottom: 14px; }
+    .hero p { color: #d5deed; font-size: 1.03rem; margin-bottom: 24px; max-width: 530px; }
+
+    .card-dark {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .c-row { padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+    .c-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .c-row small { display: block; color: #cbd5e1; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .c-row strong { font-size: 0.96rem; color: #fff; }
+
+    section { padding: 46px 0; }
+    h2 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+
+    .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .svc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .svc-card h3 { font-size: 1.04rem; margin-bottom: 4px; }
+    .svc-card p { font-size: 0.88rem; color: var(--muted); }
+    .price { font-weight: 800; color: var(--copper); white-space: nowrap; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .hours-table td { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .hours-table td:last-child { text-align: right; font-weight: 700; }
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-card iframe { width: 100%; height: 315px; border: 0; display: block; }
+    .map-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 26px 0;
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-bar { display: flex; }
+      .mobile-bar .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">Saigon Barber <span>&amp; Beauty</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#services">Services</a>
+        <a href="#hours">Hours</a>
+        <a href="#location">Directions</a>
+      </nav>
+      <a href="tel:+12067600697" class="btn btn-accent">Call (206) 760-0697</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Beacon Hill &middot; 4856 Beacon Ave South</span>
+          <h1>Friendly neighborhood haircuts for men, women, and kids in Beacon Hill.</h1>
+          <p>Saigon Barber &amp; Beauty Shop keeps things straightforward on Beacon Avenue South. Call ahead to check wait times or walk in for a clean cut, trim, or blowout.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="tel:+12067600697" class="btn btn-accent">Call Shop: (206) 760-0697</a>
+            <a href="#services" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.45);">Sample Services</a>
+          </div>
+        </div>
+
+        <aside class="card-dark" aria-label="Shop Details">
+          <div class="c-row">
+            <small>Address</small>
+            <strong>4856 Beacon Avenue South, Seattle, WA 98108</strong>
+          </div>
+          <div class="c-row">
+            <small>Phone</small>
+            <strong><a href="tel:+12067600697">+1 (206) 760-0697</a></strong>
+          </div>
+          <div class="c-row">
+            <small>Hours (Placeholder)</small>
+            <strong>Mon - Sat: 10:00 AM - 6:30 PM<br><span style="font-weight:400; color:#cbd5e1; font-size:0.84rem;">Please call ahead to confirm open hours</span></strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2>Barber &amp; Salon Services</h2>
+        <p class="sub">Sample menu pricing in USD. Final pricing depends on hair length and styling work.</p>
+        <div class="svc-grid">
+          <article class="svc-card">
+            <div>
+              <h3>Men's Classic Haircut</h3>
+              <p>Scissor or clipper cut, clean taper around ears, and neck trim.</p>
+            </div>
+            <span class="price">$28</span>
+          </article>
+          <article class="svc-card">
+            <div>
+              <h3>Fade &amp; Lineup</h3>
+              <p>Low, mid, or high taper fade blended smoothly with neat edges.</p>
+            </div>
+            <span class="price">$32</span>
+          </article>
+          <article class="svc-card">
+            <div>
+              <h3>Women's Cut &amp; Trim</h3>
+              <p>Dry or wash cut, layered shaping, and tidy everyday finish.</p>
+            </div>
+            <span class="price">From $38</span>
+          </article>
+          <article class="svc-card">
+            <div>
+              <h3>Beard Trim &amp; Shape</h3>
+              <p>Clipper length even-out and crisp cheek and neckline cleanup.</p>
+            </div>
+            <span class="price">$18</span>
+          </article>
+          <article class="svc-card">
+            <div>
+              <h3>Kids &amp; Senior Cuts</h3>
+              <p>Patient, unhurried cuts for school children and neighborhood seniors.</p>
+            </div>
+            <span class="price">$22</span>
+          </article>
+          <article class="svc-card">
+            <div>
+              <h3>Wash, Perm or Color</h3>
+              <p>Call the shop before visiting to discuss perm or color timing.</p>
+            </div>
+            <span class="price">By Quote</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <div class="container two-col" id="location">
+        <div class="panel">
+          <h2>Shop Hours (Placeholder)</h2>
+          <p style="color:var(--muted); font-size:0.91rem;">Sample schedule listed below. Calling (206) 760-0697 before heading over is recommended.</p>
+          <table class="hours-table" aria-label="Placeholder Hours">
+            <tr><td>Monday</td><td>10:00 AM - 6:30 PM</td></tr>
+            <tr><td>Tuesday</td><td>10:00 AM - 6:30 PM</td></tr>
+            <tr><td>Wednesday</td><td>10:00 AM - 6:30 PM</td></tr>
+            <tr><td>Thursday</td><td>10:00 AM - 6:30 PM</td></tr>
+            <tr><td>Friday</td><td>10:00 AM - 6:30 PM</td></tr>
+            <tr><td>Saturday</td><td>10:00 AM - 6:00 PM</td></tr>
+            <tr><td>Sunday</td><td>Call to Confirm</td></tr>
+          </table>
+          <div style="margin-top:18px;">
+            <a href="tel:+12067600697" class="btn btn-primary" style="width:100%;">Call +1 (206) 760-0697</a>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <iframe
+            title="Map for Saigon Barber and Beauty Shop at 4856 Beacon Ave S, Seattle"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-122.3080%2C47.5567%2C-122.3000%2C47.5617&layer=mapnik&marker=47.5592039%2C-122.304006">
+          </iframe>
+          <div class="map-bar">
+            <span><strong>4856 Beacon Ave S</strong>, Seattle, WA 98108</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=4856+Beacon+Avenue+South+Seattle+WA+98108" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Saigon Barber &amp; Beauty Shop &middot; 4856 Beacon Avenue South, Seattle, WA 98108 &middot; (206) 760-0697
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+12067600697" class="btn btn-accent">Call Shop</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=4856+Beacon+Avenue+South+Seattle+WA+98108" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Directions</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J.I. Plumbing &amp; Heating Ltd. | Ottawa, ON</title>
+  <meta name="description" content="J.I. Plumbing and Heating Ltd. at 1566 Laperriere Avenue, Ottawa, ON K1Z 7T2. Plumbing, piping, and heating contractor in West Ottawa. Call (613) 722-8638.">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --slate: #0f172a;
+      --surface: #ffffff;
+      --muted: #475569;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --border: #dbe3ee;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      line-height: 1.58;
+      padding-bottom: 78px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      background: var(--slate);
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      padding: 8px 0;
+    }
+    .topbar-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand { font-weight: 800; font-size: 1.12rem; color: var(--slate); }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--blue); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-outline { border: 1.5px solid var(--slate); color: var(--slate); background: transparent; }
+
+    .hero {
+      background: var(--slate);
+      color: #fff;
+      padding: 54px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(29, 78, 216, 0.24);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #bfdbfe;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.95rem, 3.8vw, 2.8rem); line-height: 1.15; margin-bottom: 14px; }
+    .hero p { color: #cbd5e1; font-size: 1.03rem; margin-bottom: 24px; max-width: 550px; }
+
+    .dispatch-box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .dispatch-box h2 { font-size: 1.12rem; margin-bottom: 12px; color: #fff; }
+    .d-row { padding: 10px 0; border-bottom: 1px solid #334155; font-size: 0.93rem; }
+    .d-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .d-row small { display: block; color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; }
+
+    section { padding: 46px 0; }
+    .sec-title { font-size: 1.75rem; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); margin-bottom: 24px; }
+
+    .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .svc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .svc-card h3 { font-size: 1.06rem; margin-bottom: 6px; }
+    .svc-card p { font-size: 0.91rem; color: var(--muted); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .hours-table td { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .hours-table td:last-child { text-align: right; font-weight: 700; }
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-card iframe { width: 100%; height: 315px; border: 0; display: block; }
+    .map-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background: var(--slate);
+      color: #94a3b8;
+      padding: 26px 0;
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-bar { display: flex; }
+      .mobile-bar .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>1566 Laperriere Avenue, Ottawa, ON K1Z 7T2</span>
+      <span>MCA Ottawa Member Contractor &middot; Call (613) 722-8638</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">J.I. <span>PLUMBING &amp; HEATING</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#services">Services</a>
+        <a href="#hours">Hours</a>
+        <a href="#location">Service Area</a>
+      </nav>
+      <a href="tel:+16137228638" class="btn btn-primary">Call (613) 722-8638</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Carlington &amp; West Ottawa Contractor</span>
+          <h1>Plumbing, piping, and heating work backed by decades in Ottawa.</h1>
+          <p>J.I. Plumbing &amp; Heating Ltd. handles commercial and residential piping, boiler heating, fixture rough-ins, and repair jobs out of our shop on Laperriere Avenue.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="tel:+16137228638" class="btn btn-primary">Call (613) 722-8638</a>
+            <a href="#services" class="btn btn-outline" style="color:#fff; border-color:#64748b;">Scope of Work</a>
+          </div>
+        </div>
+
+        <aside class="dispatch-box" aria-label="Shop Contact Info">
+          <h2>Office &amp; Dispatch</h2>
+          <div class="d-row">
+            <small>Phone</small>
+            <strong><a href="tel:+16137228638">+1 (613) 722-8638</a></strong>
+          </div>
+          <div class="d-row">
+            <small>Shop Address</small>
+            <strong>1566 Laperriere Ave, Ottawa, ON K1Z 7T2</strong>
+          </div>
+          <div class="d-row">
+            <small>Hours (Placeholder)</small>
+            <strong>Mon - Fri: 8:00 AM - 5:00 PM</strong>
+          </div>
+          <div class="d-row">
+            <small>Trade Association</small>
+            <strong>MCA Ottawa / MCA Canada Member</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="sec-title">Plumbing &amp; Heating Services</h2>
+        <p class="sec-sub">Direct phone estimates for Ottawa homes, offices, and mechanical renovations.</p>
+        <div class="svc-grid">
+          <article class="svc-card">
+            <h3>Commercial &amp; Residential Piping</h3>
+            <p>Copper, PEX, and steel supply line installations, shut-off valves, and mechanical room repiping.</p>
+          </article>
+          <article class="svc-card">
+            <h3>Hydronic Heating &amp; Boilers</h3>
+            <p>Hot-water radiator balancing, circulator pumps, zone valves, and boiler service for Ottawa winters.</p>
+          </article>
+          <article class="svc-card">
+            <h3>Hot Water Tanks &amp; Tankless</h3>
+            <p>Tank replacements, expansion tanks, mixing valves, and reliable domestic hot water repairs.</p>
+          </article>
+          <article class="svc-card">
+            <h3>Drain &amp; Stack Service</h3>
+            <p>Cleared main drains, cleanouts, cast-iron stack repairs, and sump pump checks.</p>
+          </article>
+          <article class="svc-card">
+            <h3>Washroom &amp; Kitchen Rough-Ins</h3>
+            <p>Fixture installations, commercial sinks, backflow devices, and tenant fit-up plumbing.</p>
+          </article>
+          <article class="svc-card">
+            <h3>Seasonal Pipe Protection</h3>
+            <p>Frozen pipe thawing, hose bib replacements, and preventive pressure checks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <div class="container two-col" id="location">
+        <div class="panel">
+          <h2>Office Hours (Placeholder)</h2>
+          <p style="color:var(--muted); font-size:0.91rem;">Placeholder hours shown below. Call (613) 722-8638 to schedule a site estimate.</p>
+          <table class="hours-table" aria-label="Placeholder Office Hours">
+            <tr><td>Monday</td><td>8:00 AM - 5:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>8:00 AM - 5:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>8:00 AM - 5:00 PM</td></tr>
+            <tr><td>Thursday</td><td>8:00 AM - 5:00 PM</td></tr>
+            <tr><td>Friday</td><td>8:00 AM - 5:00 PM</td></tr>
+            <tr><td>Saturday</td><td>By Appointment</td></tr>
+            <tr><td>Sunday</td><td>Closed</td></tr>
+          </table>
+          <div style="margin-top:18px;">
+            <a href="tel:+16137228638" class="btn btn-primary" style="width:100%;">Call +1 (613) 722-8638</a>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <iframe
+            title="Map for J.I. Plumbing and Heating Ltd. at 1566 Laperriere Ave, Ottawa"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-75.7487%2C45.3742%2C-75.7407%2C45.3792&layer=mapnik&marker=45.3766528%2C-75.7446834">
+          </iframe>
+          <div class="map-bar">
+            <span><strong>1566 Laperriere Ave</strong>, Ottawa, ON K1Z 7T2</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=1566+Laperriere+Avenue+Ottawa+ON+K1Z+7T2" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      J.I. Plumbing &amp; Heating Ltd. &middot; 1566 Laperriere Avenue, Ottawa, ON K1Z 7T2 &middot; (613) 722-8638
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+16137228638" class="btn btn-primary">Call Plumber</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=1566+Laperriere+Avenue+Ottawa+ON+K1Z+7T2" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Directions</a>
+  </div>
+</body>
+</html>

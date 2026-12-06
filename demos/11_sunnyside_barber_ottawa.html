@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunnyside Barber Shop | Old Ottawa South, ON</title>
+  <meta name="description" content="Sunnyside Barber Shop at 1096 Bank Street, Old Ottawa South, Ottawa, ON K1S 0R4. Classic haircuts, fades, beard trims, and hot shaves. Call (613) 523-1110.">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --green: #1b3a2f;
+      --green-dark: #122921;
+      --surface: #ffffff;
+      --ink: #1e2421;
+      --muted: #5b635e;
+      --gold: #a97c3e;
+      --border: #e0dcd3;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 78px;
+    }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand { font-family: Georgia, serif; font-size: 1.18rem; font-weight: 700; color: var(--green); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--green); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-outline { border: 1.5px solid var(--green); color: var(--green); background: transparent; }
+    .btn-outline:hover { background: #ece8de; }
+
+    .hero {
+      background: var(--green);
+      color: #fff;
+      padding: 54px 0 46px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: #e2c799;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: clamp(2rem, 3.8vw, 2.85rem); line-height: 1.15; margin-bottom: 14px; }
+    .hero p { color: #d6e2dc; font-size: 1.03rem; margin-bottom: 24px; max-width: 530px; }
+
+    .shop-card {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .row-item { padding: 11px 0; border-bottom: 1px solid var(--border); }
+    .row-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .row-item small { display: block; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .row-item strong { font-size: 0.96rem; }
+
+    section { padding: 46px 0; }
+    h2 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+
+    .cuts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .cut-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .cut-card h3 { font-size: 1.04rem; margin-bottom: 4px; }
+    .cut-card p { font-size: 0.88rem; color: var(--muted); }
+    .price { font-weight: 800; color: var(--gold); white-space: nowrap; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .hours-table td { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .hours-table td:last-child { text-align: right; font-weight: 700; }
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-card iframe { width: 100%; height: 315px; border: 0; display: block; }
+    .map-footer {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-bar { display: flex; }
+      .mobile-bar .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">Sunnyside Barber Shop</a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#services">Menu</a>
+        <a href="#hours">Hours</a>
+        <a href="#location">Location</a>
+      </nav>
+      <a href="tel:+16135231110" class="btn btn-primary">Call (613) 523-1110</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Old Ottawa South &middot; Bank &amp; Sunnyside</span>
+          <h1>Classic neighborhood cuts, fades, and beard trims on Bank Street.</h1>
+          <p>Located at 1096 Bank Street right by Sunnyside Avenue. Drop in during shop hours or call ahead to check chair availability for your cut or shave.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="tel:+16135231110" class="btn" style="background:#a97c3e; color:#fff;">Call Shop: (613) 523-1110</a>
+            <a href="#services" class="btn" style="border:1.5px solid rgba(255,255,255,0.45); color:#fff;">See Cuts &amp; Rates</a>
+          </div>
+        </div>
+
+        <aside class="shop-card" aria-label="Shop Quick Info">
+          <div class="row-item">
+            <small>Address</small>
+            <strong>1096 Bank Street, Ottawa, ON K1S 0R4</strong>
+          </div>
+          <div class="row-item">
+            <small>Phone</small>
+            <strong><a href="tel:+16135231110">+1 (613) 523-1110</a></strong>
+          </div>
+          <div class="row-item">
+            <small>Hours</small>
+            <strong>Mon - Wed: 9:00 AM - 6:00 PM<br>Thu - Fri: 9:00 AM - 7:00 PM<br>Sat: 9:00 AM - 6:00 PM &middot; Sun: 12:00 PM - 4:00 PM</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2>Barber Menu</h2>
+        <p class="sub">Sample menu pricing in CAD. Walk-ins welcome or call (613) 523-1110 to check wait times.</p>
+        <div class="cuts-grid">
+          <article class="cut-card">
+            <div>
+              <h3>Regular Haircut</h3>
+              <p>Scissor or clipper cut, tapered neck, and clean shave around the ears.</p>
+            </div>
+            <span class="price">$32</span>
+          </article>
+          <article class="cut-card">
+            <div>
+              <h3>Skin Fade &amp; Taper</h3>
+              <p>Close fade blended cleanly through the crown with crisp edges.</p>
+            </div>
+            <span class="price">$36</span>
+          </article>
+          <article class="cut-card">
+            <div>
+              <h3>Cut &amp; Beard Trim Combo</h3>
+              <p>Full haircut paired with beard shaping and straight-razor cheek lines.</p>
+            </div>
+            <span class="price">$48</span>
+          </article>
+          <article class="cut-card">
+            <div>
+              <h3>Beard Trim &amp; Lineup</h3>
+              <p>Clipper shaping, mustache trim, and neat neckline finish.</p>
+            </div>
+            <span class="price">$20</span>
+          </article>
+          <article class="cut-card">
+            <div>
+              <h3>Hot Towel Shave</h3>
+              <p>Warm steam towels, rich lather, and close straight-razor shave.</p>
+            </div>
+            <span class="price">$34</span>
+          </article>
+          <article class="cut-card">
+            <div>
+              <h3>Student &amp; Senior Cut</h3>
+              <p>Neat everyday cut for Carleton students and local seniors.</p>
+            </div>
+            <span class="price">$27</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <div class="container two-col" id="location">
+        <div class="shop-card">
+          <h2>Opening Hours</h2>
+          <p style="color:var(--muted); font-size:0.91rem;">Call ahead to confirm Sunday hours before stopping by.</p>
+          <table class="hours-table" aria-label="Opening Hours">
+            <tr><td>Monday</td><td>9:00 AM - 6:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>9:00 AM - 6:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>9:00 AM - 6:00 PM</td></tr>
+            <tr><td>Thursday</td><td>9:00 AM - 7:00 PM</td></tr>
+            <tr><td>Friday</td><td>9:00 AM - 7:00 PM</td></tr>
+            <tr><td>Saturday</td><td>9:00 AM - 6:00 PM</td></tr>
+            <tr><td>Sunday</td><td>12:00 PM - 4:00 PM</td></tr>
+          </table>
+          <div style="margin-top:18px;">
+            <a href="tel:+16135231110" class="btn btn-primary" style="width:100%;">Call +1 (613) 523-1110</a>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <iframe
+            title="Map for Sunnyside Barber Shop at 1096 Bank St, Ottawa"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-75.6874%2C45.3915%2C-75.6794%2C45.3965&layer=mapnik&marker=45.3940248%2C-75.6834319">
+          </iframe>
+          <div class="map-footer">
+            <span><strong>1096 Bank Street</strong>, Ottawa, ON K1S 0R4</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=1096+Bank+Street+Ottawa+ON+K1S+0R4" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Sunnyside Barber Shop &middot; 1096 Bank Street, Ottawa, ON K1S 0R4 &middot; (613) 523-1110
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+16135231110" class="btn btn-primary">Call Shop</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=1096+Bank+Street+Ottawa+ON+K1S+0R4" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Directions</a>
+  </div>
+</body>
+</html>

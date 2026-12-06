@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyaw &amp; Tan Dental PC | Flushing, NY</title>
+  <meta name="description" content="Kyaw and Tan Dental PC at 42-60 Main St, Suite 2J, Flushing, NY 11355. Family and restorative dentistry by Dr. Maung M. Kyaw and Dr. Yin Yin Tan. Call (718) 461-4678.">
+  <style>
+    :root {
+      --bg: #f4f8fa;
+      --surface: #ffffff;
+      --ink: #102a38;
+      --muted: #526b78;
+      --teal: #0e4d64;
+      --teal-hover: #093748;
+      --mint: #e3f3f1;
+      --border: #d7e4ea;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 76px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand { font-weight: 700; font-size: 1.12rem; color: var(--teal); }
+    .brand span { display: block; font-size: 0.76rem; font-weight: 500; color: var(--muted); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--teal); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-hover); }
+    .btn-outline { border: 1.5px solid var(--teal); color: var(--teal); background: #fff; }
+    .btn-outline:hover { background: var(--mint); }
+
+    .hero { padding: 52px 0 42px; }
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.18; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.03rem; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .contact-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .contact-item { margin-bottom: 14px; }
+    .contact-item:last-child { margin-bottom: 0; }
+    .contact-item small { display: block; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-item strong { font-size: 0.98rem; }
+
+    section { padding: 38px 0; }
+    h2 { font-size: 1.7rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.96rem; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card h3 { font-size: 1.06rem; margin-bottom: 6px; color: var(--teal); }
+    .card p { font-size: 0.91rem; color: var(--muted); }
+
+    .doctors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 16px; }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; }
+    .hours-list { list-style: none; margin-top: 12px; }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+    .hours-list li:last-child { border-bottom: none; }
+
+    .map-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-wrap iframe { width: 100%; height: 310px; border: 0; display: block; }
+    .map-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 20px;
+    }
+
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    @media (max-width: 820px) {
+      .hero-box, .two-col { grid-template-columns: 1fr; padding: 24px; }
+      .nav-links { display: none; }
+      .mobile-bar { display: flex; }
+      .mobile-bar .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        Kyaw &amp; Tan Dental PC
+        <span>Main Street, Flushing, NY</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#doctors">Dentists</a>
+        <a href="#hours">Hours &amp; Map</a>
+      </nav>
+      <a href="tel:+17184614678" class="btn btn-primary">Call (718) 461-4678</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-box">
+          <div>
+            <span class="pill">Accepting New Patients &middot; Flushing, Queens</span>
+            <h1>Straightforward family dental care on Main Street.</h1>
+            <p>Dr. Maung M. Kyaw and Dr. Yin Yin Tan provide routine cleanings, fillings, crowns, and urgent toothache relief in a calm, neighborhood office at 42-60 Main St, Suite 2J.</p>
+            <div class="cta-row">
+              <a href="tel:+17184614678" class="btn btn-primary">Call to Schedule: (718) 461-4678</a>
+              <a href="#hours" class="btn btn-outline">Office Hours &amp; Directions</a>
+            </div>
+          </div>
+
+          <aside class="contact-panel" aria-label="Clinic Contact Info">
+            <div class="contact-item">
+              <small>Office Address</small>
+              <strong>42-60 Main St, Suite 2J<br>Flushing, NY 11355</strong>
+            </div>
+            <div class="contact-item">
+              <small>Appointments &amp; Inquiries</small>
+              <strong><a href="tel:+17184614678">+1 (718) 461-4678</a></strong>
+            </div>
+            <div class="contact-item">
+              <small>Typical Office Hours</small>
+              <strong>Mon - Fri: 9:00 AM - 5:00 PM<br><span style="font-weight:400; color:var(--muted); font-size:0.86rem;">Please call ahead to confirm slot availability</span></strong>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2>Dental Services</h2>
+        <p class="sub">Practical care for adults and families, focused on clear treatment plans and comfort.</p>
+        <div class="cards-grid">
+          <article class="card">
+            <h3>Exams &amp; Cleanings</h3>
+            <p>Thorough checkups, digital X-rays, plaque removal, and gum health screening.</p>
+          </article>
+          <article class="card">
+            <h3>Tooth-Colored Fillings</h3>
+            <p>Composite restorations for cavities and minor chips matched to your natural shade.</p>
+          </article>
+          <article class="card">
+            <h3>Crowns &amp; Bridges</h3>
+            <p>Durable porcelain and metal restorations to protect cracked or worn teeth.</p>
+          </article>
+          <article class="card">
+            <h3>Root Canal &amp; Extractions</h3>
+            <p>Careful pain-managed procedures to save infected teeth or safely remove problem teeth.</p>
+          </article>
+          <article class="card">
+            <h3>Dentures &amp; Partials</h3>
+            <p>Custom-fitted full and partial dentures built for daily chewing comfort.</p>
+          </article>
+          <article class="card">
+            <h3>Urgent Dental Visits</h3>
+            <p>Call our front desk early in the day for broken teeth, swelling, or sudden tooth pain.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctors">
+      <div class="container">
+        <h2>Your Dentists</h2>
+        <div class="doctors-grid">
+          <div class="doc-card">
+            <h3>Dr. Maung M. Kyaw, DMD</h3>
+            <p style="color:var(--muted); font-size:0.92rem; margin-top:6px;">General &amp; Restorative Dentistry &middot; Fluent patient communication and long-standing neighborhood care in Flushing.</p>
+          </div>
+          <div class="doc-card">
+            <h3>Dr. Yin Yin Tan, DMD</h3>
+            <p style="color:var(--muted); font-size:0.92rem; margin-top:6px;">General &amp; Preventive Dentistry &middot; Gentle family checkups, cleanings, and conservative restorative treatment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <div class="container two-col">
+        <div class="card">
+          <h2>Office Hours</h2>
+          <p style="color:var(--muted); font-size:0.9rem;">Hours may vary by doctor schedule. Calling ahead is recommended.</p>
+          <ul class="hours-list">
+            <li><span>Monday</span><strong>9:00 AM - 5:00 PM</strong></li>
+            <li><span>Tuesday</span><strong>9:00 AM - 5:00 PM</strong></li>
+            <li><span>Wednesday</span><strong>9:00 AM - 5:00 PM</strong></li>
+            <li><span>Thursday</span><strong>9:00 AM - 5:00 PM</strong></li>
+            <li><span>Friday</span><strong>9:00 AM - 5:00 PM</strong></li>
+            <li><span>Saturday &amp; Sunday</span><strong>By Call / Closed</strong></li>
+          </ul>
+          <div style="margin-top: 18px;">
+            <a href="tel:+17184614678" class="btn btn-primary" style="width:100%;">Call (718) 461-4678</a>
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <iframe
+            title="Map for Kyaw and Tan Dental PC at 42-60 Main St, Flushing, NY"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-73.8320%2C40.7515%2C-73.8240%2C40.7565&layer=mapnik&marker=40.7540319%2C-73.8279859">
+          </iframe>
+          <div class="map-bar">
+            <span><strong>42-60 Main Street, Suite 2J</strong>, Flushing, NY 11355</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=42-60+Main+Street+Flushing+NY+11355" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Get Directions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Kyaw &amp; Tan Dental PC &middot; 42-60 Main St, Suite 2J, Flushing, NY 11355 &middot; (718) 461-4678
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+17184614678" class="btn btn-primary">Call Office</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=42-60+Main+Street+Flushing+NY+11355" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Directions</a>
+  </div>
+</body>
+</html>

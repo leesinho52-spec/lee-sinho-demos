@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calm Indian Cow | South Indian Street Food, Shoreditch London</title>
+  <meta name="description" content="Calm Indian Cow at 40 Clifton Street, London EC2A 4DX. Weekday South Indian street food lunches and private event catering in Shoreditch. Call +44 7711 888810.">
+  <style>
+    :root {
+      --bg: #fffbf2;
+      --surface: #ffffff;
+      --cream: #fef3c7;
+      --ink: #1f1612;
+      --muted: #6b5344;
+      --chili: #b91c1c;
+      --chili-dark: #991b1b;
+      --saffron: #d97706;
+      --border: #f1e3ce;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 76px;
+    }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: rgba(255, 251, 242, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand { font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; color: var(--chili); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.93rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--chili); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary { background: var(--chili); color: #fff; }
+    .btn-primary:hover { background: var(--chili-dark); }
+    .btn-outline { border: 1.5px solid var(--chili); color: var(--chili); background: #fff; }
+    .btn-outline:hover { background: var(--cream); }
+
+    .hero { padding: 52px 0 40px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--cream);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.14; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.04rem; margin-bottom: 24px; max-width: 540px; }
+
+    .spice-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(31, 22, 18, 0.05);
+    }
+    .spice-row { padding: 11px 0; border-bottom: 1px solid var(--border); }
+    .spice-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spice-row small { display: block; font-size: 0.76rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .spice-row strong { font-size: 0.98rem; }
+
+    section { padding: 44px 0; }
+    h2 { font-size: 1.8rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--chili); color: #fff; border-color: var(--chili); }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .dish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .dish-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .dish-card p { font-size: 0.88rem; color: var(--muted); }
+    .diet {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #166534;
+      background: #dcfce7;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .price { font-weight: 800; color: var(--chili); white-space: nowrap; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .hours-table td { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
+    .hours-table td:last-child { text-align: right; font-weight: 700; }
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-card iframe { width: 100%; height: 315px; border: 0; display: block; }
+    .map-footer {
+      padding: 14px 18px;
+      background: var(--cream);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-bar { display: flex; }
+      .mobile-bar .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">Calm Indian Cow</a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#menu">Menu</a>
+        <a href="#hours">Hours</a>
+        <a href="#location">Find Us</a>
+      </nav>
+      <a href="tel:+447711888810" class="btn btn-primary">Call 07711 888810</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">Shoreditch, London &middot; Clifton Street</span>
+          <h1>South Indian street food cooked fresh for weekday lunches.</h1>
+          <p>Hot dosai, slow-simmered masala boxes, and spiced chutneys served at 40 Clifton Street, EC2A. Available for quick desk lunches, local collection, and office or private catering.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="tel:+447711888810" class="btn btn-primary">Call for Orders &amp; Catering</a>
+            <a href="#menu" class="btn btn-outline">See Lunch Menu</a>
+          </div>
+        </div>
+
+        <aside class="spice-card" aria-label="Kitchen Quick Details">
+          <div class="spice-row">
+            <small>Kitchen Address</small>
+            <strong>40 Clifton Street, London EC2A 4DX</strong>
+          </div>
+          <div class="spice-row">
+            <small>Phone / Catering Line</small>
+            <strong><a href="tel:+447711888810">+44 7711 888810</a></strong>
+          </div>
+          <div class="spice-row">
+            <small>Weekday Lunch Hours</small>
+            <strong>Mon - Fri: 12:00 PM - 2:30 PM</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <h2>Street Food &amp; Lunch Menu</h2>
+        <p class="sub">Sample GBP menu for Shoreditch weekday service and group catering trays.</p>
+
+        <div class="filter-row" role="tablist" aria-label="Menu Filters">
+          <button class="filter-btn active" data-type="all" type="button">All Dishes</button>
+          <button class="filter-btn" data-type="mains" type="button">Hot Boxes &amp; Dosai</button>
+          <button class="filter-btn" data-type="sides" type="button">Street Sides</button>
+          <button class="filter-btn" data-type="catering" type="button">Office Catering</button>
+        </div>
+
+        <div class="menu-grid">
+          <article class="dish-card" data-type="mains">
+            <div>
+              <h3>Masala Dosa</h3>
+              <p>Crisp fermented rice-lentil crepe filled with spiced potato and served with sambar &amp; coconut chutney.</p>
+              <span class="diet">Vegan &middot; Gluten-Free</span>
+            </div>
+            <span class="price">&pound;9.50</span>
+          </article>
+          <article class="dish-card" data-type="mains">
+            <div>
+              <h3>Chettinad Chicken Curry Box</h3>
+              <p>Roasted black pepper and curry leaf chicken over steamed basmati rice with kachumber salad.</p>
+            </div>
+            <span class="price">&pound;11.00</span>
+          </article>
+          <article class="dish-card" data-type="mains">
+            <div>
+              <h3>Keralan Vegetable Thali Box</h3>
+              <p>Seasonal coconut vegetable stew, lentil dhal, lemon rice, and crispy poppadum.</p>
+              <span class="diet">Vegetarian</span>
+            </div>
+            <span class="price">&pound;10.00</span>
+          </article>
+          <article class="dish-card" data-type="sides">
+            <div>
+              <h3>Medu Vada (3 pcs)</h3>
+              <p>Savory spiced lentil doughnuts fried crisp with fresh ginger-tamarind dip.</p>
+              <span class="diet">Vegan</span>
+            </div>
+            <span class="price">&pound;5.50</span>
+          </article>
+          <article class="dish-card" data-type="sides">
+            <div>
+              <h3>Onion Bhaji &amp; Mint Chutney</h3>
+              <p>Gram-flour spiced onion fritters made in small batches during lunch service.</p>
+              <span class="diet">Vegan</span>
+            </div>
+            <span class="price">&pound;5.00</span>
+          </article>
+          <article class="dish-card" data-type="catering">
+            <div>
+              <h3>Shoreditch Office Lunch Tray (10+ ppl)</h3>
+              <p>Custom spread of two curries, rice, samosas, and chutneys delivered hot around EC2A.</p>
+            </div>
+            <span class="price">From &pound;115</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <div class="container two-col" id="location">
+        <div class="spice-card">
+          <h2>Opening Hours</h2>
+          <p style="color:var(--muted); font-size:0.92rem;">Open weekdays for lunch in Shoreditch. Call us for weekend market stalls and private event bookings.</p>
+          <table class="hours-table" aria-label="Opening Hours">
+            <tr><td>Monday</td><td>12:00 PM - 2:30 PM</td></tr>
+            <tr><td>Tuesday</td><td>12:00 PM - 2:30 PM</td></tr>
+            <tr><td>Wednesday</td><td>12:00 PM - 2:30 PM</td></tr>
+            <tr><td>Thursday</td><td>12:00 PM - 2:30 PM</td></tr>
+            <tr><td>Friday</td><td>12:00 PM - 2:30 PM</td></tr>
+            <tr><td>Saturday &amp; Sunday</td><td>Events &amp; Markets</td></tr>
+          </table>
+          <div style="margin-top:18px;">
+            <a href="tel:+447711888810" class="btn btn-primary" style="width:100%;">Call +44 7711 888810</a>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <iframe
+            title="Map for Calm Indian Cow at 40 Clifton Street, London EC2A 4DX"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-0.0873%2C51.5194%2C-0.0793%2C51.5244&layer=mapnik&marker=51.5218888%2C-0.0832761">
+          </iframe>
+          <div class="map-footer">
+            <span><strong>40 Clifton Street</strong>, London EC2A 4DX</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=40+Clifton+Street+London+EC2A+4DX" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Calm Indian Cow &middot; 40 Clifton Street, London EC2A 4DX &middot; +44 7711 888810
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+447711888810" class="btn btn-primary">Call Kitchen</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=40+Clifton+Street+London+EC2A+4DX" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Directions</a>
+  </div>
+
+  <script>
+    const fBtns = document.querySelectorAll('.filter-btn');
+    const dishes = document.querySelectorAll('.dish-card');
+    fBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const t = btn.dataset.type;
+        dishes.forEach((d) => {
+          d.style.display = (t === 'all' || d.dataset.type === t) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

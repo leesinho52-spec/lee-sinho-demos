@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mayfair Nails | Oxford St, Bulimba Brisbane</title>
+  <meta name="description" content="Mayfair Nails at Shop 5-6, 151-155 Oxford Street, Bulimba QLD 4171. Manicures, SNS dipping powder, acrylics, gel extensions, and spa pedicures seven days. Call (07) 3399 9393.">
+  <style>
+    :root {
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --sage-soft: #e7efe9;
+      --ink: #1d2621;
+      --muted: #59665e;
+      --sage: #38664e;
+      --sage-dark: #274a38;
+      --border: #d9e3dc;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 78px;
+    }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: rgba(246, 248, 245, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand { font-family: Georgia, serif; font-size: 1.18rem; font-weight: 700; color: var(--sage-dark); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--sage); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s;
+    }
+    .btn-primary { background: var(--sage); color: #fff; }
+    .btn-primary:hover { background: var(--sage-dark); }
+    .btn-outline { border: 1.5px solid var(--sage); color: var(--sage-dark); background: transparent; }
+    .btn-outline:hover { background: var(--sage-soft); }
+
+    .hero { padding: 52px 0 42px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.14; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.04rem; margin-bottom: 24px; max-width: 540px; }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(29, 38, 33, 0.05);
+    }
+    .info-row { padding: 11px 0; border-bottom: 1px solid var(--border); }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .info-val { font-weight: 600; margin-top: 2px; font-size: 0.96rem; }
+
+    section { padding: 46px 0; }
+    .section-head h2 { font-size: 1.8rem; margin-bottom: 6px; }
+    .section-head p { color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .service-card h3 { font-size: 1.05rem; margin-bottom: 4px; font-family: inherit; font-weight: 600; }
+    .service-card p { font-size: 0.88rem; color: var(--muted); }
+    .price { font-weight: 700; color: var(--sage-dark); white-space: nowrap; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .hours-table td { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .hours-table td:last-child { text-align: right; font-weight: 600; }
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-frame { width: 100%; height: 320px; border: 0; display: block; }
+    .map-footer {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--sage-soft);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .mobile-call-bar {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 50;
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-call-bar { display: flex; }
+      .mobile-call-bar .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">Mayfair Nails</a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#services">Services</a>
+        <a href="#hours">Hours</a>
+        <a href="#location">Location</a>
+      </nav>
+      <a href="tel:+61733999393" class="btn btn-primary">Call (07) 3399 9393</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Oxford Street &middot; Bulimba QLD 4171</span>
+          <h1>Tidy nails, gel sets, and relaxing pedicures on Oxford Street.</h1>
+          <p>Find us at Shop 5-6, 151-155 Oxford Street in Bulimba. Walk in during the week or call ahead to hold a time for shellac, SNS dipping powder, acrylic extensions, or a weekend pedicure.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="tel:+61733999393" class="btn btn-primary">Call to Book: (07) 3399 9393</a>
+            <a href="#location" class="btn btn-outline">Directions &amp; Hours</a>
+          </div>
+        </div>
+
+        <aside class="info-card" aria-label="Salon Quick Info">
+          <div class="info-row">
+            <div class="info-label">Address</div>
+            <div class="info-val">Shop 5-6, 151-155 Oxford Street, Bulimba QLD 4171</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Phone</div>
+            <div class="info-val"><a href="tel:+61733999393">(07) 3399 9393</a></div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Opening Hours</div>
+            <div class="info-val">Mon - Fri: 9:00 AM - 5:30 PM<br>Sat: 9:00 AM - 5:00 PM<br>Sun: 9:30 AM - 4:00 PM</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Salon Menu</h2>
+          <p>Sample menu pricing in AUD. Call (07) 3399 9393 for nail art or group bookings.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Service Categories">
+          <button class="tab-btn active" data-cat="all" type="button">All Services</button>
+          <button class="tab-btn" data-cat="mani" type="button">Manicures &amp; Shellac</button>
+          <button class="tab-btn" data-cat="sns" type="button">SNS &amp; Acrylic</button>
+          <button class="tab-btn" data-cat="pedi" type="button">Pedicures</button>
+        </div>
+
+        <div class="menu-grid">
+          <article class="service-card" data-cat="mani">
+            <div>
+              <h3>Classic Manicure</h3>
+              <p>Nail file, cuticle clean, hand cream massage, and normal polish.</p>
+            </div>
+            <span class="price">$35</span>
+          </article>
+          <article class="service-card" data-cat="mani">
+            <div>
+              <h3>Shellac Gel Manicure</h3>
+              <p>Cuticle prep and glossy UV gel color with zero dry-time smudge.</p>
+            </div>
+            <span class="price">$50</span>
+          </article>
+          <article class="service-card" data-cat="sns">
+            <div>
+              <h3>SNS Dipping Powder</h3>
+              <p>Strong, lightweight powder overlay on natural nails without UV lamp.</p>
+            </div>
+            <span class="price">$60</span>
+          </article>
+          <article class="service-card" data-cat="sns">
+            <div>
+              <h3>Acrylic or Gel Extensions</h3>
+              <p>Full sculpted set in your preferred length with single gel color.</p>
+            </div>
+            <span class="price">From $75</span>
+          </article>
+          <article class="service-card" data-cat="pedi">
+            <div>
+              <h3>Classic Spa Pedicure</h3>
+              <p>Warm foot soak, heel tidy, nail trim, scrub, massage, and polish.</p>
+            </div>
+            <span class="price">$55</span>
+          </article>
+          <article class="service-card" data-cat="pedi">
+            <div>
+              <h3>Shellac Pedicure &amp; Massage</h3>
+              <p>Complete spa pedicure finished with long-wear gel polish.</p>
+            </div>
+            <span class="price">$70</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <div class="container two-col" id="location">
+        <div class="info-card">
+          <h2>Opening Hours</h2>
+          <p style="color:var(--muted); font-size:0.91rem; margin-top:4px;">Open seven days on Oxford Street. Calling ahead helps hold your seat.</p>
+          <table class="hours-table" aria-label="Salon Opening Hours">
+            <tr><td>Monday</td><td>9:00 AM - 5:30 PM</td></tr>
+            <tr><td>Tuesday</td><td>9:00 AM - 5:30 PM</td></tr>
+            <tr><td>Wednesday</td><td>9:00 AM - 5:30 PM</td></tr>
+            <tr><td>Thursday</td><td>9:00 AM - 5:30 PM</td></tr>
+            <tr><td>Friday</td><td>9:00 AM - 5:30 PM</td></tr>
+            <tr><td>Saturday</td><td>9:00 AM - 5:00 PM</td></tr>
+            <tr><td>Sunday</td><td>9:30 AM - 4:00 PM</td></tr>
+          </table>
+          <div style="margin-top:18px;">
+            <a href="tel:+61733999393" class="btn btn-primary" style="width:100%;">Call (07) 3399 9393</a>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <iframe
+            class="map-frame"
+            title="Map for Mayfair Nails at 151-155 Oxford St, Bulimba"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=153.0550%2C-27.4541%2C153.0630%2C-27.4491&layer=mapnik&marker=-27.4515833%2C153.0590229">
+          </iframe>
+          <div class="map-footer">
+            <span><strong>Shop 5-6, 151-155 Oxford St</strong>, Bulimba QLD 4171</span>
+            <a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=151-155+Oxford+Street+Bulimba+QLD+4171">Open in Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Mayfair Nails &middot; Shop 5-6, 151-155 Oxford Street, Bulimba QLD 4171 &middot; (07) 3399 9393
+    </div>
+  </footer>
+
+  <div class="mobile-call-bar">
+    <a href="tel:+61733999393" class="btn btn-primary">Call Salon</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=151-155+Oxford+Street+Bulimba+QLD+4171" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Directions</a>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.service-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        cards.forEach((card) => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
