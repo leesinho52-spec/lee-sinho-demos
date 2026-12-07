@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lee Sinho | Official AI Software Deals &amp; Lifetime Price Comparison</title>
+  <meta name="description" content="Compare $240+/yr AI SaaS subscriptions against official lifetime deals, StackSocial bundles, and BYOK licenses. Vendor-issued keys only." />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+      --border: #e2e8f0;
+      --navy: #0b1220;
+      --navy-card: #131d33;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --max-w: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 18, 32, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      background: #2563eb;
+      color: #ffffff !important;
+      font-weight: 600;
+      padding: 7px 14px !important;
+    }
+
+    .nav-cta:hover {
+      background: #1d4ed8 !important;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(160deg, #0b1220 0%, #13203b 100%);
+      color: #f8fafc;
+      padding: 56px 0 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.03rem;
+      max-width: 60ch;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-summary {
+      background: var(--navy-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .stat-val.green {
+      color: #6ee7b7;
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: 1.5rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* Calculator */
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+    }
+
+    .calc-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .calc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: var(--surface-alt);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .calc-item.active {
+      border-color: var(--blue);
+      background: #eff6ff;
+    }
+
+    .calc-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .calc-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .calc-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .calc-meta {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .calc-prices {
+      text-align: right;
+      font-size: 0.85rem;
+    }
+
+    .calc-prices strong {
+      display: block;
+      color: var(--green);
+      font-size: 0.95rem;
+    }
+
+    .calc-output {
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .horizon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .horizon-row input[type="range"] {
+      width: 140px;
+      accent-color: #10b981;
+    }
+
+    .bar-group {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      color: #cbd5e1;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill.saas {
+      background: #f87171;
+    }
+
+    .bar-fill.deal {
+      background: #10b981;
+    }
+
+    .savings-callout {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .savings-callout span {
+      display: block;
+      font-size: 0.8rem;
+      color: #a7f3d0;
+    }
+
+    .savings-callout strong {
+      font-size: 1.7rem;
+      color: #ffffff;
+    }
+
+    /* Filters */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .controls-top {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input,
+    .select-input {
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.92rem;
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+    }
+
+    .select-input {
+      flex: 0 1 200px;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Deal Cards Grid */
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .deal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .deal-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-source {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .badge-save {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .deal-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .deal-cat {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .deal-desc {
+      font-size: 0.91rem;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    .price-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-deal {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .price-deal small {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .price-saas {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      text-align: right;
+    }
+
+    .price-saas s {
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    .deal-meta-list {
+      list-style: none;
+      display: grid;
+      gap: 5px;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    .deal-meta-list li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .card-cta {
+      width: 100%;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+      display: inline-block;
+      transition: background 0.15s ease;
+    }
+
+    .card-cta:hover {
+      background: var(--blue);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tbl-link {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .tbl-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Trust & Cross-links */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+    }
+
+    .panel p,
+    .panel li {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .panel ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .promo-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .promo-banner p {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      margin-top: 4px;
+      max-width: 56ch;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0 40px;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .calc-card,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .deals-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .deals-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 36px 0 32px;
+      }
+
+      .hero-summary {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">LS</span>
+        <span>Lee Sinho | Official AI Deals</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#calculator">Savings Calculator</a>
+        <a href="#deals">12 Deals</a>
+        <a href="#compare">Price Table</a>
+        <a href="https://leesinho52-spec.github.io/lee-sinho-demos/" target="_blank" rel="noopener noreferrer">Live Demos</a>
+        <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer" class="nav-cta">Payhip Studio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">100% Vendor-Issued Licenses &amp; BYOK</span>
+          <h1>Cut $240+/yr AI subscriptions down to one-time software deals.</h1>
+          <p>
+            Every listing below points to an official marketplace or partner offer (AppSumo, StackSocial, Impact, and direct BYOK licenses). You pay the vendor once or lock an annual partner discount, redeem your own license key, and avoid shared-account bans.
+          </p>
+          <div class="hero-actions">
+            <a href="#deals" class="btn btn-primary">Browse 12 Verified Deals</a>
+            <a href="#calculator" class="btn btn-ghost">Run 3-Year Cost Check</a>
+          </div>
+        </div>
+        <div class="hero-summary" aria-label="Catalog overview">
+          <div class="stat-box">
+            <div class="stat-val">12 Tools</div>
+            <div class="stat-lbl">Curated AI &amp; creator deals</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val green">68% to 90%+</div>
+            <div class="stat-lbl">Discount vs annual SaaS</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">30 to 60 Days</div>
+            <div class="stat-lbl">Marketplace refund window</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">0 Shared Logins</div>
+            <div class="stat-lbl">Direct license keys only</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Subscription vs Lifetime &amp; BYOK Calculator</h2>
+            <p class="section-sub">Toggle the tools you use to compare recurring SaaS bills against one-time deal pricing.</p>
+          </div>
+        </div>
+        <div class="calc-card">
+          <div class="calc-list" id="calcList"></div>
+          <div class="calc-output">
+            <div>
+              <div class="horizon-row">
+                <label for="yearsRange">Comparison window: <strong id="yearsLabel">3 years</strong></label>
+                <input type="range" id="yearsRange" min="1" max="5" value="3" />
+              </div>
+              <div class="bar-group" style="margin-top: 18px;">
+                <div>
+                  <div class="bar-label">
+                    <span>Standard Monthly SaaS Cost</span>
+                    <strong id="saasTotal">$0</strong>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill saas" id="saasBar" style="width: 100%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="bar-label">
+                    <span>One-Time Deal + Partner Cost</span>
+                    <strong id="dealTotal">$0</strong>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill deal" id="dealBar" style="width: 20%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="savings-callout">
+              <span>Estimated savings over selected window</span>
+              <strong id="netSavings">$0 saved</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="deals">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>12 Official AI &amp; Creator Software Deals</h2>
+            <p class="section-sub">Filter by workflow category or deal platform. All prices shown in USD.</p>
+          </div>
+          <span id="visibleCount" class="badge badge-source">Showing 12 of 12</span>
+        </div>
+
+        <div class="controls">
+          <div class="controls-top">
+            <input type="search" id="searchInput" class="search-input" placeholder="Search tool, category, or platform (e.g. TypingMind, video, AppSumo)..." aria-label="Search deals" />
+            <select id="platformSelect" class="select-input" aria-label="Filter by platform">
+              <option value="all">All Platforms</option>
+              <option value="AppSumo">AppSumo LTD</option>
+              <option value="StackSocial">StackSocial</option>
+              <option value="Official BYOK">Official BYOK</option>
+              <option value="Impact Partner">Impact Partner</option>
+            </select>
+            <select id="sortSelect" class="select-input" aria-label="Sort deals">
+              <option value="savings">Sort: Highest Savings %</option>
+              <option value="priceAsc">Sort: Lowest Deal Price</option>
+              <option value="priceDesc">Sort: Highest Deal Price</option>
+              <option value="name">Sort: Name A to Z</option>
+            </select>
+          </div>
+          <div class="pill-row" id="categoryPills" role="group" aria-label="Category filter">
+            <button type="button" class="pill active" data-cat="all">All (12)</button>
+            <button type="button" class="pill" data-cat="BYOK Chat">BYOK Chat</button>
+            <button type="button" class="pill" data-cat="Video & Audio">Video &amp; Audio</button>
+            <button type="button" class="pill" data-cat="SEO & Writing">SEO &amp; Writing</button>
+            <button type="button" class="pill" data-cat="Bundles & Web">Bundles &amp; Web</button>
+          </div>
+        </div>
+
+        <div class="deals-grid" id="dealsGrid"></div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Side-by-Side Price Comparison</h2>
+            <p class="section-sub">Year-1 savings compare the deal price against the standard annual subscription rate.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Software</th>
+                <th>Platform</th>
+                <th>Category</th>
+                <th>Standard SaaS</th>
+                <th>Deal Price</th>
+                <th>Year-1 Savings</th>
+                <th>Refund Policy</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="two-col">
+          <div class="panel">
+            <h3>How BYOK Saves Money Without Account Bans</h3>
+            <p>
+              ChatGPT Plus and Claude Pro cost $20/mo each ($240/yr per seat). With a Bring-Your-Own-Key (BYOK) desktop or web client like TypingMind or BoltAI, you buy the interface once and connect official API keys from OpenAI, Anthropic, or Gemini.
+            </p>
+            <ul>
+              <li>Pay only for actual token usage instead of flat monthly fees.</li>
+              <li>Switch models in one thread without paying for three separate subscriptions.</li>
+              <li>Keep prompts and API keys stored locally under your own billing account.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Why We Never List Grey-Market Logins</h3>
+            <p>
+              Cheap Telegram group-buy accounts and shared logins get suspended without warning and put client files at risk. Every tool on this page uses official vendor checkout.
+            </p>
+            <ul>
+              <li>License keys redeem directly into your own email and account.</li>
+              <li>Protected by standard marketplace policies (60 days on AppSumo, 30 days on StackSocial).</li>
+              <li>Need setup templates? Check the BYOK kits in our Payhip store below.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="promo-banner" style="margin-top: 22px;">
+          <div>
+            <h3>Ready-to-Use AI Workflows &amp; BYOK Starter Kits</h3>
+            <p>
+              Pair these lifetime tools with pre-built prompt packs, client delivery sheets, and BYOK setup guides from Lee Sinho Studio, or inspect live interactive tool demos first.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Payhip Studio</a>
+            <a href="https://leesinho52-spec.github.io/lee-sinho-demos/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Explore Live Demos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="posters">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Shareable Price Comparison Posters</h2>
+            <p class="section-sub">Quick visual breakdowns comparing $240+/yr SaaS tools against one-time BYOK and lifetime offers.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
+          <a href="./posters/poster_01.png" target="_blank" rel="noopener noreferrer" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:block;"><img src="./posters/poster_01.png" alt="BYOK vs SaaS Comparison Poster 1" style="width:100%;height:auto;display:block;" /></a>
+          <a href="./posters/poster_02.png" target="_blank" rel="noopener noreferrer" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:block;"><img src="./posters/poster_02.png" alt="BYOK vs SaaS Comparison Poster 2" style="width:100%;height:auto;display:block;" /></a>
+          <a href="./posters/poster_03.png" target="_blank" rel="noopener noreferrer" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:block;"><img src="./posters/poster_03.png" alt="BYOK vs SaaS Comparison Poster 3" style="width:100%;height:auto;display:block;" /></a>
+          <a href="./posters/poster_04.png" target="_blank" rel="noopener noreferrer" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:block;"><img src="./posters/poster_04.png" alt="BYOK vs SaaS Comparison Poster 4" style="width:100%;height:auto;display:block;" /></a>
+          <a href="./posters/poster_05.png" target="_blank" rel="noopener noreferrer" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:block;"><img src="./posters/poster_05.png" alt="BYOK vs SaaS Comparison Poster 5" style="width:100%;height:auto;display:block;" /></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Lee Sinho</strong> | Digital Workflows &amp; Official Software Deals | Contact: <a href="mailto:leesinho52@gmail.com" style="color: var(--blue);">leesinho52@gmail.com</a>
+      </div>
+      <div>
+        Affiliate disclosure: Deals marked with partner links may earn Lee Sinho a commission at no extra cost to you. Verify final tier limits on the vendor checkout page before purchase.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DEALS = [
+      {
+        id: 1,
+        name: "TypingMind",
+        category: "BYOK Chat",
+        platform: "Official BYOK",
+        dealPrice: 39,
+        dealUnit: "one-time",
+        saasPrice: 240,
+        saasLabel: "$240/yr ($20/mo single AI sub)",
+        discountPct: 84,
+        policy: "14-day vendor refund",
+        summary: "Multi-model web workspace for GPT, Claude, and Gemini using your own API keys, prompt library, and local chat search.",
+        highlights: ["No monthly seat fee", "Works with OpenAI, Claude, Gemini", "Custom agents and plugins"],
+        link: "[INSERT_AFFILIATE_LINK_01]"
+      },
+      {
+        id: 2,
+        name: "BoltAI",
+        category: "BYOK Chat",
+        platform: "Official BYOK",
+        dealPrice: 59,
+        dealUnit: "perpetual promo",
+        saasPrice: 240,
+        saasLabel: "$240/yr ($20/mo AI desktop sub)",
+        discountPct: 75,
+        policy: "14-day vendor refund + 1 yr updates",
+        summary: "Native desktop AI client with inline system-wide commands, local model support, and direct API key integration.",
+        highlights: ["System-wide text shortcuts", "Supports local Ollama models", "Perpetual local license"],
+        link: "[INSERT_AFFILIATE_LINK_02]"
+      },
+      {
+        id: 3,
+        name: "1min.AI Pro",
+        category: "Bundles & Web",
+        platform: "StackSocial",
+        dealPrice: 29.99,
+        dealUnit: "lifetime",
+        saasPrice: 239.88,
+        saasLabel: "$239.88/yr ($19.99/mo Pro plan)",
+        discountPct: 87,
+        policy: "30-day StackSocial return policy",
+        summary: "All-in-one browser suite bundling multi-model text chat, image tools, audio cleanup, and PDF summaries on a monthly credit pool.",
+        highlights: ["Multi-model chat and image tools", "No separate API keys needed", "Built-in PDF and audio utilities"],
+        link: "[INSERT_AFFILIATE_LINK_03]"
+      },
+      {
+        id: 4,
+        name: "Lifetime AI Stack Bundle (5 Apps)",
+        category: "Bundles & Web",
+        platform: "StackSocial",
+        dealPrice: 49.97,
+        dealUnit: "lifetime bundle",
+        saasPrice: 499,
+        saasLabel: "$499+/yr combined ($1,811 retail value)",
+        discountPct: 90,
+        policy: "30-day unredeemed credit return",
+        summary: "Five lifetime apps in one checkout: AskAnyModel AI, 1ForAll AI Pro, PromptBuilder Starter, Voibe dictation, and Leelo AI narration.",
+        highlights: ["5 separate lifetime licenses", "Side-by-side model comparison", "Voice dictation and TTS included"],
+        link: "[INSERT_AFFILIATE_LINK_04]"
+      },
+      {
+        id: 5,
+        name: "NeuronWriter Tier 1",
+        category: "SEO & Writing",
+        platform: "AppSumo",
+        dealPrice: 89,
+        dealUnit: "lifetime",
+        saasPrice: 276,
+        saasLabel: "$276/yr ($23/mo Bronze plan)",
+        discountPct: 68,
+        policy: "60-day AppSumo guarantee",
+        summary: "NLP-backed SEO content editor that scores pages against top Google results and drafts structured articles.",
+        highlights: ["SERP competitor NLP analysis", "Content score checklist", "Stackable code tiers"],
+        link: "[INSERT_AFFILIATE_LINK_05]"
+      },
+      {
+        id: 6,
+        name: "Nuwtonic SEO",
+        category: "SEO & Writing",
+        platform: "AppSumo",
+        dealPrice: 69,
+        dealUnit: "lifetime",
+        saasPrice: 348,
+        saasLabel: "$348/yr ($29/mo SaaS equivalent)",
+        discountPct: 80,
+        policy: "60-day AppSumo guarantee",
+        summary: "Rank tracker and page optimizer tuned for both traditional search results and AI answer engine citations.",
+        highlights: ["Tracks search and GEO visibility", "On-page optimization audits", "One-time Tier 1 access"],
+        link: "[INSERT_AFFILIATE_LINK_06]"
+      },
+      {
+        id: 7,
+        name: "MagicCanvas",
+        category: "Video & Audio",
+        platform: "AppSumo",
+        dealPrice: 59,
+        dealUnit: "lifetime",
+        saasPrice: 360,
+        saasLabel: "$360/yr ($30/mo generator sub)",
+        discountPct: 84,
+        policy: "60-day AppSumo guarantee",
+        summary: "Single canvas for generating short video clips and marketing visuals across multiple modern video and image backends.",
+        highlights: ["Multi-model video and image studio", "Replaces separate media subs", "Commercial usage rights"],
+        link: "[INSERT_AFFILIATE_LINK_07]"
+      },
+      {
+        id: 8,
+        name: "Jupitrr AI",
+        category: "Video & Audio",
+        platform: "AppSumo",
+        dealPrice: 59,
+        dealUnit: "lifetime",
+        saasPrice: 288,
+        saasLabel: "$288/yr ($24/mo creator plan)",
+        discountPct: 80,
+        policy: "60-day AppSumo guarantee",
+        summary: "Turns raw talking-head recordings into vertical social clips with automatic B-roll, captions, and pacing cuts.",
+        highlights: ["Automated B-roll insertion", "Dynamic word-level captions", "Fast vertical clip export"],
+        link: "[INSERT_AFFILIATE_LINK_08]"
+      },
+      {
+        id: 9,
+        name: "Voicina",
+        category: "Video & Audio",
+        platform: "AppSumo",
+        dealPrice: 69,
+        dealUnit: "lifetime",
+        saasPrice: 468,
+        saasLabel: "$468/yr ($39/mo localization tier)",
+        discountPct: 85,
+        policy: "60-day AppSumo guarantee",
+        summary: "Translates and dubs creator videos into 125+ languages with voice cloning and branded subtitle styling.",
+        highlights: ["125+ target languages", "Voice cloning and lip-sync options", "Subtitle styling presets"],
+        link: "[INSERT_AFFILIATE_LINK_09]"
+      },
+      {
+        id: 10,
+        name: "Unmixr AI",
+        category: "Video & Audio",
+        platform: "AppSumo",
+        dealPrice: 79,
+        dealUnit: "lifetime",
+        saasPrice: 348,
+        saasLabel: "$348/yr ($29/mo studio plan)",
+        discountPct: 77,
+        policy: "60-day AppSumo guarantee",
+        summary: "Combines AI text-to-speech narration, audio transcription, and multilingual video dubbing inside one browser editor.",
+        highlights: ["Studio TTS + dubbing in one tool", "Built-in transcription editor", "One-time lifetime fee"],
+        link: "[INSERT_AFFILIATE_LINK_10]"
+      },
+      {
+        id: 11,
+        name: "AdaptlyPost",
+        category: "SEO & Writing",
+        platform: "AppSumo",
+        dealPrice: 59,
+        dealUnit: "lifetime",
+        saasPrice: 300,
+        saasLabel: "$300/yr ($25/mo scheduler tier)",
+        discountPct: 80,
+        policy: "60-day AppSumo guarantee",
+        summary: "Plans, drafts, and schedules posts across 14 social networks with AI caption rewrites and visual generation.",
+        highlights: ["14 supported social channels", "Calendar queue and auto-posting", "Built-in caption variants"],
+        link: "[INSERT_AFFILIATE_LINK_11]"
+      },
+      {
+        id: 12,
+        name: "Hostinger + AI Website Builder",
+        category: "Bundles & Web",
+        platform: "Impact Partner",
+        dealPrice: 35.88,
+        dealUnit: "first year ($2.99/mo)",
+        saasPrice: 143.88,
+        saasLabel: "$143.88/yr standard renewal",
+        discountPct: 75,
+        policy: "30-day money-back guarantee",
+        summary: "Managed web hosting with an AI site builder, free domain on annual tiers, and SSL for launching affiliate hubs or client sites.",
+        highlights: ["75% off first-year partner rate", "Includes AI site generator", "30-day refund guarantee"],
+        link: "[INSERT_AFFILIATE_LINK_12]"
+      }
+    ];
+
+    const CALC_PRESETS = [
+      { id: "chat", label: "AI Chat Workspace (TypingMind BYOK)", saasYr: 240, dealOnce: 39, checked: true },
+      { id: "video", label: "AI Video & Clips (MagicCanvas + Jupitrr)", saasYr: 648, dealOnce: 118, checked: true },
+      { id: "dubbing", label: "Video Dubbing (Voicina 125+ langs)", saasYr: 468, dealOnce: 69, checked: false },
+      { id: "seo", label: "SEO Content Suite (NeuronWriter)", saasYr: 276, dealOnce: 89, checked: true },
+      { id: "social", label: "14-Channel Social Scheduler (AdaptlyPost)", saasYr: 300, dealOnce: 59, checked: false }
+    ];
+
+    const state = {
+      category: "all",
+      platform: "all",
+      search: "",
+      sort: "savings"
+    };
+
+    const calcListEl = document.getElementById("calcList");
+    const yearsRangeEl = document.getElementById("yearsRange");
+    const yearsLabelEl = document.getElementById("yearsLabel");
+    const saasTotalEl = document.getElementById("saasTotal");
+    const dealTotalEl = document.getElementById("dealTotal");
+    const saasBarEl = document.getElementById("saasBar");
+    const dealBarEl = document.getElementById("dealBar");
+    const netSavingsEl = document.getElementById("netSavings");
+
+    const dealsGridEl = document.getElementById("dealsGrid");
+    const compareBodyEl = document.getElementById("compareBody");
+    const visibleCountEl = document.getElementById("visibleCount");
+    const searchInputEl = document.getElementById("searchInput");
+    const platformSelectEl = document.getElementById("platformSelect");
+    const sortSelectEl = document.getElementById("sortSelect");
+    const categoryPillsEl = document.getElementById("categoryPills");
+
+    function formatUSD(num) {
+      return "$" + Number(num).toLocaleString("en-US", { minimumFractionDigits: num % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+    }
+
+    function renderCalculator() {
+      calcListEl.innerHTML = "";
+      CALC_PRESETS.forEach((item, idx) => {
+        const label = document.createElement("label");
+        label.className = "calc-item" + (item.checked ? " active" : "");
+        label.innerHTML =
+          '<div class="calc-item-left">' +
+            '<input type="checkbox" data-idx="' + idx + '"' + (item.checked ? " checked" : "") + " />" +
+            "<div>" +
+              '<div class="calc-title">' + item.label + "</div>" +
+              '<div class="calc-meta">Standard SaaS: ' + formatUSD(item.saasYr) + "/yr</div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="calc-prices">' +
+            "<strong>" + formatUSD(item.dealOnce) + " once</strong>" +
+          "</div>";
+        const cb = label.querySelector("input");
+        cb.addEventListener("change", function () {
+          CALC_PRESETS[idx].checked = cb.checked;
+          renderCalculator();
+        });
+        calcListEl.appendChild(label);
+      });
+
+      const years = Number(yearsRangeEl.value);
+      yearsLabelEl.textContent = years + (years === 1 ? " year" : " years");
+
+      let saasSum = 0;
+      let dealSum = 0;
+      CALC_PRESETS.forEach((item) => {
+        if (item.checked) {
+          saasSum += item.saasYr * years;
+          dealSum += item.dealOnce;
+        }
+      });
+
+      const savings = Math.max(0, saasSum - dealSum);
+      saasTotalEl.textContent = formatUSD(saasSum);
+      dealTotalEl.textContent = formatUSD(dealSum);
+      netSavingsEl.textContent = formatUSD(savings) + " saved";
+
+      if (saasSum === 0) {
+        saasBarEl.style.width = "0%";
+        dealBarEl.style.width = "0%";
+      } else {
+        saasBarEl.style.width = "100%";
+        const pct = Math.min(100, Math.max(4, Math.round((dealSum / saasSum) * 100)));
+        dealBarEl.style.width = pct + "%";
+      }
+    }
+
+    function getFilteredDeals() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = DEALS.filter((d) => {
+        if (state.category !== "all" && d.category !== state.category) return false;
+        if (state.platform !== "all" && d.platform !== state.platform) return false;
+        if (q) {
+          const hay = (d.name + " " + d.category + " " + d.platform + " " + d.summary).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (state.sort === "savings") return b.discountPct - a.discountPct;
+        if (state.sort === "priceAsc") return a.dealPrice - b.dealPrice;
+        if (state.sort === "priceDesc") return b.dealPrice - a.dealPrice;
+        return a.name.localeCompare(b.name);
+      });
+
+      return filtered;
+    }
+
+    function renderDeals() {
+      const list = getFilteredDeals();
+      visibleCountEl.textContent = "Showing " + list.length + " of " + DEALS.length;
+
+      if (list.length === 0) {
+        dealsGridEl.innerHTML = '<div class="empty-state">No deals match your current filter. Try clearing the search box or switching categories.</div>';
+        return;
+      }
+
+      dealsGridEl.innerHTML = list.map((d) => {
+        const bullets = d.highlights.map((h) => "<li>" + h + "</li>").join("");
+        return (
+          '<article class="deal-card">' +
+            "<div>" +
+              '<div class="card-top">' +
+                '<span class="badge badge-source">' + d.platform + "</span>" +
+                '<span class="badge badge-save">Save ' + d.discountPct + "%</span>" +
+              "</div>" +
+              '<h3 class="deal-name">' + d.name + "</h3>" +
+              '<div class="deal-cat">' + d.category + " | " + d.policy + "</div>" +
+              '<p class="deal-desc">' + d.summary + "</p>" +
+            "</div>" +
+            '<div style="display: grid; gap: 12px;">' +
+              '<div class="price-box">' +
+                '<div class="price-deal">' + formatUSD(d.dealPrice) + " <small>" + d.dealUnit + "</small></div>" +
+                '<div class="price-saas">vs <s>' + formatUSD(d.saasPrice) + "/yr</s></div>" +
+              "</div>" +
+              '<ul class="deal-meta-list">' + bullets + "</ul>" +
+              '<a class="card-cta" href="' + d.link + '" target="_blank" rel="noopener noreferrer sponsored">View Official Deal</a>' +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    function renderTable() {
+      compareBodyEl.innerHTML = DEALS.map((d) => {
+        return (
+          "<tr>" +
+            "<td><strong>" + d.name + "</strong></td>" +
+            "<td>" + d.platform + "</td>" +
+            "<td>" + d.category + "</td>" +
+            "<td>" + d.saasLabel + "</td>" +
+            "<td><strong>" + formatUSD(d.dealPrice) + "</strong> (" + d.dealUnit + ")</td>" +
+            '<td><span class="badge badge-save">' + d.discountPct + "% off</span></td>" +
+            "<td>" + d.policy + "</td>" +
+            '<td><a class="tbl-link" href="' + d.link + '" target="_blank" rel="noopener noreferrer sponsored">Get Deal</a></td>' +
+          "</tr>"
+        );
+      }).join("");
+    }
+
+    yearsRangeEl.addEventListener("input", renderCalculator);
+    searchInputEl.addEventListener("input", function () {
+      state.search = searchInputEl.value;
+      renderDeals();
+    });
+    platformSelectEl.addEventListener("change", function () {
+      state.platform = platformSelectEl.value;
+      renderDeals();
+    });
+    sortSelectEl.addEventListener("change", function () {
+      state.sort = sortSelectEl.value;
+      renderDeals();
+    });
+
+    categoryPillsEl.querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        categoryPillsEl.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.category = btn.getAttribute("data-cat");
+        renderDeals();
+      });
+    });
+
+    renderCalculator();
+    renderDeals();
+    renderTable();
+  </script>
+</body>
+</html>
