@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lee Sinho | Local Shop Web Demos &amp; Media Kit</title>
+  <title>Lee Sinho | Local Shop Web Demos, AI Deals &amp; Setup</title>
   <style>
     :root {
       --bg: #faf8f5;
@@ -52,20 +52,24 @@
       color: var(--muted);
       font-size: 15px;
     }
-    .banner {
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
       margin-top: 24px;
+    }
+    .banner-card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 18px 20px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 14px;
     }
-    .banner p {
-      margin: 4px 0 0;
+    .banner-card p {
+      margin: 6px 0 0;
       color: var(--muted);
       font-size: 14px;
     }
@@ -79,6 +83,7 @@
       font-size: 14px;
       font-weight: 600;
       white-space: nowrap;
+      align-self: flex-start;
     }
     h2 {
       margin: 30px 0 14px;
@@ -142,12 +147,28 @@
       </div>
     </header>
 
-    <section class="banner">
-      <div>
-        <strong>AI Creator Media Kit &amp; Demo Packages</strong>
-        <p>Rates, turnaround, and recent product walkthrough samples for software teams.</p>
+    <section class="featured-grid">
+      <div class="banner-card">
+        <div>
+          <strong>AI Deals Hub (BYOK &amp; Lifetime Tools)</strong>
+          <p>Official vendor deals and 3-year savings calculator comparing $240+/yr AI subscriptions against one-time tools.</p>
+        </div>
+        <a class="btn" href="./ai-deals/">Open AI Deals Hub</a>
       </div>
-      <a class="btn" href="./ai_creator_mediakit.html">View Media Kit</a>
+      <div class="banner-card">
+        <div>
+          <strong>1-on-1 AI Setup ($79)</strong>
+          <p>45-minute live Zoom or Google Meet call setting up your private API workspace with a hard $5 monthly cap.</p>
+        </div>
+        <a class="btn" href="./setup-service/">View 1-on-1 Setup ($79)</a>
+      </div>
+      <div class="banner-card">
+        <div>
+          <strong>AI Creator Media Kit</strong>
+          <p>Rates, turnaround, and recent product walkthrough samples for software teams.</p>
+        </div>
+        <a class="btn" href="./ai_creator_mediakit.html">View Media Kit</a>
+      </div>
     </section>
 
     <h2>Local Business Demo Sites (15)</h2>
