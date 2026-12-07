@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Done-For-You 1-on-1 AI Setup Session | Lee Sinho</title>
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --ink: #1b242c;
+      --muted: #52606d;
+      --accent: #0f766e;
+      --accent-dark: #0d5e58;
+      --accent-soft: #e6f4f1;
+      --border: #dfd9cf;
+      --warm: #b45309;
+      --warm-soft: #fef3c7;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16.5px;
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .nav-cta:hover { background: var(--accent-dark); }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 36px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 36px;
+      line-height: 1.18;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p.lead {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0 0 24px;
+      max-width: 720px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .price-note {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 32px;
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fcfbf9;
+    }
+
+    .step-time {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    .trust-banner {
+      background: var(--warm-soft);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      font-size: 15.5px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 6px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-a {
+      display: none;
+      color: var(--muted);
+      padding: 6px 0 4px;
+      font-size: 15.5px;
+    }
+
+    .faq-item.open .faq-a { display: block; }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 1fr; gap: 4px; }
+      .hero { padding: 26px 22px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">Lee Sinho | Personal AI Setup</div>
+      <a class="nav-cta" href="mailto:leesinho52@gmail.com?subject=Book%201-on-1%20AI%20Setup%20(%2479)">Book Your Session ($79)</a>
+    </nav>
+
+    <header class="hero">
+      <span class="pill">45-MINUTE LIVE ZOOM OR GOOGLE MEET | $79 ONE-TIME</span>
+      <h1>Get Your Own Private AI Workspace Set Up in 45 Minutes, Without the $20 to $200/Month Bill</h1>
+      <p class="lead">
+        Built for older adults, college students, and busy small business owners who want AI that works reliably on their own computer without confusing menus, developer jargon, or recurring subscription fees.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="mailto:leesinho52@gmail.com?subject=Book%201-on-1%20AI%20Setup%20(%2479)">Email Lee to Schedule ($79)</a>
+        <span class="price-note">Includes the $29 Personal AI Kit + live screen-share setup + 7-day email support</span>
+      </div>
+    </header>
+
+    <section class="grid-3">
+      <div class="card">
+        <h3>1. Official Account, Your Control</h3>
+        <p>We set up your own official Google Gemini or OpenAI API account together. You type your own login and card details privately on your screen.</p>
+      </div>
+      <div class="card">
+        <h3>2. Hard $5 Monthly Cap</h3>
+        <p>We turn off auto-recharge and set a strict $5 or $10 spending ceiling so you never wake up to an unexpected bill.</p>
+      </div>
+      <div class="card">
+        <h3>3. Practiced on Real Tasks</h3>
+        <p>Before we hang up, we run 3 of your real daily tasks together (emails, study notes, invoices, or bills) and save 5 custom shortcuts.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What Happens During Our 45 Minutes Together</h2>
+      <div class="timeline">
+        <div class="step">
+          <div class="step-time">Minutes 0 to 5</div>
+          <div><strong>Plain-English Goal Check:</strong> Tell me what you actually want help with (letters, studying, shop replies, spreadsheets) and which computer or tablet you use.</div>
+        </div>
+        <div class="step">
+          <div class="step-time">Minutes 5 to 20</div>
+          <div><strong>Official API Key &amp; Spending Cap:</strong> I guide you click by click to create your official API key (Google Gemini, OpenAI, or Claude) and set your $5 cap.</div>
+        </div>
+        <div class="step">
+          <div class="step-time">Minutes 20 to 35</div>
+          <div><strong>Install &amp; Bookmark Your Workspace:</strong> We place your local Personal AI Workspace on your Desktop or browser bookmarks bar, connect your key locally, and verify it works.</div>
+        </div>
+        <div class="step">
+          <div class="step-time">Minutes 35 to 45</div>
+          <div><strong>Hands-On Practice &amp; Cheat Sheet:</strong> You test 3 real prompts while I watch, save your top 5 personal templates, and get a printable PDF guide for later.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-banner">
+      <strong>Privacy Promise:</strong> I never ask for your email password, bank details, or API keys. During screen sharing, you pause sharing whenever typing a password or payment number, and your API key stays saved only in your own browser.
+    </div>
+
+    <section class="section">
+      <h2>Common Questions</h2>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Do I need any technical or coding skills? <span>+</span></button>
+        <div class="faq-a">No. If you know how to open a web browser and join a Zoom or Google Meet link, that is all you need. I move at your pace and skip tech jargon.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Will I still pay OpenAI or Google after this session? <span>+</span></button>
+        <div class="faq-a">Only for the small amount you use. Google Gemini has a free tier for light personal use, and OpenAI or Anthropic use prepaid $5 credits that typically last 2 to 4 months for everyday tasks.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">What if I forget how to open it next week? <span>+</span></button>
+        <div class="faq-a">We put a clear bookmark right on your browser bar and a shortcut on your Desktop. You also receive the printable beginner guide and 7 days of email follow-up at leesinho52@gmail.com.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Can I book this for an older parent or small shop team member? <span>+</span></button>
+        <div class="faq-a">Yes. Many buyers book a session for a parent, college student, or front-desk staff member and join the call together.</div>
+      </div>
+    </section>
+
+    <section class="section" style="text-align:center;">
+      <h2>Ready to Cancel the $20 to $200/Month Subscription?</h2>
+      <p style="color:var(--muted); margin:0 0 18px;">One-time $79 setup fee. Includes the full $29 Personal AI Kit, 45-minute live session, and 7-day support.</p>
+      <a class="btn-primary" href="mailto:leesinho52@gmail.com?subject=Book%201-on-1%20AI%20Setup%20(%2479)&body=Hi%20Lee%2C%0A%0AI%20would%20like%20to%20book%20the%2045-minute%20Done-For-You%20AI%20Setup%20Session%20(%2479).%0AMy%20time%20zone%20is%3A%20%0AMy%20computer%20(Windows%20or%20Mac)%3A%20">Send Booking Email to leesinho52@gmail.com</a>
+    </section>
+
+    <footer class="footer">
+      Lee Sinho | leesinho52@gmail.com | Official Bring-Your-Own-Key Setup Service
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      document.querySelectorAll(".faq-q").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = btn.parentElement;
+          var isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach(function (el) {
+            el.classList.remove("open");
+            el.querySelector("span").textContent = "+";
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            btn.querySelector("span").textContent = "-";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
