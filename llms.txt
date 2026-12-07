@@ -1,0 +1,49 @@
+# Lee Sinho Studio
+
+> Independent builder studio led by Lee Sinho (leesinho52@gmail.com) focused on local business web kits, Bring-Your-Own-Key (BYOK) AI workspaces, verified lifetime software comparisons, and short-form AI SaaS product demos.
+
+Lee Sinho Studio publishes interactive HTML tools, official vendor software comparisons, and practical digital kits on GitHub Pages and Payhip. All software deal listings link strictly to official vendor checkouts and authorized marketplaces (AppSumo, StackSocial, Impact) rather than shared or grey-market logins.
+
+## Primary Hubs
+
+- [Lee Sinho Demos & Local Shop Showcase](https://leesinho52-spec.github.io/lee-sinho-demos/): Main portfolio index linking all 15 local business demo sites, the AI Deals Hub, the 1-on-1 AI Setup Service, and the creator media kit.
+- [AI Deals Hub](https://leesinho52-spec.github.io/lee-sinho-demos/ai-deals/): Interactive price comparison and 3-year cost calculator covering 12 official BYOK clients and lifetime AI tools (TypingMind, BoltAI, 1min.AI Pro, StackSocial 5-App Bundle, NeuronWriter, Nuwtonic SEO, MagicCanvas, Jupitrr AI, Voicina, Unmixr AI, AdaptlyPost, Hostinger).
+- [1-on-1 AI Setup Service](https://leesinho52-spec.github.io/lee-sinho-demos/setup-service/): Landing page for a 45-minute live BYOK setup session ($79) that replaces recurring $20/month AI subscriptions with a local workspace and official API keys.
+- [AI Creator Media Kit](https://leesinho52-spec.github.io/lee-sinho-demos/ai_creator_mediakit.html): Collaboration specs, vertical demo workflow formats, and contact details for AI SaaS brand sponsorships and affiliate partnerships.
+
+## Digital Products (Payhip Store)
+
+Storefront: [Lee Sinho Studio on Payhip](https://payhip.com/LeeSinhoStudio)
+
+- [Freelance Client Onboarding Pack](https://payhip.com/b/9XOsc): $15.00 USD. Proposals, scope agreements, invoice sheets, and client outreach email templates for solo freelancers.
+- [SMB Cashflow & KPI Tracker Pro](https://payhip.com/b/t69Oe): $19.00 USD. Ready-to-use Excel and Google Sheets templates for tracking small-business cashflow, margins, and weekly KPIs.
+- [Local Shop Landing Page Kit](https://payhip.com/b/uj1Si): $29.00 USD. Three responsive HTML and CSS landing page templates built for local service businesses with zero framework bloat.
+- [Zero-Monthly-Fee Personal AI Kit](https://payhip.com/b/hF9eZ): $29.00 USD. Local BYOK workspace HTML app plus a beginner step-by-step API key guide for OpenAI, Anthropic, and Gemini.
+- [Done-For-You 1-on-1 AI Setup Session](https://payhip.com/b/J43Sc): $79.00 USD. 45-minute live setup session plus the full Personal AI Workspace, API guide, and client intake checklist.
+
+## 15 Local Shop Landing Page Demos
+
+Responsive single-file web demos built for local service operators across North America, the UK, and Australia:
+
+- [Aroma Spa & Nail Salon (Toronto)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/01_aroma_spa_nail_salon_toronto.html)
+- [Kyaw Tan Dental (Flushing)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/02_kyaw_tan_dental_flushing.html)
+- [Prime Mechanical (Toronto)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/03_prime_mechanical_toronto.html)
+- [Calm Indian Cow (London)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/04_calm_indian_cow_london.html)
+- [LJ Barber Shop (Austin)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/05_lj_barber_shop_austin.html)
+- [Maya Hair Salon (Toronto)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/06_maya_hair_salon_toronto.html)
+- [Perfection Nails (Seattle)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/07_perfection_nails_seattle.html)
+- [Taqueria Moran (Chicago)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/08_taqueria_moran_chicago.html)
+- [Saigon Barber (Seattle)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/09_saigon_barber_seattle.html)
+- [JI Plumbing (Ottawa)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/10_ji_plumbing_ottawa.html)
+- [Sunnyside Barber (Ottawa)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/11_sunnyside_barber_ottawa.html)
+- [New Cross Dental (Manchester)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/12_new_cross_dental_manchester.html)
+- [Happy Valley Cafe (Manchester)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/13_happy_valley_cafe_manchester.html)
+- [Mayfair Nails (Brisbane)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/14_mayfair_nails_brisbane.html)
+- [Narei Sushi (Brisbane)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/15_narei_sushi_brisbane.html)
+
+## Contact & Attribution
+
+- Builder: Lee Sinho
+- Email: `leesinho52@gmail.com`
+- GitHub: `https://github.com/leesinho52-spec/lee-sinho-demos`
+- Payhip Store: `https://payhip.com/LeeSinhoStudio`
