@@ -1,0 +1,30 @@
+# Robots policy for Lee Sinho Studio (https://leesinho52-spec.github.io/lee-sinho-demos/)
+# Allow standard search engines and AI search discovery crawlers full access to public pages,
+# demos, llms.txt, and pricing.md.
+
+User-agent: *
+Allow: /
+
+# OpenAI Search Discovery (ChatGPT Search)
+User-agent: OAI-SearchBot
+Allow: /
+
+# Perplexity Search Discovery
+User-agent: PerplexityBot
+Allow: /
+
+# Anthropic Search Discovery (Claude Search)
+User-agent: Claude-SearchBot
+Allow: /
+
+# User-Triggered Retrieval Agents
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+Sitemap: https://leesinho52-spec.github.io/lee-sinho-demos/sitemap.xml

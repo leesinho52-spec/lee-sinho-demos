@@ -1,273 +1,845 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
   <meta charset="utf-8" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Lee Sinho | Local Shop Web Demos, AI Deals &amp; Setup</title>
+
   <style>
+
     :root {
+
       --bg: #faf8f5;
+
       --card: #ffffff;
+
       --ink: #1f2421;
+
       --muted: #5c635e;
+
       --line: #e6e1d8;
+
       --accent: #2c5e4f;
+
       --accent-soft: #eef5f2;
+
     }
+
     * { box-sizing: border-box; }
+
     body {
+
       margin: 0;
+
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
       background: var(--bg);
+
       color: var(--ink);
+
       line-height: 1.55;
+
     }
+
     .wrap {
+
       max-width: 1040px;
+
       margin: 0 auto;
+
       padding: 36px 20px 64px;
+
     }
+
     header {
+
       display: flex;
+
       gap: 18px;
+
       align-items: center;
+
       padding-bottom: 24px;
+
       border-bottom: 1px solid var(--line);
+
       flex-wrap: wrap;
+
     }
+
     .avatar {
+
       width: 68px;
+
       height: 68px;
+
       border-radius: 14px;
+
       object-fit: cover;
+
       border: 1px solid var(--line);
+
     }
+
     h1 {
+
       margin: 0 0 4px;
+
       font-size: 24px;
+
       letter-spacing: -0.02em;
+
     }
+
     .lead {
+
       margin: 0;
+
       color: var(--muted);
+
       font-size: 15px;
+
     }
+
     .featured-grid {
+
       display: grid;
+
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
       gap: 14px;
+
       margin-top: 24px;
+
     }
+
     .banner-card {
+
       background: var(--card);
+
       border: 1px solid var(--line);
+
       border-radius: 12px;
+
       padding: 18px 20px;
+
       display: flex;
+
       flex-direction: column;
+
       justify-content: space-between;
+
       gap: 14px;
+
     }
+
     .banner-card p {
+
       margin: 6px 0 0;
+
       color: var(--muted);
+
       font-size: 14px;
+
     }
+
     .btn {
+
       display: inline-block;
+
       background: var(--accent);
+
       color: #ffffff;
+
       text-decoration: none;
+
       padding: 10px 16px;
+
       border-radius: 8px;
+
       font-size: 14px;
+
       font-weight: 600;
+
       white-space: nowrap;
+
       align-self: flex-start;
+
     }
+
     h2 {
+
       margin: 30px 0 14px;
+
       font-size: 18px;
+
     }
+
     .grid {
+
       display: grid;
+
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
       gap: 14px;
+
     }
+
     .card {
+
       background: var(--card);
+
       border: 1px solid var(--line);
+
       border-radius: 12px;
+
       padding: 18px;
+
       display: flex;
+
       flex-direction: column;
+
       gap: 8px;
+
     }
+
     .meta {
+
       font-size: 12px;
+
       font-weight: 600;
+
       color: var(--accent);
+
       background: var(--accent-soft);
+
       padding: 3px 9px;
+
       border-radius: 999px;
+
       align-self: flex-start;
+
     }
+
     .card h3 {
+
       margin: 2px 0 0;
+
       font-size: 16px;
+
     }
+
     .card p {
+
       margin: 0;
+
       font-size: 14px;
+
       color: var(--muted);
+
       flex: 1;
+
     }
+
     .link {
+
       margin-top: 6px;
+
       font-size: 14px;
+
       font-weight: 600;
+
       color: var(--accent);
+
       text-decoration: none;
+
     }
+
     .link:hover { text-decoration: underline; }
+
     footer {
+
       margin-top: 40px;
+
       font-size: 13px;
+
       color: var(--muted);
+
     }
+
   </style>
+
+  <!-- SEO_GEO_PATCH_START -->
+  <meta name="description" content="Lee Sinho Studio builds fast single-page websites for local businesses, clean small-business spreadsheet trackers, BYOK AI workspaces, and verified lifetime software comparisons." />
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/" />
+  <link rel="alternate" type="text/plain" title="LLM Context Guide" href="https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Structured Pricing for AI Agents" href="https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lee Sinho Studio" />
+  <meta property="og:title" content="Lee Sinho | Local Shop Web Demos, AI Deals &amp; Setup" />
+  <meta property="og:description" content="Fast single-page sites for local businesses, clean spreadsheets, and practical AI workflow teardowns." />
+  <meta property="og:url" content="https://leesinho52-spec.github.io/lee-sinho-demos/" />
+  <meta property="og:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Lee Sinho | Local Shop Web Demos, AI Deals &amp; Setup" />
+  <meta name="twitter:description" content="Fast single-page sites for local businesses, clean spreadsheets, and practical AI workflow teardowns." />
+  <meta name="twitter:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Lee Sinho Studio",
+  "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+  "logo": "https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png",
+  "email": "leesinho52@gmail.com",
+  "sameAs": [
+    "https://github.com/leesinho52-spec",
+    "https://payhip.com/LeeSinhoStudio",
+    "https://superteam.fun/earn/t/kinetixcraft"
+  ],
+  "description": "Independent builder studio offering local business landing page kits, Bring-Your-Own-Key (BYOK) AI workspaces, and verified lifetime AI software comparisons."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Lee Sinho Studio",
+  "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+  "description": "Portfolio of 27 live local business landing page demos, the AI Deals Hub, the $79 1-on-1 AI Setup Service, and the AI Creator Media Kit.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lee Sinho Studio",
+    "url": "https://leesinho52-spec.github.io/lee-sinho-demos/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Lee Sinho Studio Digital Kits & 1-on-1 AI Setup",
+  "url": "https://payhip.com/LeeSinhoStudio",
+  "numberOfItems": 5,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Product",
+        "name": "Freelance Client Onboarding Pack (Proposals, Scope, Invoice & Emails)",
+        "url": "https://payhip.com/b/9XOsc",
+        "brand": {
+          "@type": "Brand",
+          "name": "Lee Sinho Studio"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "15.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://payhip.com/b/9XOsc"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Product",
+        "name": "SMB Cashflow & KPI Tracker Pro (Excel & Google Sheets)",
+        "url": "https://payhip.com/b/t69Oe",
+        "brand": {
+          "@type": "Brand",
+          "name": "Lee Sinho Studio"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "19.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://payhip.com/b/t69Oe"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Product",
+        "name": "Local Shop Landing Page Kit (3 Responsive HTML/CSS Templates)",
+        "url": "https://payhip.com/b/uj1Si",
+        "brand": {
+          "@type": "Brand",
+          "name": "Lee Sinho Studio"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "29.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://payhip.com/b/uj1Si"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Product",
+        "name": "Zero-Monthly-Fee Personal AI Kit (Local BYOK Workspace + Beginner Guide)",
+        "url": "https://payhip.com/b/hF9eZ",
+        "brand": {
+          "@type": "Brand",
+          "name": "Lee Sinho Studio"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "29.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://payhip.com/b/hF9eZ"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Service",
+        "name": "Done-For-You 1-on-1 AI Setup Session (45-Min Live Setup + Full Kit)",
+        "serviceType": "Personal BYOK AI Workspace Setup",
+        "provider": {
+          "@type": "Organization",
+          "name": "Lee Sinho Studio",
+          "url": "https://leesinho52-spec.github.io/lee-sinho-demos/"
+        },
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/setup-service/",
+        "offers": {
+          "@type": "Offer",
+          "price": "79.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://payhip.com/b/J43Sc"
+        }
+      }
+    }
+  ]
+}
+  </script>
+<!-- SEO_GEO_PATCH_END -->
 </head>
+
 <body>
+
   <div class="wrap">
+
     <header>
+
       <img class="avatar" src="./brand_kit/avatar_leesinho_512.png" alt="Lee Sinho desk" />
+
       <div>
+
         <h1>Lee Sinho</h1>
+
         <p class="lead">Fast single-page sites for local businesses, clean spreadsheets, and practical AI workflow teardowns.</p>
+
       </div>
+
     </header>
 
+
+
     <section class="featured-grid">
+
       <div class="banner-card">
+
         <div>
+
           <strong>AI Deals Hub (BYOK &amp; Lifetime Tools)</strong>
+
           <p>Official vendor deals and 3-year savings calculator comparing $240+/yr AI subscriptions against one-time tools.</p>
+
         </div>
+
         <a class="btn" href="./ai-deals/">Open AI Deals Hub</a>
+
       </div>
+
       <div class="banner-card">
+
         <div>
+
           <strong>1-on-1 AI Setup ($79)</strong>
+
           <p>45-minute live Zoom or Google Meet call setting up your private API workspace with a hard $5 monthly cap.</p>
+
         </div>
+
         <a class="btn" href="./setup-service/">View 1-on-1 Setup ($79)</a>
+
       </div>
+
       <div class="banner-card">
+
         <div>
+
           <strong>AI Creator Media Kit</strong>
+
           <p>Rates, turnaround, and recent product walkthrough samples for software teams.</p>
+
         </div>
+
         <a class="btn" href="./ai_creator_mediakit.html">View Media Kit</a>
+
       </div>
+
     </section>
 
+
+
     <h2>Local Business Demo Sites (15)</h2>
+
+    <div class="grid">
+
+      <article class="card">
+
+        <div class="meta">Demo 01 · College St, Toronto</div>
+
+        <h3>Aroma Spa and Nail Salon</h3>
+
+        <p>Aroma Spa and Nail Salon at 605 College Street, Toronto. Manicures, gel nails, spa pedicures, and waxing. Call +1-647-350-9299.</p>
+
+        <a class="link" href="./demos/01_aroma_spa_nail_salon_toronto.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 02 · Flushing, NY</div>
+
+        <h3>Kyaw &amp; Tan Dental PC</h3>
+
+        <p>Kyaw and Tan Dental PC at 42-60 Main St, Suite 2J, Flushing, NY 11355. Family and restorative dentistry by Dr. Maung M. Kyaw and Dr. Yin Yin Tan. Call (718) 461-4678.</p>
+
+        <a class="link" href="./demos/02_kyaw_tan_dental_flushing.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 03 · Plumbing &amp; Heating, Toronto</div>
+
+        <h3>Prime Mechanical Co.</h3>
+
+        <p>Prime Mechanical Co. at 938 Queen Street East, Toronto, ON M4M 1J7. Local plumbing, water heater service, and heating repair in Leslieville and East Toronto. Call (416) 466-6923.</p>
+
+        <a class="link" href="./demos/03_prime_mechanical_toronto.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 04 · South Indian Street Food, Shoreditch London</div>
+
+        <h3>Calm Indian Cow</h3>
+
+        <p>Calm Indian Cow at 40 Clifton Street, London EC2A 4DX. Weekday South Indian street food lunches and private event catering in Shoreditch. Call +44 7711 888810.</p>
+
+        <a class="link" href="./demos/04_calm_indian_cow_london.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 05 · North Lamar, Austin TX</div>
+
+        <h3>LJ Barber Shop</h3>
+
+        <p>LJ Barber Shop at 7601 North Lamar Boulevard, Ste H, Austin, TX 78752. Haircuts, fades, beard trims, and lineups Tuesday through Saturday. Call (512) 680-9870.</p>
+
+        <a class="link" href="./demos/05_lj_barber_shop_austin.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 06 · 635 Bloor St W, Toronto</div>
+
+        <h3>Maya Hair Salon</h3>
+
+        <p>Maya Hair Salon at 635 Bloor Street West, Toronto, ON M6G 1K8. Haircuts, coloring, perms, and styling in Koreatown &amp; Bloorcourt. Walk-ins welcome. Call (416) 588-1480.</p>
+
+        <a class="link" href="./demos/06_maya_hair_salon_toronto.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 07 · Belltown, Seattle WA</div>
+
+        <h3>Perfection Nails Salon</h3>
+
+        <p>Perfection Nails Salon at 2133 5th Avenue, Suite B, Seattle, WA 98121. Gel manicures, dip powder, acrylic sets, and spa pedicures in Belltown. Call (206) 441-5881.</p>
+
+        <a class="link" href="./demos/07_perfection_nails_seattle.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 08 · Logan Square, Chicago IL</div>
+
+        <h3>Taqueria Moran</h3>
+
+        <p>Taqueria Moran at 2226 North California Avenue, Chicago, IL 60647. Tacos, burritos, quesadillas, and Mexican breakfast by the California Blue Line. Call (773) 235-2663.</p>
+
+        <a class="link" href="./demos/08_taqueria_moran_chicago.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 09 · Beacon Hill, Seattle WA</div>
+
+        <h3>Saigon Barber &amp; Beauty Shop</h3>
+
+        <p>Saigon Barber and Beauty Shop at 4856 Beacon Avenue South, Seattle, WA 98108. Neighborhood haircuts, trims, and styling in Beacon Hill. Call (206) 760-0697.</p>
+
+        <a class="link" href="./demos/09_saigon_barber_seattle.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 10 · Ottawa, ON</div>
+
+        <h3>J.I. Plumbing &amp; Heating Ltd.</h3>
+
+        <p>J.I. Plumbing and Heating Ltd. at 1566 Laperriere Avenue, Ottawa, ON K1Z 7T2. Plumbing, piping, and heating contractor in West Ottawa. Call (613) 722-8638.</p>
+
+        <a class="link" href="./demos/10_ji_plumbing_ottawa.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 11 · Old Ottawa South, ON</div>
+
+        <h3>Sunnyside Barber Shop</h3>
+
+        <p>Sunnyside Barber Shop at 1096 Bank Street, Old Ottawa South, Ottawa, ON K1S 0R4. Classic haircuts, fades, beard trims, and hot shaves. Call (613) 523-1110.</p>
+
+        <a class="link" href="./demos/11_sunnyside_barber_ottawa.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 12 · Ancoats, Manchester M4</div>
+
+        <h3>New Cross Dental Surgery</h3>
+
+        <p>New Cross Dental Surgery at 50-52 Oldham Road, Ancoats, Manchester M4 5EE. General and NHS dental care by Dr. Sean Hasnain. Call 0161 236 0458.</p>
+
+        <a class="link" href="./demos/12_new_cross_dental_manchester.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 13 · Great Ducie St, Manchester M3</div>
+
+        <h3>Happy Valley Cafe</h3>
+
+        <p>Happy Valley Hong Kong Style Cafe at Unit 4, 153 Great Ducie Street, Manchester M3 1FB. Cha chaan teng rice plates, noodle soups, buns, and milk tea daily. Call 0161 312 2674.</p>
+
+        <a class="link" href="./demos/13_happy_valley_cafe_manchester.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 14 · Oxford St, Bulimba Brisbane</div>
+
+        <h3>Mayfair Nails</h3>
+
+        <p>Mayfair Nails at Shop 5-6, 151-155 Oxford Street, Bulimba QLD 4171. Manicures, SNS dipping powder, acrylics, gel extensions, and spa pedicures seven days. Call (07) 3399 9393.</p>
+
+        <a class="link" href="./demos/14_mayfair_nails_brisbane.html">Open live preview</a>
+
+      </article>
+
+      <article class="card">
+
+        <div class="meta">Demo 15 · Windsor, Brisbane QLD</div>
+
+        <h3>Narei Sushi</h3>
+
+        <p>Narei Sushi at 142 Newmarket Road, Unit 204, Windsor QLD 4030. Fresh sushi rolls, teriyaki bento boxes, udon, and rice bowls for dine-in or takeaway. Call 0422 567 982.</p>
+
+        <a class="link" href="./demos/15_narei_sushi_brisbane.html">Open live preview</a>
+
+      </article>
+
+    </div>
+
+
+
+    <h2>Wave 4 Local Business Demos (12)</h2>
     <div class="grid">
       <article class="card">
-        <div class="meta">Demo 01 · College St, Toronto</div>
-        <h3>Aroma Spa and Nail Salon</h3>
-        <p>Aroma Spa and Nail Salon at 605 College Street, Toronto. Manicures, gel nails, spa pedicures, and waxing. Call +1-647-350-9299.</p>
-        <a class="link" href="./demos/01_aroma_spa_nail_salon_toronto.html">Open live preview</a>
+        <div class="meta">Wave 4 · Demo 16</div>
+        <h3>Scarborough Plumbing</h3>
+        <p>Mobile-first local business landing page preview with direct booking &amp; quick service estimator.</p>
+        <a class="link" href="./demos_wave4/16_scarborough_plumbing_toronto.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 02 · Flushing, NY</div>
-        <h3>Kyaw &amp; Tan Dental PC</h3>
-        <p>Kyaw and Tan Dental PC at 42-60 Main St, Suite 2J, Flushing, NY 11355. Family and restorative dentistry by Dr. Maung M. Kyaw and Dr. Yin Yin Tan. Call (718) 461-4678.</p>
-        <a class="link" href="./demos/02_kyaw_tan_dental_flushing.html">Open live preview</a>
+        <div class="meta">Wave 4 · Demo 17</div>
+        <h3>Innoo Plumbing, Gas &amp; Bathrooms</h3>
+        <p>Mobile-first local business landing page preview with direct booking &amp; quick service estimator.</p>
+        <a class="link" href="./demos_wave4/17_innoo_plumbing_birmingham.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 03 · Plumbing &amp; Heating, Toronto</div>
-        <h3>Prime Mechanical Co.</h3>
-        <p>Prime Mechanical Co. at 938 Queen Street East, Toronto, ON M4M 1J7. Local plumbing, water heater service, and heating repair in Leslieville and East Toronto. Call (416) 466-6923.</p>
-        <a class="link" href="./demos/03_prime_mechanical_toronto.html">Open live preview</a>
+        <div class="meta">Wave 4 · Demo 18</div>
+        <h3>GutiDental</h3>
+        <p>Mobile-first local business landing page preview with direct booking &amp; quick service estimator.</p>
+        <a class="link" href="./demos_wave4/18_gutidental_hialeah.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 04 · South Indian Street Food, Shoreditch London</div>
-        <h3>Calm Indian Cow</h3>
-        <p>Calm Indian Cow at 40 Clifton Street, London EC2A 4DX. Weekday South Indian street food lunches and private event catering in Shoreditch. Call +44 7711 888810.</p>
-        <a class="link" href="./demos/04_calm_indian_cow_london.html">Open live preview</a>
+        <div class="meta">Wave 4 · Demo 19</div>
+        <h3>Detail Kingz Auto Spa</h3>
+        <p>Mobile-first local business landing page preview with direct booking &amp; quick service estimator.</p>
+        <a class="link" href="./demos_wave4/19_detail_kingz_fresno.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 05 · North Lamar, Austin TX</div>
-        <h3>LJ Barber Shop</h3>
-        <p>LJ Barber Shop at 7601 North Lamar Boulevard, Ste H, Austin, TX 78752. Haircuts, fades, beard trims, and lineups Tuesday through Saturday. Call (512) 680-9870.</p>
-        <a class="link" href="./demos/05_lj_barber_shop_austin.html">Open live preview</a>
+        <div class="meta">Wave 4 · Demo 20</div>
+        <h3>Polished NailBar</h3>
+        <p>Mobile-first local business landing page preview with direct booking &amp; quick service estimator.</p>
+        <a class="link" href="./demos_wave4/20_polished_nailbar_bakersfield.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 06 · 635 Bloor St W, Toronto</div>
-        <h3>Maya Hair Salon</h3>
-        <p>Maya Hair Salon at 635 Bloor Street West, Toronto, ON M6G 1K8. Haircuts, coloring, perms, and styling in Koreatown &amp; Bloorcourt. Walk-ins welcome. Call (416) 588-1480.</p>
-        <a class="link" href="./demos/06_maya_hair_salon_toronto.html">Open live preview</a>
+        <div class="meta">Wave 4 · Demo 21</div>
+        <h3>Diamond&#x27;s Mobile Detailing</h3>
+        <p>Mobile-first local business landing page preview with direct booking &amp; quick service estimator.</p>
+        <a class="link" href="./demos_wave4/21_diamonds_detailing_fresno.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 07 · Belltown, Seattle WA</div>
-        <h3>Perfection Nails Salon</h3>
-        <p>Perfection Nails Salon at 2133 5th Avenue, Suite B, Seattle, WA 98121. Gel manicures, dip powder, acrylic sets, and spa pedicures in Belltown. Call (206) 441-5881.</p>
-        <a class="link" href="./demos/07_perfection_nails_seattle.html">Open live preview</a>
+        <div class="meta">Wave 4 · Demo 22</div>
+        <h3>Suds n sparkle detailerz</h3>
+        <p>Mobile-first local business landing page preview with direct booking &amp; quick service estimator.</p>
+        <a class="link" href="./demos_wave4/22_suds_n_sparkle_mississauga.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 08 · Logan Square, Chicago IL</div>
-        <h3>Taqueria Moran</h3>
-        <p>Taqueria Moran at 2226 North California Avenue, Chicago, IL 60647. Tacos, burritos, quesadillas, and Mexican breakfast by the California Blue Line. Call (773) 235-2663.</p>
-        <a class="link" href="./demos/08_taqueria_moran_chicago.html">Open live preview</a>
+        <div class="meta">Wave 4 · Demo 23</div>
+        <h3>Glam Nail Boutique</h3>
+        <p>Mobile-first local business landing page preview with direct booking &amp; quick service estimator.</p>
+        <a class="link" href="./demos_wave4/23_glam_nail_boutique_surrey.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 09 · Beacon Hill, Seattle WA</div>
-        <h3>Saigon Barber &amp; Beauty Shop</h3>
-        <p>Saigon Barber and Beauty Shop at 4856 Beacon Avenue South, Seattle, WA 98108. Neighborhood haircuts, trims, and styling in Beacon Hill. Call (206) 760-0697.</p>
-        <a class="link" href="./demos/09_saigon_barber_seattle.html">Open live preview</a>
+        <div class="meta">Wave 4 · Demo 24</div>
+        <h3>Combat Auto Detail and Spa</h3>
+        <p>Mobile-first local business landing page preview with direct booking &amp; quick service estimator.</p>
+        <a class="link" href="./demos_wave4/24_combat_auto_detail_mississauga.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 10 · Ottawa, ON</div>
-        <h3>J.I. Plumbing &amp; Heating Ltd.</h3>
-        <p>J.I. Plumbing and Heating Ltd. at 1566 Laperriere Avenue, Ottawa, ON K1Z 7T2. Plumbing, piping, and heating contractor in West Ottawa. Call (613) 722-8638.</p>
-        <a class="link" href="./demos/10_ji_plumbing_ottawa.html">Open live preview</a>
+        <div class="meta">Wave 4 · Demo 25</div>
+        <h3>L1 Nails</h3>
+        <p>Mobile-first local business landing page preview with direct booking &amp; quick service estimator.</p>
+        <a class="link" href="./demos_wave4/25_l1_nails_liverpool.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 11 · Old Ottawa South, ON</div>
-        <h3>Sunnyside Barber Shop</h3>
-        <p>Sunnyside Barber Shop at 1096 Bank Street, Old Ottawa South, Ottawa, ON K1S 0R4. Classic haircuts, fades, beard trims, and hot shaves. Call (613) 523-1110.</p>
-        <a class="link" href="./demos/11_sunnyside_barber_ottawa.html">Open live preview</a>
+        <div class="meta">Wave 4 · Demo 26</div>
+        <h3>Minack Beauty</h3>
+        <p>Mobile-first local business landing page preview with direct booking &amp; quick service estimator.</p>
+        <a class="link" href="./demos_wave4/26_minack_beauty_footscray.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 12 · Ancoats, Manchester M4</div>
-        <h3>New Cross Dental Surgery</h3>
-        <p>New Cross Dental Surgery at 50-52 Oldham Road, Ancoats, Manchester M4 5EE. General and NHS dental care by Dr. Sean Hasnain. Call 0161 236 0458.</p>
-        <a class="link" href="./demos/12_new_cross_dental_manchester.html">Open live preview</a>
+        <div class="meta">Wave 4 · Demo 27</div>
+        <h3>VVS Detailing</h3>
+        <p>Mobile-first local business landing page preview with direct booking &amp; quick service estimator.</p>
+        <a class="link" href="./demos_wave4/27_vvs_detailing_logan.html">Open live preview</a>
+      </article>
+    </div>
+
+    <h2>Wave 5 Local Business Demos (10)</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="meta">Wave 5 · M05 · Parramatta, NSW</div>
+        <h3>SilverWater Plumbing</h3>
+        <p>Plumber (4.9 stars, 1323 reviews). Mobile quote estimator &amp; click-to-call preview.</p>
+        <a class="link" href="./demos_wave5/M05_silverwater_plumbing_parramatta.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 13 · Great Ducie St, Manchester M3</div>
-        <h3>Happy Valley Cafe</h3>
-        <p>Happy Valley Hong Kong Style Cafe at Unit 4, 153 Great Ducie Street, Manchester M3 1FB. Cha chaan teng rice plates, noodle soups, buns, and milk tea daily. Call 0161 312 2674.</p>
-        <a class="link" href="./demos/13_happy_valley_cafe_manchester.html">Open live preview</a>
+        <div class="meta">Wave 5 · M06 · Bakersfield, CA</div>
+        <h3>Lavish nail & headspa</h3>
+        <p>Nail Salon (4.9 stars, 1013 reviews). Mobile quote estimator &amp; click-to-call preview.</p>
+        <a class="link" href="./demos_wave5/M06_lavish_nail_headspa_bakersfield.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 14 · Oxford St, Bulimba Brisbane</div>
-        <h3>Mayfair Nails</h3>
-        <p>Mayfair Nails at Shop 5-6, 151-155 Oxford Street, Bulimba QLD 4171. Manicures, SNS dipping powder, acrylics, gel extensions, and spa pedicures seven days. Call (07) 3399 9393.</p>
-        <a class="link" href="./demos/14_mayfair_nails_brisbane.html">Open live preview</a>
+        <div class="meta">Wave 5 · M04 · El Paso, TX</div>
+        <h3>Union Plumbing</h3>
+        <p>Plumber (4.9 stars, 784 reviews). Mobile quote estimator &amp; click-to-call preview.</p>
+        <a class="link" href="./demos_wave5/M04_union_plumbing_el_paso.html">Open live preview</a>
       </article>
       <article class="card">
-        <div class="meta">Demo 15 · Windsor, Brisbane QLD</div>
-        <h3>Narei Sushi</h3>
-        <p>Narei Sushi at 142 Newmarket Road, Unit 204, Windsor QLD 4030. Fresh sushi rolls, teriyaki bento boxes, udon, and rice bowls for dine-in or takeaway. Call 0422 567 982.</p>
-        <a class="link" href="./demos/15_narei_sushi_brisbane.html">Open live preview</a>
+        <div class="meta">Wave 5 · M07 · Mississauga, ON</div>
+        <h3>Detailing Delights Inc.</h3>
+        <p>Auto Detailing (5.0 stars, 537 reviews). Mobile quote estimator &amp; click-to-call preview.</p>
+        <a class="link" href="./demos_wave5/M07_detailing_delights_mississauga.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Wave 5 · M08 · Birmingham</div>
+        <h3>PIPE GUYS (BHAM ) LTD</h3>
+        <p>Plumber (4.9 stars, 489 reviews). Mobile quote estimator &amp; click-to-call preview.</p>
+        <a class="link" href="./demos_wave5/M08_pipe_guys_birmingham.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Wave 5 · M09 · Liverpool</div>
+        <h3>Nirvana - House of Beauty</h3>
+        <p>Nail Salon (4.9 stars, 418 reviews). Mobile quote estimator &amp; click-to-call preview.</p>
+        <a class="link" href="./demos_wave5/M09_nirvana_house_of_beauty_liverpool.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Wave 5 · M10 · Scarborough, ON</div>
+        <h3>Newcastle Plumbing</h3>
+        <p>Plumber (4.9 stars, 363 reviews). Mobile quote estimator &amp; click-to-call preview.</p>
+        <a class="link" href="./demos_wave5/M10_newcastle_plumbing_scarborough.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Wave 5 · M11 · Liverpool</div>
+        <h3>Shiraz Nails</h3>
+        <p>Nail Salon (4.9 stars, 277 reviews). Mobile quote estimator &amp; click-to-call preview.</p>
+        <a class="link" href="./demos_wave5/M11_shiraz_nails_liverpool.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Wave 5 · M19 · Mississauga, ON</div>
+        <h3>YYZ DETAILING HAUS</h3>
+        <p>Auto Detailing (5.0 stars, 48 reviews). Mobile quote estimator &amp; click-to-call preview.</p>
+        <a class="link" href="./demos_wave5/M19_yyz_detailing_haus_mississauga.html">Open live preview</a>
+      </article>
+      <article class="card">
+        <div class="meta">Wave 5 · M20 · Fresno, CA</div>
+        <h3>Elite Radiance</h3>
+        <p>Auto Detailing (5.0 stars, 35 reviews). Mobile quote estimator &amp; click-to-call preview.</p>
+        <a class="link" href="./demos_wave5/M20_elite_radiance_fresno.html">Open live preview</a>
       </article>
     </div>
 
     <footer>
+
       Built by Lee Sinho · Contact: <a href="mailto:leesinho52@gmail.com">leesinho52@gmail.com</a>
+
     </footer>
+
   </div>
+
 </body>
+
 </html>
+
