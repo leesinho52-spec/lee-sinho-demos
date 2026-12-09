@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yarra Auto Care Fitzroy | Auto in Fitzroy, VIC</title>
+  <meta name="description" content="Yarra Auto Care Fitzroy in Fitzroy, VIC. Rated 4.8 stars from 154 Google reviews. Call +61 433 220 816 for fast quotes and direct local booking.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Yarra Auto Care Fitzroy",
+  "telephone": "+61 433 220 816",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "28 Spring St, Fitzroy VIC 3065, Australia",
+    "addressLocality": "Fitzroy, VIC",
+    "addressCountry": "AU"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "reviewCount": "154"
+  }
+}
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --hero-bg: #111827;
+      --hero-bg2: #1f2937;
+      --hero-ink: #f8fafc;
+      --ink: #111827;
+      --muted: #4b5563;
+      --accent: #1d4ed8;
+      --accent-dark: #1e40af;
+      --soft: #dbeafe;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    .preview-ribbon {
+      background: var(--accent-dark);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 14px;
+      letter-spacing: 0.01em;
+    }
+    .topbar {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      font-size: 0.84rem;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .star { color: #fbbf24; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 12px;
+      padding: 8px 0;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 1.06rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .brand-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: none;
+      gap: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 11px 20px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--hero-bg) 0%, var(--hero-bg2) 100%);
+      color: var(--hero-ink);
+      padding: 46px 0 54px;
+      min-height: min(62dvh, 520px);
+      display: flex;
+      align-items: center;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fde68a;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.7rem);
+      margin-bottom: 14px;
+      max-width: 19ch;
+    }
+    .hero-sub {
+      color: rgba(248, 250, 252, 0.88);
+      font-size: 1.02rem;
+      max-width: 54ch;
+      margin-bottom: 22px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.86rem;
+      color: rgba(248, 250, 252, 0.78);
+    }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .hero-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: rgba(0, 0, 0, 0.24);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.25rem; font-weight: 800; color: #ffffff; }
+    .stat-lbl { font-size: 0.74rem; color: rgba(248, 250, 252, 0.76); margin-top: 2px; }
+    .hero-card-note {
+      font-size: 0.9rem;
+      color: rgba(248, 250, 252, 0.88);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 14px;
+    }
+
+    section { padding: 48px 0; }
+    .sec-eyebrow {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .sec-title { font-size: clamp(1.45rem, 1.15rem + 1.2vw, 1.9rem); margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); max-width: 60ch; margin-bottom: 24px; }
+
+    .trust-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .trust-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--soft);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .trust-card h3 { font-size: 1rem; margin-bottom: 4px; font-family: inherit; font-weight: 700; }
+    .trust-card p { font-size: 0.9rem; color: var(--muted); }
+
+    .svc-wrap { container-type: inline-size; }
+    .svc-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .svc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .svc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .svc-top h3 { font-size: 1.04rem; font-family: inherit; font-weight: 700; }
+    .svc-price {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--accent-dark);
+      background: var(--soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .svc-desc { font-size: 0.9rem; color: var(--muted); }
+    .svc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .svc-pick {
+      color: var(--accent-dark);
+      font-weight: 700;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.88rem;
+      min-height: 40px;
+      padding: 4px 8px;
+      text-decoration: underline;
+    }
+
+    .est-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+    .field input, .field select {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+      padding: 11px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .quote-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .quote-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .quote-range {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.05rem);
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin: 4px 0;
+    }
+    .quote-meta { font-size: 0.88rem; color: var(--muted); }
+    .quote-confirm {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--accent);
+      font-size: 0.92rem;
+    }
+    .quote-confirm.show { display: block; }
+
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .faq-item summary { font-weight: 700; cursor: pointer; list-style: none; min-height: 28px; }
+    .faq-item p { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
+
+    .cta-banner {
+      background: linear-gradient(135deg, var(--hero-bg) 0%, var(--hero-bg2) 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .cta-banner p { color: rgba(255, 255, 255, 0.86); max-width: 54ch; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    @container (min-width: 640px) {
+      .svc-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @container (min-width: 920px) {
+      .svc-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (pointer: coarse) {
+      .field input, .field select, .btn { min-height: 52px; }
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .mobile-bar { display: none; }
+      .nav-links { display: flex; }
+      .hero { padding: 62px 0 68px; }
+      .hero-grid { grid-template-columns: 1.25fr 0.9fr; }
+      .trust-grid { grid-template-columns: repeat(3, 1fr); }
+      .est-wrap { grid-template-columns: 1.25fr 0.9fr; padding: 30px; }
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+      .field.full { grid-column: 1 / -1; }
+      .two-col { grid-template-columns: 1fr 1fr; }
+      .cta-banner { flex-direction: row; align-items: center; padding: 34px 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-ribbon">
+    Mobile Website Preview Prepared for Yarra Auto Care Fitzroy (Fitzroy, VIC)
+  </div>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="rating-pill">
+        <span class="star" aria-hidden="true">&#9733;</span>
+        <span>4.8 on Google (154 reviews)</span>
+      </div>
+      <div>Fitzroy, Collingwood, Carlton &amp; Inner North Melbourne VIC</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Yarra Auto Care Fitzroy</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services">Services</a>
+        <a href="#estimator">Price Estimator</a>
+        <a href="#hours">Hours &amp; Area</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="tel:+61433220816" class="btn btn-primary" style="padding: 9px 15px; font-size: 0.88rem;">Call +61 433 220 816</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Trusted 4.8-Star Local Auto in Fitzroy, VIC</span>
+          <h1>Dependable Auto Service Across Fitzroy, VIC</h1>
+          <p class="hero-sub">Backed by 154 Google reviews at 4.8 stars. Homeowners and drivers in Fitzroy, VIC can check services, estimate costs in AUD, and tap to call Yarra Auto Care Fitzroy directly.</p>
+          <div class="hero-cta">
+            <a href="tel:+61433220816" class="btn btn-primary">Tap to Call +61 433 220 816</a>
+            <a href="#estimator" class="btn btn-ghost">Instant Price Estimator</a>
+          </div>
+          <div class="hero-meta">
+            <span>Service Area: Fitzroy, VIC</span>
+            <span>Google Rating: 4.8 / 5.0 (154 reviews)</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Business Snapshot">
+          <div class="hero-stat-row">
+            <div class="stat-box">
+              <div class="stat-num">4.8&#9733;</div>
+              <div class="stat-lbl">Google Score</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">154</div>
+              <div class="stat-lbl">Local Reviews</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">1-Tap</div>
+              <div class="stat-lbl">Call Direct</div>
+            </div>
+          </div>
+          <div class="hero-card-note">
+            <strong>Direct Local Booking:</strong> Skip directory middlemen and slow callbacks. Pick a service below to see an instant AUD estimate and call Yarra Auto Care Fitzroy directly.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section style="padding-bottom: 14px;">
+      <div class="container trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div>
+            <h3>154 Verified Google Reviews</h3>
+            <p>4.8-star reputation earned directly from real local customers in Fitzroy, VIC.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div>
+            <h3>Clear AUD Price Guide</h3>
+            <p>Customers see realistic local ranges upfront before calling for final scheduling.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div>
+            <h3>Built for Mobile Google Maps</h3>
+            <p>Turns Google Maps searchers into direct phone calls instead of losing them to competitors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container svc-wrap">
+        <span class="sec-eyebrow">Local Service Menu</span>
+        <h2 class="sec-title">Transparent options built for mobile callers</h2>
+        <p class="sec-sub">Tap any service below to load it straight into the AUD estimator for Yarra Auto Care Fitzroy.</p>
+        <div class="svc-grid">
+          <article class="svc-card">
+            <div class="svc-top">
+              <h3>Logbook &amp; Scheduled Servicing</h3>
+              <span class="svc-price">$240 to $460</span>
+            </div>
+            <p class="svc-desc">Warranty-safe oil, filter, fluid, and safety inspection with clear report.</p>
+            <div class="svc-meta">
+              <span>Typical time: 2 to 3 hours</span>
+              <button type="button" class="svc-pick" data-idx="0">Estimate this</button>
+            </div>
+          </article>
+          <article class="svc-card">
+            <div class="svc-top">
+              <h3>Brake Pads, Rotors &amp; Fluid</h3>
+              <span class="svc-price">$280 to $690</span>
+            </div>
+            <p class="svc-desc">Quiet, reliable stopping power tested for Melbourne stop-start traffic.</p>
+            <div class="svc-meta">
+              <span>Typical time: 2 to 3 hours</span>
+              <button type="button" class="svc-pick" data-idx="1">Estimate this</button>
+            </div>
+          </article>
+          <article class="svc-card">
+            <div class="svc-top">
+              <h3>Engine Diagnostics &amp; Check Light</h3>
+              <span class="svc-price">$110 to $220</span>
+            </div>
+            <p class="svc-desc">Scan live fault codes and pinpoint the root sensor or ignition issue.</p>
+            <div class="svc-meta">
+              <span>Typical time: 60 to 90 mins</span>
+              <button type="button" class="svc-pick" data-idx="2">Estimate this</button>
+            </div>
+          </article>
+          <article class="svc-card">
+            <div class="svc-top">
+              <h3>Suspension, Steering &amp; Shocks</h3>
+              <span class="svc-price">$320 to $880</span>
+            </div>
+            <p class="svc-desc">Fix knocks, uneven tyre wear, and worn bushes for sharper handling.</p>
+            <div class="svc-meta">
+              <span>Typical time: 2 to 4 hours</span>
+              <button type="button" class="svc-pick" data-idx="3">Estimate this</button>
+            </div>
+          </article>
+          <article class="svc-card">
+            <div class="svc-top">
+              <h3>Clutch, Cooling &amp; Timing Belt</h3>
+              <span class="svc-price">$580 to $1,450</span>
+            </div>
+            <p class="svc-desc">Prevent breakdown bills with scheduled belt, pump, and radiator care.</p>
+            <div class="svc-meta">
+              <span>Typical time: Half to 1 day</span>
+              <button type="button" class="svc-pick" data-idx="4">Estimate this</button>
+            </div>
+          </article>
+          <article class="svc-card">
+            <div class="svc-top">
+              <h3>Pre-Purchase Vehicle Check</h3>
+              <span class="svc-price">$165 to $260</span>
+            </div>
+            <p class="svc-desc">Independent hoist and road check before you buy a used car.</p>
+            <div class="svc-meta">
+              <span>Typical time: 60 to 90 mins</span>
+              <button type="button" class="svc-pick" data-idx="5">Estimate this</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator">
+      <div class="container">
+        <div class="est-wrap">
+          <form id="estimateForm" aria-labelledby="estimatorHeading" novalidate>
+            <span class="sec-eyebrow">Instant Price Estimator</span>
+            <h2 id="estimatorHeading" class="sec-title">Check a rough AUD range in 10 seconds</h2>
+            <p class="sec-sub" style="margin-bottom: 16px;">Select the service you need and urgency level to generate a clean callback summary.</p>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="svcSelect">Service Needed</label>
+                <select id="svcSelect" name="service">
+                <option value="0" data-min="240" data-max="460" data-time="2 to 3 hours">Logbook &amp; Scheduled Servicing</option>
+                <option value="1" data-min="280" data-max="690" data-time="2 to 3 hours">Brake Pads, Rotors &amp; Fluid</option>
+                <option value="2" data-min="110" data-max="220" data-time="60 to 90 mins">Engine Diagnostics &amp; Check Light</option>
+                <option value="3" data-min="320" data-max="880" data-time="2 to 4 hours">Suspension, Steering &amp; Shocks</option>
+                <option value="4" data-min="580" data-max="1450" data-time="Half to 1 day">Clutch, Cooling &amp; Timing Belt</option>
+                <option value="5" data-min="165" data-max="260" data-time="60 to 90 mins">Pre-Purchase Vehicle Check</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="modSelect">Scope or Urgency</label>
+                <select id="modSelect" name="urgency">
+                  <option value="1">Standard Scheduled Visit</option>
+                  <option value="1.2">Larger Scope / Multi-Area</option>
+                  <option value="1.35">Same-Day Priority Callout</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="custName">Your Name</label>
+                <input type="text" id="custName" name="customer_name" autocomplete="name" placeholder="Alex Taylor">
+              </div>
+              <div class="field">
+                <label for="custPhone">Callback Phone</label>
+                <input type="tel" id="custPhone" name="customer_phone" autocomplete="tel" inputmode="tel" placeholder="+61 433 220 816">
+              </div>
+            </div>
+            <div style="margin-top: 16px;">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Prepare Callback Summary</button>
+            </div>
+            <div id="quoteConfirm" class="quote-confirm" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="quote-panel">
+            <div>
+              <div class="quote-label">Estimated Local Range</div>
+              <div id="quoteRange" class="quote-range" aria-live="polite"></div>
+              <div id="quoteMeta" class="quote-meta"></div>
+            </div>
+            <div style="border-top: 1px solid var(--border); padding-top: 14px;">
+              <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 12px;">
+                Final quotes are confirmed after on-site inspection. Ready to book right now?
+              </p>
+              <a href="tel:+61433220816" class="btn btn-primary" style="width: 100%;">Call +61 433 220 816</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours" style="padding-top: 12px;">
+      <div class="container two-col">
+        <div class="panel">
+          <span class="sec-eyebrow">Opening Hours</span>
+          <h2 style="font-size: 1.4rem; margin-bottom: 12px;">When Yarra Auto Care Fitzroy is open</h2>
+          <div>
+              <div class="hours-row"><span>Monday</span><strong>9:30 AM to 5 PM</strong></div>
+              <div class="hours-row"><span>Tuesday</span><strong>9:30 AM to 5 PM</strong></div>
+              <div class="hours-row"><span>Wednesday</span><strong>9:30 AM to 5 PM</strong></div>
+              <div class="hours-row"><span>Thursday</span><strong>9:30 AM to 5 PM</strong></div>
+              <div class="hours-row"><span>Friday</span><strong>9:30 AM to 5 PM</strong></div>
+              <div class="hours-row"><span>Saturday</span><strong>Closed</strong></div>
+              <div class="hours-row"><span>Sunday</span><strong>Closed</strong></div>
+          </div>
+        </div>
+
+        <div class="panel" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+          <div>
+            <span class="sec-eyebrow">Location &amp; Coverage</span>
+            <h2 style="font-size: 1.4rem; margin-bottom: 10px;">Serving Fitzroy, VIC</h2>
+            <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 10px;"><strong>Address / Base:</strong> 28 Spring St, Fitzroy VIC 3065, Australia</p>
+            <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 10px;"><strong>Coverage:</strong> Fitzroy, Collingwood, Carlton &amp; Inner North Melbourne VIC</p>
+            <p style="color: var(--muted); font-size: 0.94rem;"><strong>Phone:</strong> +61 433 220 816</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="tel:+61433220816" class="btn btn-primary" style="flex: 1;">Call Direct</a>
+            <a href="https://www.google.com/maps/place/Yarra+Auto+Care+Fitzroy/data=!4m7!3m6!1s0x6ad6432716318349:0x2e23567d44d8cf56!8m2!3d-37.7968037!4d144.9763185!16s%2Fg%2F11hcn9wltx!19sChIJSYMxFidD1moRVs_YRH1WIy4?authuser=0&amp;hl=en&amp;g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&amp;rclk=1" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex: 1;">Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="padding-top: 12px;">
+      <div class="container">
+        <span class="sec-eyebrow">Common Questions</span>
+        <h2 class="sec-title">Quick answers before you call</h2>
+        <div class="faq-list" style="margin-top: 18px;">
+          <details class="faq-item">
+            <summary>Do you service both European and Japanese vehicles?</summary>
+            <p>Yes, we handle diagnostics, brakes, suspension, and logbook servicing across most makes.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where do I drop my vehicle off?</summary>
+            <p>28 Spring St, Fitzroy VIC 3065, right in the heart of Fitzroy.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I confirm a booking slot?</summary>
+            <p>Call +61 433 220 816 directly or submit your summary in the estimator above.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to book with Yarra Auto Care Fitzroy?</h2>
+            <p>Call +61 433 220 816 directly to check today's schedule in Fitzroy, VIC.</p>
+          </div>
+          <a href="tel:+61433220816" class="btn btn-primary">Tap to Call Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Yarra Auto Care Fitzroy | 28 Spring St, Fitzroy VIC 3065, Australia | +61 433 220 816 | AU
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+61433220816" class="btn btn-primary">Call +61 433 220 816</a>
+    <a href="#estimator" class="btn btn-outline">Estimate</a>
+  </div>
+
+  <script>
+    (function () {
+      const svcSelect = document.getElementById('svcSelect');
+      const modSelect = document.getElementById('modSelect');
+      const quoteRange = document.getElementById('quoteRange');
+      const quoteMeta = document.getElementById('quoteMeta');
+      const form = document.getElementById('estimateForm');
+      const confirmBox = document.getElementById('quoteConfirm');
+      const pickButtons = document.querySelectorAll('.svc-pick');
+      const currency = "$";
+      const unit = "AUD";
+      const shopPhone = "+61 433 220 816";
+
+      function updateQuote() {
+        const opt = svcSelect.options[svcSelect.selectedIndex];
+        const minBase = Number(opt.getAttribute('data-min'));
+        const maxBase = Number(opt.getAttribute('data-max'));
+        const estTime = opt.getAttribute('data-time');
+        const mult = Number(modSelect.value || 1);
+        const minVal = Math.round((minBase * mult) / 5) * 5;
+        const maxVal = Math.round((maxBase * mult) / 5) * 5;
+        quoteRange.textContent = currency + minVal + ' to ' + currency + maxVal + ' ' + unit;
+        quoteMeta.textContent = 'Typical duration: ' + estTime + ' | ' + modSelect.options[modSelect.selectedIndex].text;
+      }
+
+      pickButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const idx = btn.getAttribute('data-idx');
+          if (idx !== null) {
+            svcSelect.value = idx;
+            updateQuote();
+            document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      svcSelect.addEventListener('change', updateQuote);
+      modSelect.addEventListener('change', updateQuote);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const opt = svcSelect.options[svcSelect.selectedIndex];
+        const cname = (document.getElementById('custName').value || 'Guest').trim();
+        const cphone = (document.getElementById('custPhone').value || 'not provided').trim();
+        confirmBox.textContent = 'Summary ready for ' + cname + ': ' + opt.text + ' (' + modSelect.options[modSelect.selectedIndex].text + ', ' + quoteRange.textContent + '). Callback: ' + cphone + '. Tap Call ' + shopPhone + ' to confirm directly.';
+        confirmBox.classList.add('show');
+      });
+
+      updateQuote();
+    })();
+  </script>
+</body>
+</html>
