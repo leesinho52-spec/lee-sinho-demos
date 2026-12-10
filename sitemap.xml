@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Primary Hubs (4) -->
+  <!-- Primary Hubs (5) -->
   <url>
     <loc>https://leesinho52-spec.github.io/lee-sinho-demos/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/cold-email-qa/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://leesinho52-spec.github.io/lee-sinho-demos/ai-deals/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -311,6 +316,90 @@
   <url>
     <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5c/M14_kisume_beauty_footscray.html</loc>
     <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Wave 7 Local Business Demos v2 (6) -->
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave7/40_fagan_electrical_kingsford.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave7/41_adelaide_dental_emergency.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave7/42_schick_roofing_orlando.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave7/43_local_drain_expert_scarborough.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave7/44_horsforth_heating_leeds.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave7/45_city_service_mechanics_melbourne.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Wave 8 No-Website Local Business Demos (10) -->
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/46_irm_handyman_charlotte.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/47_voodoo_auto_detailing_nashville.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/48_keiths_plumbing_heating_bristol.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/49_bristol_plumbing_co_bristol.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/50_handyman_bristol_ft.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/51_jc_mobile_mechanic_rotherham.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/52_blade_and_shave_canberra.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/53_se7en_cuts_braddon.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/54_gemstone_nails_coomera.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/55_newcastle_motor_repairs_merewether.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>
