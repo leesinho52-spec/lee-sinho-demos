@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Link Cold Email Scorer &amp; AI-Slop Cleaner | Free Tool by Lee Sinho</title>
+  <meta name="description" content="Free client-side cold email QA tool by Lee Sinho. Check word count (25-75 gold zone), catch Email 1 links, strip em-dashes and 35+ AI-slop buzzwords, and forecast monthly outreach revenue." />
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/cold-email-qa/" />
+  <link rel="alternate" type="text/plain" title="LLM Context Guide" href="https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Structured Pricing for AI Agents" href="https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lee Sinho Studio" />
+  <meta property="og:title" content="Zero-Link Cold Email Scorer &amp; AI-Slop Cleaner (Free Tool)" />
+  <meta property="og:description" content="Score cold emails in real time: 25-75 word sweet spot, zero-link Email 1 check, em-dash &amp; AI-slop detector with 1-click cleaner, plus a B2B pipeline ROI calculator." />
+  <meta property="og:url" content="https://leesinho52-spec.github.io/lee-sinho-demos/cold-email-qa/" />
+  <meta property="og:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zero-Link Cold Email Scorer &amp; AI-Slop Cleaner | Lee Sinho Studio" />
+  <meta name="twitter:description" content="100% browser-based cold email checker. Strip dashes, catch 35+ AI-slop words, verify zero links in Email 1, and calculate monthly outreach revenue." />
+  <meta name="twitter:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Zero-Link Cold Email Scorer & AI-Slop Cleaner",
+    "url": "https://leesinho52-spec.github.io/lee-sinho-demos/cold-email-qa/",
+    "description": "Free client-side cold email deliverability scorer, AI-slop and em-dash cleaner, and B2B outreach ROI calculator built by Lee Sinho Studio.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript. Runs 100% locally in your browser with zero data sent to servers.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "Lee Sinho Studio",
+      "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+      "sameAs": [
+        "https://payhip.com/LeeSinhoStudio",
+        "https://github.com/leesinho52-spec"
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why should Email 1 in a cold outreach sequence contain zero links?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On newer domains and small daily sending volumes, clickable URLs in the first cold email raise spam-filter scrutiny and often push messages into Promotions or Spam. Asking a short permission question first and sending the link in Email 2 protects inbox placement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the best word count for a B2B cold email in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "25 to 75 words is the highest-converting zone for cold Email 1. It fits on a single mobile screen without scrolling, proves you looked at the prospect's real business, and ends with one low-friction question."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool store or transmit my email drafts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The scorer, AI-slop highlighter, dash cleaner, and ROI calculator run 100% inside your browser using vanilla JavaScript with zero API keys and zero backend calls."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #080d14;
+      --surface: #0f1724;
+      --surface-2: #152032;
+      --surface-3: #1b2a40;
+      --border: #23344d;
+      --border-strong: #324a6e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --soft: #64748b;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.13);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.38);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.16);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.11) 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 18px 68px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--emerald), var(--sky));
+      color: #06131c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .nav-links a {
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      text-decoration: none;
+    }
+    .nav-links a.nav-pill {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 820px;
+      margin: 0 auto 26px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 64ch;
+      margin: 0 auto;
+    }
+
+    /* Preset Bar */
+    .preset-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 18px 0 24px;
+    }
+    .preset-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 4px;
+    }
+    .preset-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .preset-btn:hover {
+      border-color: var(--sky);
+      background: var(--surface-2);
+    }
+    .preset-btn.active {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #a7f3d0;
+    }
+    .preset-btn.slop-btn {
+      border-color: var(--rose-border);
+      color: #fda4af;
+    }
+    .preset-btn.slop-btn:hover,
+    .preset-btn.slop-btn.active {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: #ffe4e6;
+    }
+
+    /* Main Workbench Grid */
+    .workbench {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .workbench { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .panel-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    /* Mode Toggle */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--surface-3);
+      color: var(--text);
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .subject-input, .email-textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 11px 13px;
+      transition: border-color 0.15s;
+    }
+    .subject-input { margin-bottom: 14px; }
+    .subject-input:focus, .email-textarea:focus {
+      border-color: var(--sky);
+      outline: none;
+    }
+    .email-textarea {
+      min-height: 210px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    /* Action Row */
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--emerald);
+      color: #052018;
+    }
+    .btn-primary:hover { background: #34d399; text-decoration: none; }
+    .btn-secondary {
+      background: var(--sky-soft);
+      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .btn-secondary:hover { background: rgba(56, 189, 248, 0.22); text-decoration: none; }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--border-strong); text-decoration: none; }
+
+    .toast {
+      margin-top: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #a7f3d0;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    /* Highlighted Preview */
+    .preview-box {
+      margin-top: 16px;
+      background: #0a101b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.73rem;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-url { background: var(--rose); }
+    .dot-dash { background: var(--amber); }
+    .dot-slop { background: var(--violet); }
+
+    .preview-body {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #dbe6f5;
+      min-height: 76px;
+    }
+    mark.hl-url {
+      background: rgba(244, 63, 94, 0.28);
+      color: #ffe4e6;
+      border-bottom: 2px solid var(--rose);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    mark.hl-dash {
+      background: rgba(245, 158, 11, 0.28);
+      color: #fef3c7;
+      border-bottom: 2px solid var(--amber);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    mark.hl-slop {
+      background: rgba(167, 139, 250, 0.26);
+      color: #ede9fe;
+      border-bottom: 2px solid var(--violet);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    /* Score Card */
+    .score-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .score-num-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .score-num {
+      font-size: 2.4rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .score-max {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .grade-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+    }
+    .tone-good { color: #6ee7b7; }
+    .tone-warn { color: #fcd34d; }
+    .tone-bad { color: #fda4af; }
+    .pill-good { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid var(--emerald-border); }
+    .pill-warn { background: var(--amber-soft); color: #fcd34d; border: 1px solid var(--amber-border); }
+    .pill-bad { background: var(--rose-soft); color: #fda4af; border: 1px solid var(--rose-border); }
+
+    .score-bar-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .score-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    /* Metric Tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kpi-card.status-good { border-color: var(--emerald-border); }
+    .kpi-card.status-warn { border-color: var(--amber-border); }
+    .kpi-card.status-bad { border-color: var(--rose-border); background: rgba(244, 63, 94, 0.07); }
+
+    .kpi-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 3px 0 2px;
+    }
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Checklist */
+    .checks {
+      display: grid;
+      gap: 8px;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .check-badge {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+    .check-pass { background: var(--emerald-soft); color: #6ee7b7; }
+    .check-warn { background: var(--amber-soft); color: #fcd34d; }
+    .check-fail { background: var(--rose-soft); color: #fda4af; }
+
+    .found-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .slop-chip {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--violet-soft);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: #ddd6fe;
+    }
+    .url-chip {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: #fecdd3;
+    }
+
+    /* ROI Calculator Section */
+    .section {
+      margin-top: 34px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sec-head h2 {
+      font-size: 1.38rem;
+      letter-spacing: -0.02em;
+    }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+
+    .roi-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) {
+      .roi-grid { grid-template-columns: 1fr; }
+    }
+
+    .slider-group {
+      display: grid;
+      gap: 16px;
+    }
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .slider-val {
+      font-family: var(--mono);
+      color: var(--sky);
+      font-size: 0.92rem;
+    }
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .slider-controls input[type="range"] {
+      flex: 1;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+    .num-input {
+      width: 86px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      text-align: right;
+    }
+
+    .roi-output {
+      background: linear-gradient(155deg, #0d1a2d 0%, #10243a 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .roi-hero {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+    }
+    .roi-hero-lbl {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #a7f3d0;
+      font-weight: 700;
+    }
+    .roi-hero-num {
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-top: 4px;
+    }
+    .roi-hero-sub {
+      font-size: 0.84rem;
+      color: #d1fae5;
+      margin-top: 4px;
+    }
+
+    .funnel-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .fstat {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .fstat-lbl { font-size: 0.75rem; color: var(--muted); }
+    .fstat-val { font-size: 1.18rem; font-weight: 800; color: #ffffff; margin-top: 2px; }
+
+    /* Soft Conversion Ecosystem */
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 820px) {
+      .cta-grid { grid-template-columns: 1fr; }
+    }
+    .cta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .cta-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .cta-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6ee7b7;
+      background: var(--emerald-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .cta-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .cta-card p { font-size: 0.87rem; color: var(--muted); }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.93rem;
+      list-style: none;
+    }
+    .faq-item p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="../" class="brand">
+        <span class="brand-mark">LS</span>
+        <span>Lee Sinho Studio | Cold Email QA</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#scorer">Email Scorer</a>
+        <a href="#roi">ROI Calculator</a>
+        <a href="../ai-cost-calculator/">AI Cost Calculator</a>
+        <a href="../ai-deals/">AI Deals Hub</a>
+        <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer" class="nav-pill">Payhip Store ($15-$79)</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">100% Client-Side | Zero API Key | Zero Tracking</span>
+      <h1>Zero-Link Cold Email Scorer &amp; AI-Slop Cleaner</h1>
+      <p>
+        Paste your cold outreach draft below to verify the 25 to 75 word sweet spot, block spam-trigger links in Email 1, catch em-dashes and 35+ AI buzzwords, and clean your copy in one click.
+      </p>
+    </section>
+
+    <div class="preset-bar" role="group" aria-label="Load sample email drafts">
+      <span class="preset-label">Load Example:</span>
+      <button type="button" class="preset-btn active" data-preset="trades">1. Local Trades B2B</button>
+      <button type="button" class="preset-btn" data-preset="freelance">2. Freelance Video/Dev Pitch</button>
+      <button type="button" class="preset-btn" data-preset="saas">3. SaaS Booking Pitch</button>
+      <button type="button" class="preset-btn slop-btn" data-preset="slop">Test AI-Slop Draft</button>
+    </div>
+
+    <main id="scorer" class="workbench">
+      <section class="panel" aria-label="Cold email editor">
+        <div class="panel-head">
+          <h2 class="panel-title">Draft Inspector</h2>
+          <div class="mode-switch" role="group" aria-label="Email sequence stage">
+            <button type="button" class="mode-btn active" data-mode="email1">Email 1 (Zero-Link)</button>
+            <button type="button" class="mode-btn" data-mode="email2">Email 2 (Follow-Up)</button>
+          </div>
+        </div>
+
+        <label class="field-label" for="subjectInput">
+          <span>Subject Line (Optional)</span>
+          <span id="subjectStat">0 words</span>
+        </label>
+        <input id="subjectInput" class="subject-input" type="text" placeholder="e.g. Faster mobile quote page for Oakridge Plumbing" />
+
+        <label class="field-label" for="emailInput">
+          <span>Email Body</span>
+          <span id="readTimeStat">0 sec read</span>
+        </label>
+        <textarea id="emailInput" class="email-textarea" placeholder="Paste your cold email draft here..."></textarea>
+
+        <div class="action-row">
+          <button type="button" id="cleanCopyBtn" class="btn btn-primary">Auto-Clean Dashes &amp; Copy Clean Text</button>
+          <button type="button" id="stripSlopBtn" class="btn btn-secondary">Strip Dashes + Common AI Fluff</button>
+          <button type="button" id="clearBtn" class="btn btn-ghost">Clear</button>
+        </div>
+
+        <div id="toastBox" class="toast" role="status" aria-live="polite"></div>
+
+        <div class="preview-box">
+          <div class="preview-head">
+            <strong>Live Diagnostic Highlight</strong>
+            <div class="legend">
+              <span class="legend-item"><span class="dot dot-url"></span>URL/Link</span>
+              <span class="legend-item"><span class="dot dot-dash"></span>Em/En Dash</span>
+              <span class="legend-item"><span class="dot dot-slop"></span>AI-Slop Term</span>
+            </div>
+          </div>
+          <div id="highlightPreview" class="preview-body"></div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Live deliverability scorecard">
+        <div class="panel-head">
+          <h2 class="panel-title">Inbox Readiness Score</h2>
+          <span id="modeNote" style="font-size: 0.78rem; color: var(--muted);">Strict Email 1 Rules</span>
+        </div>
+
+        <div class="score-header">
+          <div>
+            <div style="font-size: 0.76rem; color: var(--muted); font-weight: 700; text-transform: uppercase;">Overall Score</div>
+            <div class="score-num-wrap">
+              <span id="scoreNum" class="score-num tone-good">100</span>
+              <span class="score-max">/ 100</span>
+            </div>
+          </div>
+          <span id="gradePill" class="grade-pill pill-good">A+ Ready to Send</span>
+        </div>
+
+        <div class="score-bar-track" aria-hidden="true">
+          <div id="scoreBar" class="score-bar-fill"></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div id="kpiWords" class="kpi-card">
+            <div class="kpi-lbl">Word Count</div>
+            <div id="valWords" class="kpi-val">0</div>
+            <div id="subWords" class="kpi-sub">Gold zone: 25 to 75</div>
+          </div>
+          <div id="kpiLinks" class="kpi-card">
+            <div class="kpi-lbl">URLs / Links</div>
+            <div id="valLinks" class="kpi-val">0</div>
+            <div id="subLinks" class="kpi-sub">Email 1 target: 0</div>
+          </div>
+          <div id="kpiDashes" class="kpi-card">
+            <div class="kpi-lbl">Em / En Dashes</div>
+            <div id="valDashes" class="kpi-val">0</div>
+            <div id="subDashes" class="kpi-sub">Target: 0 AI dashes</div>
+          </div>
+          <div id="kpiSlop" class="kpi-card">
+            <div class="kpi-lbl">AI-Slop Flags</div>
+            <div id="valSlop" class="kpi-val">0</div>
+            <div id="subSlop" class="kpi-sub">35+ phrases scanned</div>
+          </div>
+        </div>
+
+        <div id="checkList" class="checks"></div>
+        <div id="foundTags" class="found-tags"></div>
+      </aside>
+    </main>
+
+    <section id="roi" class="section">
+      <div class="sec-head">
+        <div>
+          <h2>Outreach Pipeline &amp; ROI Calculator</h2>
+          <p class="sec-sub">Estimate monthly revenue from clean daily plain-text outreach without paid cold-email bloat.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="preset-btn roi-preset" data-emails="25" data-reply="6" data-close="20" data-deal="350">Local Web Demos ($350)</button>
+          <button type="button" class="preset-btn roi-preset" data-emails="15" data-reply="7" data-close="18" data-deal="1200">Freelance Retainer ($1,200)</button>
+          <button type="button" class="preset-btn roi-preset" data-emails="40" data-reply="5" data-close="25" data-deal="79">AI Setup Offer ($79)</button>
+        </div>
+      </div>
+
+      <div class="roi-grid">
+        <div class="panel slider-group">
+          <div class="slider-item">
+            <label for="emailsPerDay">
+              <span>Clean Cold Emails / Day</span>
+              <span id="lblEmails" class="slider-val">25 / day</span>
+            </label>
+            <div class="slider-controls">
+              <input type="range" id="emailsPerDay" min="5" max="200" step="5" value="25" />
+              <input type="number" id="numEmails" class="num-input" min="1" max="500" value="25" aria-label="Emails per day" />
+            </div>
+          </div>
+
+          <div class="slider-item">
+            <label for="daysPerMonth">
+              <span>Sending Days / Month</span>
+              <span id="lblDays" class="slider-val">22 days</span>
+            </label>
+            <div class="slider-controls">
+              <input type="range" id="daysPerMonth" min="5" max="30" step="1" value="22" />
+              <input type="number" id="numDays" class="num-input" min="1" max="31" value="22" aria-label="Sending days per month" />
+            </div>
+          </div>
+
+          <div class="slider-item">
+            <label for="replyRate">
+              <span>Positive Reply Rate (%)</span>
+              <span id="lblReply" class="slider-val">6.0%</span>
+            </label>
+            <div class="slider-controls">
+              <input type="range" id="replyRate" min="0.5" max="25" step="0.5" value="6" />
+              <input type="number" id="numReply" class="num-input" min="0.1" max="100" step="0.5" value="6" aria-label="Reply rate percent" />
+            </div>
+          </div>
+
+          <div class="slider-item">
+            <label for="closeRate">
+              <span>Close Rate of Replies (%)</span>
+              <span id="lblClose" class="slider-val">20%</span>
+            </label>
+            <div class="slider-controls">
+              <input type="range" id="closeRate" min="5" max="60" step="1" value="20" />
+              <input type="number" id="numClose" class="num-input" min="1" max="100" step="1" value="20" aria-label="Close rate percent" />
+            </div>
+          </div>
+
+          <div class="slider-item">
+            <label for="dealValue">
+              <span>Average Deal Value (USD)</span>
+              <span id="lblDeal" class="slider-val">$350</span>
+            </label>
+            <div class="slider-controls">
+              <input type="range" id="dealValue" min="50" max="3000" step="25" value="350" />
+              <input type="number" id="numDeal" class="num-input" min="10" max="50000" step="10" value="350" aria-label="Deal value USD" />
+            </div>
+          </div>
+        </div>
+
+        <div class="roi-output">
+          <div class="roi-hero">
+            <div class="roi-hero-lbl">Projected Monthly Revenue</div>
+            <div id="roiMonthly" class="roi-hero-num">$2,310</div>
+            <div id="roiAnnual" class="roi-hero-sub">Annualized run rate: $27,720/yr</div>
+          </div>
+
+          <div class="funnel-stats">
+            <div class="fstat">
+              <div class="fstat-lbl">Monthly Emails Sent</div>
+              <div id="roiSent" class="fstat-val">550</div>
+            </div>
+            <div class="fstat">
+              <div class="fstat-lbl">Expected Positive Replies</div>
+              <div id="roiReplies" class="fstat-val">33.0</div>
+            </div>
+            <div class="fstat">
+              <div class="fstat-lbl">Expected Closed Deals</div>
+              <div id="roiDeals" class="fstat-val">6.6</div>
+            </div>
+            <div class="fstat">
+              <div class="fstat-lbl">Expected Value / Email</div>
+              <div id="roiPerEmail" class="fstat-val">$4.20</div>
+            </div>
+          </div>
+
+          <p style="font-size: 0.82rem; color: var(--muted);">
+            Tip: Sending 15 to 30 personalized zero-link emails per inbox per day beats blasting 300 templated messages that land in spam.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div>
+          <h2>Keep Your Outreach &amp; AI Stack Lean</h2>
+          <p class="sec-sub">More free browser utilities and low-cost templates from Lee Sinho Studio.</p>
+        </div>
+      </div>
+      <div class="cta-grid">
+        <article class="cta-card">
+          <div>
+            <span class="cta-tag">Payhip Store | $15 to $79</span>
+            <h3>Client Onboarding, Landing Page &amp; BYOK Kits</h3>
+            <p>Grab ready-to-use proposals, invoices, outreach scripts ($15), local HTML site kits ($29), or a live 1-on-1 BYOK AI setup ($79).</p>
+          </div>
+          <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Browse Payhip Studio</a>
+        </article>
+
+        <article class="cta-card">
+          <div>
+            <span class="cta-tag">Free Calculator</span>
+            <h3>AI Subscription vs. Prepaid BYOK Calculator</h3>
+            <p>Check how much you save every year by replacing $20 to $200/month AI chat plans with prepaid API keys and a $5 hard cap.</p>
+          </div>
+          <a href="../ai-cost-calculator/" class="btn btn-secondary">Open AI Cost Calculator</a>
+        </article>
+
+        <article class="cta-card">
+          <div>
+            <span class="cta-tag">Verified Software Deals</span>
+            <h3>Official AI Deals &amp; Lifetime Tools Hub</h3>
+            <p>Compare vendor-issued BYOK tools, lifetime deals, and official 2026 AI software partners without shared-account risk.</p>
+          </div>
+          <a href="../ai-deals/" class="btn btn-ghost">Explore AI Deals Hub</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div>
+          <h2>Quick Outreach QA Reference</h2>
+        </div>
+      </div>
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>Why does Email 1 trigger a red warning when any URL is present?</summary>
+          <p>First-touch cold emails carrying links, tracking pixels, or calendar URLs get scrutinized aggressively by Gmail and Microsoft 365 filters. Keep Email 1 plain text with zero links, earn a quick "sure, send it over" reply, and share your live demo or calendar link in Email 2.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why strip em-dashes and AI buzzwords before sending?</summary>
+          <p>Busy business owners spot generated templates in two seconds when an email opens with "I hope this email finds you well" or leans on "delve", "streamline", "leverage", and heavy em-dashes. Plain words and specific local observations double reply rates.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my email text private?</summary>
+          <p>Yes. Every check runs locally inside your browser tab via vanilla JavaScript. Nothing is uploaded, logged, or sent to any external server.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div>Built by <strong>Lee Sinho Studio</strong> | Contact: <a href="mailto:leesinho52@gmail.com">leesinho52@gmail.com</a></div>
+      <div>
+        <a href="../">Portfolio Home</a> &middot;
+        <a href="../ai-cost-calculator/">AI Cost Calculator</a> &middot;
+        <a href="../ai-deals/">AI Deals Hub</a> &middot;
+        <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Payhip Store</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const EM_DASH = "\u2014";
+      const EN_DASH = "\u2013";
+
+      const EXAMPLES = {
+        trades: {
+          mode: "email1",
+          subject: "Faster mobile quote page for Oakridge Plumbing",
+          body: "Hi Oakridge Plumbing team,\n\nSaw your 4.9 star rating and 310 Google reviews in Austin. Checking your listing on a phone today, callers have to pinch and zoom before finding a quick estimate or tap-to-call button.\n\nI built a fast mobile preview page with an instant repair estimator for your shop. Mind if I send the link?\n\nBest,\nLee Sinho"
+        },
+        freelance: {
+          mode: "email1",
+          subject: "Quick idea for your product walkthrough videos",
+          body: "Hi Maya,\n\nWatched your latest changelog demo on YouTube. The feature itself is sharp, though the first 15 seconds stay on a static settings screen before showing the workflow result.\n\nI cut a 45-second hook-first demo sample for SaaS teams in your space. Open to taking a quick look if I share the unlisted clip?\n\nBest,\nLee Sinho"
+        },
+        saas: {
+          mode: "email1",
+          subject: "Cutting trial drop-off on your onboarding page",
+          body: "Hi Daniel,\n\nSigned up for your free trial this morning and noticed new users hit a blank dashboard before seeing a working template. Adding one preloaded sample usually lifts first-day activation quickly.\n\nI sketched a clean interactive onboarding checklist matched to your pricing flow. Would you like me to send the preview over?\n\nBest,\nLee Sinho"
+        },
+        slop: {
+          mode: "email1",
+          subject: "Revolutionize Your Growth Strategy Today!",
+          body: "Hi Founder,\n\nI hope this email finds you well! In today's fast-paced digital landscape, businesses must leverage cutting-edge AI solutions " + EM_DASH + " seamlessly unlocking transformative growth.\n\nAt SynergyScale, we help you streamline operations, elevate customer engagement, and delve into robust, game-changer workflows " + EN_DASH + " all tailored to supercharge your ROI. Don't hesitate to reach out and book a quick sync at https://example.com/calendar or visit www.example.com/demo to take your business to the next level!\n\nBest regards,\nAlex"
+        }
+      };
+
+      const AI_SLOP_PHRASES = [
+        "i hope this email finds you well",
+        "hope this email finds you well",
+        "i hope this finds you well",
+        "in today's fast-paced",
+        "in the ever-evolving",
+        "take your business to the next level",
+        "don't hesitate to reach out",
+        "do not hesitate to reach out",
+        "look no further",
+        "at the end of the day",
+        "quick sync",
+        "touch base",
+        "circle back",
+        "game-changer",
+        "game-changing",
+        "cutting-edge",
+        "state-of-the-art",
+        "next-generation",
+        "delve",
+        "streamline",
+        "leverage",
+        "unlock",
+        "unlocking",
+        "elevate",
+        "seamlessly",
+        "seamless",
+        "revolutionise",
+        "revolutionize",
+        "revolutionary",
+        "synergy",
+        "holistic",
+        "robust",
+        "tapestry",
+        "embark",
+        "spearhead",
+        "bolster",
+        "foster",
+        "pivotal",
+        "transformative",
+        "unleash",
+        "supercharge",
+        "skyrocket",
+        "empower",
+        "landscape",
+        "paramount",
+        "meticulous",
+        "testament",
+        "vibrant",
+        "tailored"
+      ];
+
+      const FLUFF_REPLACEMENTS = [
+        [/\bi hope this email finds you well[.!]*\s*/gi, ""],
+        [/\bhope this email finds you well[.!]*\s*/gi, ""],
+        [/\bin today's fast-paced digital landscape,?\s*/gi, ""],
+        [/\bin today's fast-paced\s+/gi, "in today's "],
+        [/\bdo not hesitate to reach out\b/gi, "feel free to reply"],
+        [/\bdon't hesitate to reach out\b/gi, "feel free to reply"],
+        [/\btake your business to the next level\b/gi, "grow revenue"],
+        [/\bdelve into\b/gi, "look at"],
+        [/\bdelve\b/gi, "look"],
+        [/\bstreamline\b/gi, "simplify"],
+        [/\bleverage\b/gi, "use"],
+        [/\bunlocking\b/gi, "driving"],
+        [/\bunlock\b/gi, "get"],
+        [/\belevate\b/gi, "improve"],
+        [/\bseamlessly\s*/gi, ""],
+        [/\bseamless\b/gi, "smooth"],
+        [/\bcutting-edge\b/gi, "modern"],
+        [/\bgame-changer\b/gi, "practical"],
+        [/\bgame-changing\b/gi, "useful"],
+        [/\brevolutioni[sz]e\b/gi, "improve"],
+        [/\btransformative\b/gi, "measurable"],
+        [/\bsupercharge\b/gi, "speed up"],
+        [/\brobust\b/gi, "reliable"],
+        [/\btailored\b/gi, "built"],
+        [/\bquick sync\b/gi, "brief chat"]
+      ];
+
+      const URL_REGEX = /\b(?:https?:\/\/[^\s<>()]+|www\.[^\s<>()]+|(?:[a-z0-9-]+\.)+(?:com|io|co|net|org|ai|app|dev|uk|ca|au|gg|ly|me)(?:\/[^\s<>()]*)?)\b/gi;
+      const DASH_REGEX = new RegExp("[" + EM_DASH + EN_DASH + "]|--+", "g");
+      const PLACEHOLDER_REGEX = /\[(?:INSERT|YOUR|NAME|COMPANY|LINK|CITY|PRICE)[^\]]*\]|\{\{[^}]+\}\}/gi;
+
+      let currentMode = "email1";
+
+      const subjectInput = document.getElementById("subjectInput");
+      const emailInput = document.getElementById("emailInput");
+      const subjectStat = document.getElementById("subjectStat");
+      const readTimeStat = document.getElementById("readTimeStat");
+      const highlightPreview = document.getElementById("highlightPreview");
+      const toastBox = document.getElementById("toastBox");
+
+      const scoreNum = document.getElementById("scoreNum");
+      const gradePill = document.getElementById("gradePill");
+      const scoreBar = document.getElementById("scoreBar");
+      const modeNote = document.getElementById("modeNote");
+
+      const kpiWords = document.getElementById("kpiWords");
+      const valWords = document.getElementById("valWords");
+      const subWords = document.getElementById("subWords");
+
+      const kpiLinks = document.getElementById("kpiLinks");
+      const valLinks = document.getElementById("valLinks");
+      const subLinks = document.getElementById("subLinks");
+
+      const kpiDashes = document.getElementById("kpiDashes");
+      const valDashes = document.getElementById("valDashes");
+      const subDashes = document.getElementById("subDashes");
+
+      const kpiSlop = document.getElementById("kpiSlop");
+      const valSlop = document.getElementById("valSlop");
+      const subSlop = document.getElementById("subSlop");
+
+      const checkList = document.getElementById("checkList");
+      const foundTags = document.getElementById("foundTags");
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      const SLOP_REGEX = new RegExp(
+        "(?:" +
+          AI_SLOP_PHRASES.slice()
+            .sort(function (a, b) { return b.length - a.length; })
+            .map(function (p) { return "\\b" + escapeRegExp(p) + "\\b"; })
+            .join("|") +
+        ")",
+        "gi"
+      );
+
+      function countWords(text) {
+        const cleaned = text.trim();
+        if (!cleaned) return 0;
+        return cleaned.split(/\s+/).filter(Boolean).length;
+      }
+
+      function findMatches(text, regex) {
+        const re = new RegExp(regex.source, regex.flags);
+        const matches = [];
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          matches.push({ text: m[0], index: m.index, end: m.index + m[0].length });
+          if (m[0].length === 0) re.lastIndex++;
+        }
+        return matches;
+      }
+
+      function buildHighlightedHtml(text) {
+        if (!text.trim()) {
+          return '<span style="color: #64748b;">Paste or load a draft above to inspect live highlights...</span>';
+        }
+        const spans = [];
+        findMatches(text, URL_REGEX).forEach(function (m) {
+          spans.push({ start: m.index, end: m.end, cls: "hl-url", title: "URL / Link" });
+        });
+        findMatches(text, DASH_REGEX).forEach(function (m) {
+          spans.push({ start: m.index, end: m.end, cls: "hl-dash", title: "Em/En Dash" });
+        });
+        findMatches(text, SLOP_REGEX).forEach(function (m) {
+          spans.push({ start: m.index, end: m.end, cls: "hl-slop", title: "AI-Slop Term" });
+        });
+
+        spans.sort(function (a, b) {
+          if (a.start !== b.start) return a.start - b.start;
+          return (b.end - b.start) - (a.end - a.start);
+        });
+
+        let out = "";
+        let cursor = 0;
+        spans.forEach(function (sp) {
+          if (sp.start < cursor) return;
+          if (sp.start > cursor) {
+            out += escapeHtml(text.slice(cursor, sp.start));
+          }
+          out += '<mark class="' + sp.cls + '" title="' + sp.title + '">' + escapeHtml(text.slice(sp.start, sp.end)) + "</mark>";
+          cursor = sp.end;
+        });
+        if (cursor < text.length) {
+          out += escapeHtml(text.slice(cursor));
+        }
+        return out;
+      }
+
+      function setCardStatus(el, status) {
+        el.classList.remove("status-good", "status-warn", "status-bad");
+        if (status) el.classList.add("status-" + status);
+      }
+
+      function analyze() {
+        const subject = subjectInput.value || "";
+        const body = emailInput.value || "";
+        const fullText = (subject ? subject + "\n" : "") + body;
+
+        const subjWords = countWords(subject);
+        const bodyWords = countWords(body);
+        const readSecs = Math.max(1, Math.round((bodyWords / 200) * 60));
+
+        subjectStat.textContent = subjWords + (subjWords === 1 ? " word" : " words");
+        readTimeStat.textContent = bodyWords === 0 ? "0 sec read" : ("~" + readSecs + " sec read");
+
+        const urls = findMatches(body, URL_REGEX);
+        const dashes = findMatches(fullText, DASH_REGEX);
+        const slops = findMatches(fullText, SLOP_REGEX);
+        const placeholders = findMatches(fullText, PLACEHOLDER_REGEX);
+        const hasQuestion = /\?/.test(body);
+
+        let score = 100;
+        const checks = [];
+
+        // 1. Word count scoring
+        if (bodyWords === 0) {
+          score = 0;
+          setCardStatus(kpiWords, "warn");
+          subWords.textContent = "Paste a draft to score";
+          checks.push({ type: "warn", text: "Draft is empty. Paste your email or click a winning example above." });
+        } else if (bodyWords >= 25 && bodyWords <= 75) {
+          setCardStatus(kpiWords, "good");
+          subWords.textContent = "Gold zone (25 to 75 words)";
+          checks.push({ type: "pass", text: "Length is " + bodyWords + " words (inside the 25 to 75 word high-reply zone)." });
+        } else if (bodyWords < 25) {
+          score -= 18;
+          setCardStatus(kpiWords, "warn");
+          subWords.textContent = "Too short (add local context)";
+          checks.push({ type: "warn", text: "Only " + bodyWords + " words. Add one specific observation about the prospect so it does not look abrupt." });
+        } else if (bodyWords <= 110) {
+          score -= 14;
+          setCardStatus(kpiWords, "warn");
+          subWords.textContent = "Slightly long (aim <= 75)";
+          checks.push({ type: "warn", text: bodyWords + " words is slightly long. Trim " + (bodyWords - 75) + " words to fit on one phone screen." });
+        } else {
+          score -= 30;
+          setCardStatus(kpiWords, "bad");
+          subWords.textContent = "Wall of text (> 110 words)";
+          checks.push({ type: "fail", text: bodyWords + " words reads like a pitch deck. Cut down to 25 to 75 words." });
+        }
+
+        // 2. Link check
+        if (currentMode === "email1") {
+          modeNote.textContent = "Strict Email 1 Rules";
+          if (urls.length === 0) {
+            setCardStatus(kpiLinks, "good");
+            subLinks.textContent = "Clean 0-link Email 1";
+            checks.push({ type: "pass", text: "Zero links in Email 1. Protects domain reputation and primary inbox placement." });
+          } else {
+            score -= Math.min(40, 28 + (urls.length - 1) * 10);
+            setCardStatus(kpiLinks, "bad");
+            subLinks.textContent = "RED ALERT: Remove from Email 1";
+            checks.push({ type: "fail", text: "Found " + urls.length + " URL(s) in Email 1. Ask permission first, then drop the link in Email 2." });
+          }
+        } else {
+          modeNote.textContent = "Email 2 Follow-Up Rules";
+          if (urls.length <= 1) {
+            setCardStatus(kpiLinks, "good");
+            subLinks.textContent = urls.length === 1 ? "1 clean preview link OK" : "0 links (plain follow-up)";
+            checks.push({ type: "pass", text: "Email 2 link count (" + urls.length + ") is safe for a follow-up with a single live demo URL." });
+          } else {
+            score -= 18;
+            setCardStatus(kpiLinks, "warn");
+            subLinks.textContent = "Keep Email 2 to 1 link max";
+            checks.push({ type: "warn", text: "Found " + urls.length + " links in Email 2. Keep only 1 direct destination link." });
+          }
+        }
+
+        // 3. Dashes check
+        if (dashes.length === 0) {
+          setCardStatus(kpiDashes, "good");
+          subDashes.textContent = "Zero em/en dashes";
+          checks.push({ type: "pass", text: "Zero em-dashes or en-dashes detected." });
+        } else {
+          score -= Math.min(20, dashes.length * 8);
+          setCardStatus(kpiDashes, "warn");
+          subDashes.textContent = "Click Auto-Clean below";
+          checks.push({ type: "warn", text: "Found " + dashes.length + " em/en-dash or double-hyphen trigger(s). Use Auto-Clean to replace them cleanly." });
+        }
+
+        // 4. AI-Slop check
+        if (slops.length === 0) {
+          setCardStatus(kpiSlop, "good");
+          subSlop.textContent = "Reads human and direct";
+          checks.push({ type: "pass", text: "Zero AI-slop buzzwords detected across 45+ watched phrases." });
+        } else {
+          score -= Math.min(35, slops.length * 7);
+          setCardStatus(kpiSlop, "bad");
+          subSlop.textContent = "Remove AI buzzwords";
+          checks.push({ type: "fail", text: "Detected " + slops.length + " AI-slop word(s)/phrase(s) that signal an automated template." });
+        }
+
+        // 5. Placeholders & CTA
+        if (placeholders.length > 0) {
+          score -= 25;
+          checks.push({ type: "fail", text: "Unfilled placeholder detected (" + placeholders[0].text + "). Replace before sending!" });
+        }
+        if (bodyWords > 0) {
+          if (hasQuestion) {
+            checks.push({ type: "pass", text: "Includes a question CTA to invite a quick low-friction reply." });
+          } else {
+            score -= 8;
+            checks.push({ type: "warn", text: "No question mark found. End with a 1-line permission question (e.g. 'Mind if I send the link?')." });
+          }
+        }
+
+        score = Math.max(0, Math.min(100, Math.round(score)));
+        valWords.textContent = String(bodyWords);
+        valLinks.textContent = String(urls.length);
+        valDashes.textContent = String(dashes.length);
+        valSlop.textContent = String(slops.length);
+
+        scoreNum.textContent = String(score);
+        scoreBar.style.width = score + "%";
+
+        scoreNum.classList.remove("tone-good", "tone-warn", "tone-bad");
+        gradePill.classList.remove("pill-good", "pill-warn", "pill-bad");
+
+        if (score >= 90) {
+          scoreNum.classList.add("tone-good");
+          gradePill.classList.add("pill-good");
+          gradePill.textContent = "A+ Ready to Send";
+          scoreBar.style.background = "#10b981";
+        } else if (score >= 75) {
+          scoreNum.classList.add("tone-good");
+          gradePill.classList.add("pill-good");
+          gradePill.textContent = "B+ Strong (Minor Polish)";
+          scoreBar.style.background = "#34d399";
+        } else if (score >= 55) {
+          scoreNum.classList.add("tone-warn");
+          gradePill.classList.add("pill-warn");
+          gradePill.textContent = "C Needs Tightening";
+          scoreBar.style.background = "#f59e0b";
+        } else {
+          scoreNum.classList.add("tone-bad");
+          gradePill.classList.add("pill-bad");
+          gradePill.textContent = bodyWords === 0 ? "Waiting for Draft" : "D/F High Spam Risk";
+          scoreBar.style.background = "#f43f5e";
+        }
+
+        checkList.innerHTML = checks.map(function (c) {
+          const cls = c.type === "pass" ? "check-pass" : (c.type === "warn" ? "check-warn" : "check-fail");
+          const lbl = c.type === "pass" ? "PASS" : (c.type === "warn" ? "WARN" : "FIX");
+          return '<div class="check-row"><span class="check-badge ' + cls + '">' + lbl + '</span><span>' + escapeHtml(c.text) + '</span></div>';
+        }).join("");
+
+        const uniqueSlop = Array.from(new Set(slops.map(function (s) { return s.text.toLowerCase(); })));
+        const uniqueUrls = Array.from(new Set(urls.map(function (u) { return u.text; })));
+        let tagHtml = "";
+        uniqueUrls.forEach(function (u) {
+          tagHtml += '<span class="url-chip">URL: ' + escapeHtml(u) + '</span>';
+        });
+        uniqueSlop.forEach(function (s) {
+          tagHtml += '<span class="slop-chip">AI: ' + escapeHtml(s) + '</span>';
+        });
+        foundTags.innerHTML = tagHtml;
+
+        highlightPreview.innerHTML = buildHighlightedHtml(body);
+      }
+
+      function cleanDashesText(str) {
+        return str
+          .replace(new RegExp("\\s*[" + EM_DASH + EN_DASH + "]\\s*", "g"), ", ")
+          .replace(/\s*--+\s*/g, ", ")
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201C\u201D]/g, '"')
+          .replace(/[ \t]{2,}/g, " ")
+          .replace(/ ,/g, ",")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+      }
+
+      function cleanFluffText(str) {
+        let out = cleanDashesText(str);
+        FLUFF_REPLACEMENTS.forEach(function (pair) {
+          out = out.replace(pair[0], pair[1]);
+        });
+        return out
+          .replace(/[ \t]{2,}/g, " ")
+          .replace(/\n +/g, "\n")
+          .replace(/ ,/g, ",")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+      }
+
+      function showToast(msg) {
+        toastBox.textContent = msg;
+        toastBox.classList.add("show");
+        window.clearTimeout(showToast._t);
+        showToast._t = window.setTimeout(function () {
+          toastBox.classList.remove("show");
+        }, 3800);
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            fallbackCopy(text);
+          });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("cleanCopyBtn").addEventListener("click", function () {
+        subjectInput.value = cleanDashesText(subjectInput.value);
+        emailInput.value = cleanDashesText(emailInput.value);
+        analyze();
+        const combined = subjectInput.value.trim()
+          ? ("Subject: " + subjectInput.value.trim() + "\n\n" + emailInput.value.trim())
+          : emailInput.value.trim();
+        copyToClipboard(combined).then(function () {
+          showToast("Cleaned em/en-dashes and curly quotes, and copied clean plain text to clipboard.");
+        });
+      });
+
+      document.getElementById("stripSlopBtn").addEventListener("click", function () {
+        subjectInput.value = cleanFluffText(subjectInput.value);
+        emailInput.value = cleanFluffText(emailInput.value);
+        analyze();
+        showToast("Replaced em/en-dashes and common AI buzzwords with plain language. Review and tighten any remaining URLs.");
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", function () {
+        subjectInput.value = "";
+        emailInput.value = "";
+        document.querySelectorAll(".preset-bar .preset-btn").forEach(function (b) { b.classList.remove("active"); });
+        analyze();
+      });
+
+      document.querySelectorAll(".mode-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentMode = btn.getAttribute("data-mode");
+          document.querySelectorAll(".mode-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          analyze();
+        });
+      });
+
+      document.querySelectorAll(".preset-bar .preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const key = btn.getAttribute("data-preset");
+          const ex = EXAMPLES[key];
+          if (!ex) return;
+          document.querySelectorAll(".preset-bar .preset-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentMode = ex.mode;
+          document.querySelectorAll(".mode-btn").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-mode") === currentMode);
+          });
+          subjectInput.value = ex.subject;
+          emailInput.value = ex.body;
+          analyze();
+        });
+      });
+
+      subjectInput.addEventListener("input", analyze);
+      emailInput.addEventListener("input", analyze);
+
+      // ROI Calculator
+      const roiFields = [
+        { range: document.getElementById("emailsPerDay"), num: document.getElementById("numEmails") },
+        { range: document.getElementById("daysPerMonth"), num: document.getElementById("numDays") },
+        { range: document.getElementById("replyRate"), num: document.getElementById("numReply") },
+        { range: document.getElementById("closeRate"), num: document.getElementById("numClose") },
+        { range: document.getElementById("dealValue"), num: document.getElementById("numDeal") }
+      ];
+
+      function fmtUSD(n) {
+        return "$" + Math.round(n).toLocaleString("en-US");
+      }
+
+      function updateROI() {
+        const emails = Math.max(0, Number(document.getElementById("numEmails").value) || 0);
+        const days = Math.max(0, Number(document.getElementById("numDays").value) || 0);
+        const replyPct = Math.max(0, Number(document.getElementById("numReply").value) || 0);
+        const closePct = Math.max(0, Number(document.getElementById("numClose").value) || 0);
+        const deal = Math.max(0, Number(document.getElementById("numDeal").value) || 0);
+
+        document.getElementById("lblEmails").textContent = emails + " / day";
+        document.getElementById("lblDays").textContent = days + " days";
+        document.getElementById("lblReply").textContent = replyPct.toFixed(1) + "%";
+        document.getElementById("lblClose").textContent = closePct.toFixed(0) + "%";
+        document.getElementById("lblDeal").textContent = fmtUSD(deal);
+
+        const monthlySent = emails * days;
+        const replies = monthlySent * (replyPct / 100);
+        const closed = replies * (closePct / 100);
+        const monthlyRev = closed * deal;
+        const annualRev = monthlyRev * 12;
+        const perEmail = monthlySent > 0 ? (monthlyRev / monthlySent) : 0;
+
+        document.getElementById("roiMonthly").textContent = fmtUSD(monthlyRev);
+        document.getElementById("roiAnnual").textContent = "Annualized run rate: " + fmtUSD(annualRev) + "/yr";
+        document.getElementById("roiSent").textContent = monthlySent.toLocaleString("en-US");
+        document.getElementById("roiReplies").textContent = replies.toFixed(1);
+        document.getElementById("roiDeals").textContent = closed.toFixed(1);
+        document.getElementById("roiPerEmail").textContent = "$" + perEmail.toFixed(2);
+      }
+
+      roiFields.forEach(function (pair) {
+        pair.range.addEventListener("input", function () {
+          pair.num.value = pair.range.value;
+          updateROI();
+        });
+        pair.num.addEventListener("input", function () {
+          pair.range.value = pair.num.value;
+          updateROI();
+        });
+      });
+
+      document.querySelectorAll(".roi-preset").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const e = btn.getAttribute("data-emails");
+          const r = btn.getAttribute("data-reply");
+          const c = btn.getAttribute("data-close");
+          const d = btn.getAttribute("data-deal");
+          document.getElementById("emailsPerDay").value = e;
+          document.getElementById("numEmails").value = e;
+          document.getElementById("replyRate").value = r;
+          document.getElementById("numReply").value = r;
+          document.getElementById("closeRate").value = c;
+          document.getElementById("numClose").value = c;
+          document.getElementById("dealValue").value = d;
+          document.getElementById("numDeal").value = d;
+          updateROI();
+        });
+      });
+
+      // Initialize with winning Local Trades example
+      subjectInput.value = EXAMPLES.trades.subject;
+      emailInput.value = EXAMPLES.trades.body;
+      analyze();
+      updateROI();
+    })();
+  </script>
+</body>
+</html>
