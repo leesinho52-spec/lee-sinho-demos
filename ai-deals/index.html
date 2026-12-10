@@ -1007,6 +1007,55 @@
       color: var(--ink-muted);
     }
 
+    .verified-section-note {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+    }
+
+    .badge-verified {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .tool-best {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
     @media (max-width: 960px) {
       .hero-grid,
       .calc-card,
@@ -1014,13 +1063,15 @@
         grid-template-columns: 1fr;
       }
 
-      .deals-grid {
+      .deals-grid,
+      .tool-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 640px) {
-      .deals-grid {
+      .deals-grid,
+      .tool-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1043,9 +1094,10 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#calculator">Savings Calculator</a>
-        <a href="#deals">12 Deals</a>
-        <a href="#compare">Price Table</a>
-        <a href="https://leesinho52-spec.github.io/lee-sinho-demos/" target="_blank" rel="noopener noreferrer">Live Demos</a>
+        <a href="#deals">12 LTD Deals</a>
+        <a href="#verified-2026">2026 AI Stack (18)</a>
+        <a href="../cold-email-qa/">Cold Email QA</a>
+        <a href="../ai-cost-calculator/">BYOK Calculator</a>
         <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer" class="nav-cta">Payhip Studio</a>
       </nav>
     </div>
@@ -1067,16 +1119,16 @@
         </div>
         <div class="hero-summary" aria-label="Catalog overview">
           <div class="stat-box">
-            <div class="stat-val">12 Tools</div>
-            <div class="stat-lbl">Curated AI &amp; creator deals</div>
+            <div class="stat-val">30 Tools</div>
+            <div class="stat-lbl">12 LTDs + 18 Verified 2026 AI Tools</div>
           </div>
           <div class="stat-box">
             <div class="stat-val green">68% to 90%+</div>
             <div class="stat-lbl">Discount vs annual SaaS</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val">30 to 60 Days</div>
-            <div class="stat-lbl">Marketplace refund window</div>
+            <div class="stat-val">100% Official</div>
+            <div class="stat-lbl">Verified vendor URLs only</div>
           </div>
           <div class="stat-box">
             <div class="stat-val">0 Shared Logins</div>
@@ -1172,6 +1224,37 @@
       </div>
     </section>
 
+    <section id="verified-2026">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Verified 2026 AI Tools &amp; Creator Stack (18 Official Picks)</h2>
+            <p class="section-sub">Curated AI video, voice, RAG chatbot, scraping, cold email, and full-stack builder platforms verified live in December 2026.</p>
+          </div>
+          <span id="verifiedCount" class="badge badge-verified">Showing 18 of 18</span>
+        </div>
+
+        <div class="verified-section-note">
+          <strong>Clean Official Links Policy:</strong> Every button below links directly to the verified official vendor website (zero fabricated referral IDs, zero grey-market redirects). Partner links are added only after official approval.
+        </div>
+
+        <div class="controls">
+          <div class="controls-top">
+            <input type="search" id="toolSearchInput" class="search-input" placeholder="Search 2026 AI tools (e.g. Fliki, Apify, Smartlead, Lovable, chatbots)..." aria-label="Search verified 2026 AI tools" />
+          </div>
+          <div class="pill-row" id="toolCategoryPills" role="group" aria-label="2026 AI tool category filter">
+            <button type="button" class="pill active" data-tcat="all">All (18)</button>
+            <button type="button" class="pill" data-tcat="Video & Clips">Video &amp; Clips</button>
+            <button type="button" class="pill" data-tcat="Chatbots & Automation">Chatbots &amp; Automation</button>
+            <button type="button" class="pill" data-tcat="SEO, Email & Funnels">SEO, Email &amp; Funnels</button>
+            <button type="button" class="pill" data-tcat="Builders & Hosting">Builders &amp; Hosting</button>
+          </div>
+        </div>
+
+        <div class="tool-grid" id="verifiedToolsGrid"></div>
+      </div>
+    </section>
+
     <section id="compare">
       <div class="container">
         <div class="section-head">
@@ -1236,7 +1319,8 @@
           </div>
           <div class="hero-actions">
             <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Payhip Studio</a>
-            <a href="https://leesinho52-spec.github.io/lee-sinho-demos/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Explore Live Demos</a>
+            <a href="../cold-email-qa/" class="btn btn-ghost">Try Cold Email QA</a>
+            <a href="../ai-cost-calculator/" class="btn btn-ghost">BYOK Cost Calculator</a>
           </div>
         </div>
       </div>
@@ -1269,7 +1353,7 @@
         policy: "14-day vendor refund",
         summary: "Multi-model web workspace for GPT, Claude, and Gemini using your own API keys, prompt library, and local chat search.",
         highlights: ["No monthly seat fee", "Works with OpenAI, Claude, Gemini", "Custom agents and plugins"],
-        link: "[INSERT_AFFILIATE_LINK_01]"
+        link: "https://www.typingmind.com/"
       },
       {
         id: 2,
@@ -1284,7 +1368,7 @@
         policy: "14-day vendor refund + 1 yr updates",
         summary: "Native desktop AI client with inline system-wide commands, local model support, and direct API key integration.",
         highlights: ["System-wide text shortcuts", "Supports local Ollama models", "Perpetual local license"],
-        link: "[INSERT_AFFILIATE_LINK_02]"
+        link: "https://boltai.com/"
       },
       {
         id: 3,
@@ -1299,7 +1383,7 @@
         policy: "30-day StackSocial return policy",
         summary: "All-in-one browser suite bundling multi-model text chat, image tools, audio cleanup, and PDF summaries on a monthly credit pool.",
         highlights: ["Multi-model chat and image tools", "No separate API keys needed", "Built-in PDF and audio utilities"],
-        link: "[INSERT_AFFILIATE_LINK_03]"
+        link: "https://1min.ai/"
       },
       {
         id: 4,
@@ -1314,7 +1398,7 @@
         policy: "30-day unredeemed credit return",
         summary: "Five lifetime apps in one checkout: AskAnyModel AI, 1ForAll AI Pro, PromptBuilder Starter, Voibe dictation, and Leelo AI narration.",
         highlights: ["5 separate lifetime licenses", "Side-by-side model comparison", "Voice dictation and TTS included"],
-        link: "[INSERT_AFFILIATE_LINK_04]"
+        link: "https://www.stacksocial.com/"
       },
       {
         id: 5,
@@ -1329,7 +1413,7 @@
         policy: "60-day AppSumo guarantee",
         summary: "NLP-backed SEO content editor that scores pages against top Google results and drafts structured articles.",
         highlights: ["SERP competitor NLP analysis", "Content score checklist", "Stackable code tiers"],
-        link: "[INSERT_AFFILIATE_LINK_05]"
+        link: "https://neuronwriter.com/"
       },
       {
         id: 6,
@@ -1344,7 +1428,7 @@
         policy: "60-day AppSumo guarantee",
         summary: "Rank tracker and page optimizer tuned for both traditional search results and AI answer engine citations.",
         highlights: ["Tracks search and GEO visibility", "On-page optimization audits", "One-time Tier 1 access"],
-        link: "[INSERT_AFFILIATE_LINK_06]"
+        link: "https://appsumo.com/products/nuwtonic-seo/"
       },
       {
         id: 7,
@@ -1359,7 +1443,7 @@
         policy: "60-day AppSumo guarantee",
         summary: "Single canvas for generating short video clips and marketing visuals across multiple modern video and image backends.",
         highlights: ["Multi-model video and image studio", "Replaces separate media subs", "Commercial usage rights"],
-        link: "[INSERT_AFFILIATE_LINK_07]"
+        link: "https://appsumo.com/products/magiccanvas/"
       },
       {
         id: 8,
@@ -1374,7 +1458,7 @@
         policy: "60-day AppSumo guarantee",
         summary: "Turns raw talking-head recordings into vertical social clips with automatic B-roll, captions, and pacing cuts.",
         highlights: ["Automated B-roll insertion", "Dynamic word-level captions", "Fast vertical clip export"],
-        link: "[INSERT_AFFILIATE_LINK_08]"
+        link: "https://appsumo.com/"
       },
       {
         id: 9,
@@ -1389,7 +1473,7 @@
         policy: "60-day AppSumo guarantee",
         summary: "Translates and dubs creator videos into 125+ languages with voice cloning and branded subtitle styling.",
         highlights: ["125+ target languages", "Voice cloning and lip-sync options", "Subtitle styling presets"],
-        link: "[INSERT_AFFILIATE_LINK_09]"
+        link: "https://appsumo.com/products/voicina/"
       },
       {
         id: 10,
@@ -1404,7 +1488,7 @@
         policy: "60-day AppSumo guarantee",
         summary: "Combines AI text-to-speech narration, audio transcription, and multilingual video dubbing inside one browser editor.",
         highlights: ["Studio TTS + dubbing in one tool", "Built-in transcription editor", "One-time lifetime fee"],
-        link: "[INSERT_AFFILIATE_LINK_10]"
+        link: "https://unmixr.com/"
       },
       {
         id: 11,
@@ -1419,7 +1503,7 @@
         policy: "60-day AppSumo guarantee",
         summary: "Plans, drafts, and schedules posts across 14 social networks with AI caption rewrites and visual generation.",
         highlights: ["14 supported social channels", "Calendar queue and auto-posting", "Built-in caption variants"],
-        link: "[INSERT_AFFILIATE_LINK_11]"
+        link: "https://appsumo.com/products/adaptlypost/"
       },
       {
         id: 12,
@@ -1434,8 +1518,29 @@
         policy: "30-day money-back guarantee",
         summary: "Managed web hosting with an AI site builder, free domain on annual tiers, and SSL for launching affiliate hubs or client sites.",
         highlights: ["75% off first-year partner rate", "Includes AI site generator", "30-day refund guarantee"],
-        link: "[INSERT_AFFILIATE_LINK_12]"
+        link: "https://www.hostinger.com/"
       }
+    ];
+
+    const VERIFIED_2026_TOOLS = [
+      { name: "Systeme.io", group: "SEO, Email & Funnels", specialty: "All-in-One Funnels & AI Email", bestFor: "Funnels, email newsletters, and digital product sellers", url: "https://systeme.io/" },
+      { name: "Fliki", group: "Video & Clips", specialty: "AI Video & Voiceover", bestFor: "Faceless YouTube, TikTok, and Shorts voice/video creators", url: "https://fliki.ai/" },
+      { name: "Predis.ai", group: "Video & Clips", specialty: "AI Social Content & Reels", bestFor: "SMBs, social media managers, and ecommerce ad creatives", url: "https://predis.ai/" },
+      { name: "Rytr", group: "SEO, Email & Funnels", specialty: "AI Writing & Follow-Up", bestFor: "Budget AI copywriting and outreach follow-ups", url: "https://rytr.me/" },
+      { name: "Syllaby", group: "Video & Clips", specialty: "AI Faceless Video & Avatars", bestFor: "Faceless video channels and social content agencies", url: "https://syllaby.io/" },
+      { name: "Submagic", group: "Video & Clips", specialty: "AI Short-Form Captions & Clips", bestFor: "TikTok, Reels, Shorts editors, and clipping agencies", url: "https://www.submagic.co/" },
+      { name: "Zebracat", group: "Video & Clips", specialty: "AI Text-to-Video & Ads", bestFor: "Marketing video ads and social creators", url: "https://www.zebracat.ai/" },
+      { name: "CustomGPT.ai", group: "Chatbots & Automation", specialty: "No-Code RAG AI Chatbots", bestFor: "B2B customer support and internal knowledge chatbots", url: "https://customgpt.ai/" },
+      { name: "MakeUGC", group: "Video & Clips", specialty: "AI UGC Video Ads", bestFor: "Ecommerce and DTC brands running UGC video ads", url: "https://makeugc.ai/" },
+      { name: "OpusClip", group: "Video & Clips", specialty: "AI Long-to-Short Repurposing", bestFor: "Podcasters, YouTubers, and short-form clippers", url: "https://www.opus.pro/" },
+      { name: "Smartlead", group: "SEO, Email & Funnels", specialty: "Cold Email Infrastructure", bestFor: "B2B cold email agencies and outbound lead gen teams", url: "https://www.smartlead.ai/" },
+      { name: "Apify", group: "Chatbots & Automation", specialty: "AI Web Scraping & Data Actors", bestFor: "Automation devs, AI RAG data pipelines, and lead scrapers", url: "https://apify.com/" },
+      { name: "Writesonic", group: "SEO, Email & Funnels", specialty: "AI SEO & GEO Visibility", bestFor: "SEO agencies and AI search optimization buyers", url: "https://writesonic.com/" },
+      { name: "Chatbase", group: "Chatbots & Automation", specialty: "AI Website Support Agents", bestFor: "SMB websites needing instant AI support widgets", url: "https://www.chatbase.co/" },
+      { name: "Lovable", group: "Builders & Hosting", specialty: "AI Full-Stack App Builder", bestFor: "Indie builders, no-code founders, and rapid web MVPs", url: "https://lovable.dev/" },
+      { name: "Hostinger", group: "Builders & Hosting", specialty: "Hosting + AI Website Builder & n8n VPS", bestFor: "Local SMB web buyers and self-hosted n8n VPS setups", url: "https://www.hostinger.com/" },
+      { name: "HeyGen", group: "Video & Clips", specialty: "AI Avatar & Video Translation", bestFor: "Video localization, B2B explainers, and AI avatars", url: "https://www.heygen.com/" },
+      { name: "AppSumo", group: "Builders & Hosting", specialty: "Lifetime AI Software Marketplace", bestFor: "Lifetime software buyers and stack cost comparisons", url: "https://appsumo.com/" }
     ];
 
     const CALC_PRESETS = [
@@ -1622,9 +1727,71 @@
       });
     });
 
+    const verifiedToolsGridEl = document.getElementById("verifiedToolsGrid");
+    const verifiedCountEl = document.getElementById("verifiedCount");
+    const toolSearchInputEl = document.getElementById("toolSearchInput");
+    const toolCategoryPillsEl = document.getElementById("toolCategoryPills");
+
+    const toolState = {
+      group: "all",
+      search: ""
+    };
+
+    function renderVerifiedTools() {
+      const q = toolState.search.trim().toLowerCase();
+      const list = VERIFIED_2026_TOOLS.filter((t) => {
+        if (toolState.group !== "all" && t.group !== toolState.group) return false;
+        if (q) {
+          const hay = (t.name + " " + t.group + " " + t.specialty + " " + t.bestFor).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      verifiedCountEl.textContent = "Showing " + list.length + " of " + VERIFIED_2026_TOOLS.length;
+      if (list.length === 0) {
+        verifiedToolsGridEl.innerHTML = '<div class="empty-state">No 2026 AI tools match your current filter. Try clearing the search box.</div>';
+        return;
+      }
+
+      verifiedToolsGridEl.innerHTML = list.map((t) => {
+        return (
+          '<article class="tool-card">' +
+            "<div>" +
+              '<div class="card-top">' +
+                '<span class="badge badge-source">' + t.group + "</span>" +
+                '<span class="badge badge-verified">Verified Official URL</span>' +
+              "</div>" +
+              '<h3 class="deal-name">' + t.name + "</h3>" +
+              '<div class="deal-cat">' + t.specialty + "</div>" +
+            "</div>" +
+            '<div style="display: grid; gap: 10px;">' +
+              '<div class="tool-best"><strong>Best for:</strong> ' + t.bestFor + "</div>" +
+              '<a class="card-cta" href="' + t.url + '" target="_blank" rel="noopener noreferrer">Visit Official Site</a>' +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    toolSearchInputEl.addEventListener("input", function () {
+      toolState.search = toolSearchInputEl.value;
+      renderVerifiedTools();
+    });
+
+    toolCategoryPillsEl.querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        toolCategoryPillsEl.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        toolState.group = btn.getAttribute("data-tcat");
+        renderVerifiedTools();
+      });
+    });
+
     renderCalculator();
     renderDeals();
     renderTable();
+    renderVerifiedTools();
   </script>
 </body>
 </html>
