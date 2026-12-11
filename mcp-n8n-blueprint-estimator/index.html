@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP + n8n Architecture, BYOK Margin &amp; Official server.json Generator | Lee Sinho Studio</title>
+  <meta name="description" content="Free zero-gate 2026 MCP + n8n Blueprint Estimator: model B2B agency setup margins, client BYOK pass-through token costs, and 15%-30% annual governance retainers, and generate valid Official MCP Registry server.json and Claude Desktop Streamable HTTP configs without deprecated third-party proxies." />
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/mcp-n8n-blueprint-estimator/" />
+  <link rel="alternate" type="text/plain" title="LLM Context Guide" href="../llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Structured Pricing for AI Agents" href="../pricing.md" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lee Sinho Studio" />
+  <meta property="og:title" content="MCP + n8n Architecture, BYOK Margin &amp; Official server.json Generator" />
+  <meta property="og:description" content="Replace sunsetting MCP proxies with direct n8n Native MCP (Streamable HTTP). Calculate B2B scope margins, client BYOK pass-through spend, and download valid Official MCP Registry server.json configs." />
+  <meta property="og:url" content="https://leesinho52-spec.github.io/lee-sinho-demos/mcp-n8n-blueprint-estimator/" />
+  <meta property="og:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MCP + n8n Blueprint Estimator &amp; Official server.json Generator" />
+  <meta name="twitter:description" content="100% browser-based B2B MCP + n8n margin calculator and Official MCP Registry server.json generator with zero email gate." />
+  <meta name="twitter:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/#organization",
+        "name": "Lee Sinho Studio",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+        "email": "leesinho52@gmail.com",
+        "sameAs": [
+          "https://payhip.com/LeeSinhoStudio",
+          "https://github.com/leesinho52-spec"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/mcp-n8n-blueprint-estimator/#app",
+        "name": "MCP + n8n Architecture, BYOK Pass-Through Margin & Official server.json Generator",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/mcp-n8n-blueprint-estimator/",
+        "dateModified": "2026-12-11",
+        "description": "Free zero-gate interactive B2B MCP and n8n estimator for modeling agency build margins, 100% client BYOK token pass-through costs, 15%-30% annual governance retainers, and generating Official MCP Registry server.json and Claude Desktop / Cursor Streamable HTTP configs.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Runs 100% client-side with zero email gate or external trackers.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/mcp-n8n-blueprint-estimator/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why should agencies migrate off Smithery MCP Proxy before the October 31, 2026 sunset?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Third-party hosted MCP proxies such as Smithery MCP Proxy sunset on October 31, 2026, leaving wrapped endpoints dead and exposing client credentials to unnecessary middleware hops. Moving directly to n8n Native MCP over Streamable HTTP eliminates proxy downtime, keeps API keys inside the client's own workspace, and cuts round-trip latency."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does n8n Native MCP work without a third-party proxy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "n8n v1.88+ ships with the built-in @n8n/n8n-nodes-langchain.mcpTrigger node, which exposes an authenticated Streamable HTTP endpoint directly on your n8n Cloud or Self-Hosted VPS domain. Clients such as Claude Desktop and Cursor connect straight to https://YOUR_N8N_DOMAIN/mcp/lead-bridge with a Bearer Authorization header."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What fields are required for a valid Official MCP Registry server.json manifest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A remote-only Official MCP Registry server.json uses the 2025-12-11 schema (https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json), a reverse-DNS GitHub name such as io.github.namespace/server-slug, a semantic version, and a remotes array declaring type streamable-http, a direct HTTPS endpoint URL, and secret Authorization header metadata."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does 100% BYOK Pass-Through protect B2B agency margins on MCP builds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under a 100% Bring-Your-Own-Key (BYOK) Pass-Through clause, the client owns and directly bills their own OpenAI, Anthropic, or Google Gemini API keys and n8n VPS hosting. The agency earns an insulated 80%-90% setup margin plus a predictable 15%-30% annual governance retainer without absorbing unexpected token usage spikes."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/mcp-n8n-blueprint-estimator/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Lee Sinho Studio",
+            "item": "https://leesinho52-spec.github.io/lee-sinho-demos/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "MCP + n8n Blueprint Estimator",
+            "item": "https://leesinho52-spec.github.io/lee-sinho-demos/mcp-n8n-blueprint-estimator/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #f0ece3;
+      --surface-ink: #101927;
+      --ink: #111827;
+      --ink-soft: #334155;
+      --muted: #475569;
+      --border: #d5cfc2;
+      --border-strong: #94a3b8;
+      --emerald: #0b6b4f;
+      --emerald-hover: #08553e;
+      --emerald-bg: #e6f4ef;
+      --emerald-border: #86c7b1;
+      --amber: #9a4a06;
+      --amber-bg: #fef3e2;
+      --amber-border: #e7b575;
+      --danger: #9f1239;
+      --danger-bg: #fff1f2;
+      --danger-border: #fda4af;
+      --focus: #0b57d0;
+      --radius: 10px;
+      --shadow: 0 1px 2px rgba(17, 24, 39, 0.06), 0 6px 18px rgba(17, 24, 39, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100dvh;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus {
+      position: fixed;
+      inset-block-start: 12px;
+      inset-inline-start: 12px;
+      z-index: 999;
+      background: var(--surface-ink);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    :where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    header {
+      background: var(--surface-ink);
+      color: #f8fafc;
+      border-bottom: 3px solid var(--emerald);
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 50;
+    }
+    .wrap {
+      max-width: 1160px;
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 14px;
+    }
+    .brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.15rem;
+    }
+    .brand span {
+      color: #6ee7b7;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-inline-start: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: #ffffff; text-decoration: underline; }
+    main { padding-block: 28px 64px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--surface-ink);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-block-end: 22px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block-end: 12px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .pill-emerald {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+    .pill-amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+    .pill-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .lead {
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+      max-width: 82ch;
+      margin: 0;
+    }
+    /* Accessible Tabs (Modern Web Guidance pattern: single row scroll, ::after underline, unstyled panel shell) */
+    .tabs-shell {
+      margin-block-start: 22px;
+    }
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      gap: 4px;
+      border-bottom: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 6px 10px 0;
+      border-inline: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+    }
+    .tablist [role="tab"] {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      background: transparent;
+      border: 0;
+      padding: 13px 18px 15px;
+      font: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      min-block-size: 48px;
+    }
+    .tablist [role="tab"]:hover {
+      color: var(--ink);
+    }
+    .tablist [role="tab"][aria-selected="true"] {
+      color: var(--emerald);
+    }
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0 8px;
+      border-block-end: 3px solid var(--emerald);
+    }
+    .tab-panels {
+      display: grid;
+    }
+    .tab-panels > [role="tabpanel"] {
+      grid-area: 1 / 1;
+    }
+    .tab-panel-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 0;
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 22px 24px 26px;
+      box-shadow: var(--shadow);
+    }
+    .section-block {
+      margin-block-start: 30px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-block-end: 14px;
+      border-bottom: 2px solid var(--ink);
+      padding-block-end: 8px;
+    }
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      margin: 0;
+      color: var(--ink);
+    }
+    .section-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .card {
+      background: #fcfbf9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .card-white {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .grid-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .grid-2, .grid-controls { grid-template-columns: 1fr; }
+    }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px 14px;
+      margin: 0 0 14px;
+      background: var(--surface);
+    }
+    legend {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--ink);
+      padding-inline: 6px;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--emerald); }
+    .preset-btn[aria-pressed="true"] {
+      background: var(--surface-ink);
+      border-color: var(--surface-ink);
+      color: #ffffff;
+    }
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+    .radio-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .radio-opt input[type="radio"] {
+      accent-color: var(--emerald);
+      inline-size: 18px;
+      block-size: 18px;
+      margin: 0;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-block-end: 13px;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .field-row, .field-row-3 { grid-template-columns: 1fr; }
+    }
+    label {
+      font-weight: 700;
+      font-size: 0.87rem;
+      color: var(--ink);
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    input[type="number"],
+    input[type="text"],
+    input[type="url"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.94rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--emerald);
+      min-height: 32px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-block-end: 16px;
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .kpi.best {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+    }
+    .kpi.warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+    .kpi.danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-block: 4px 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi.best .kpi-val { color: var(--emerald); }
+    .kpi.warn .kpi-val { color: var(--amber); }
+    .kpi.danger .kpi-val { color: var(--danger); }
+    .kpi-sub {
+      font-size: 0.81rem;
+      color: var(--ink-soft);
+    }
+    .breakdown-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    .breakdown-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 6px;
+      border-bottom: 1px solid var(--surface-alt);
+    }
+    .breakdown-list li:last-child { border-bottom: 0; }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .callout {
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-block-start: 12px;
+    }
+    .callout-emerald {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: #064e3b;
+    }
+    .callout-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #6c3304;
+    }
+    .callout-danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #881337;
+    }
+    .snippet-box {
+      width: 100%;
+      min-height: 230px;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: #0f172a;
+      color: #f1f5f9;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .snippet-box.tall { min-height: 270px; }
+    .output-block {
+      margin-block-end: 20px;
+    }
+    .output-block:last-child { margin-block-end: 0; }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-block-start: 10px;
+    }
+    .copy-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 46px;
+      min-inline-size: 46px;
+      padding: 10px 17px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--emerald-hover); }
+    .btn-dark {
+      background: var(--surface-ink);
+      color: #ffffff;
+    }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+    .copy-tip {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--emerald);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .copy-tip.is-visible { opacity: 1; }
+    .copy-tip.is-error { color: var(--danger); }
+    /* Responsive Benchmark Tables (Modern Web Guidance pattern: container query stacked cards + sticky headers) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      container-type: inline-size;
+      margin-block-start: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    table.arch-table {
+      --label-2: "Latency & Hops";
+      --label-3: "Credential Custody";
+      --label-4: "Monthly Infra Cost";
+      --label-5: "Sunset / Proxy Risk";
+      --label-6: "Recommended Use Case";
+    }
+    table.tier-table {
+      --label-2: "Fixed Setup Price";
+      --label-3: "MCP Workflows & Guardrails";
+      --label-4: "Client BYOK Pass-Through";
+      --label-5: "Annual Retainer (15%-30%)";
+      --label-6: "Turnaround";
+    }
+    caption {
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+    thead th {
+      background: var(--surface-ink);
+      color: #f8fafc;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid var(--emerald);
+      white-space: nowrap;
+    }
+    tbody th, tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.89rem;
+      vertical-align: top;
+    }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      text-align: left;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 195px;
+    }
+    tbody tr.row-best th,
+    tbody tr.row-best td {
+      background: #edf9f4;
+    }
+    tbody tr.row-warn th,
+    tbody tr.row-warn td {
+      background: #fff5f6;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-inline-start: 6px;
+      vertical-align: middle;
+    }
+    .badge-best { background: var(--emerald); color: #ffffff; }
+    .badge-warn { background: var(--danger); color: #ffffff; }
+    .badge-mid { background: var(--amber); color: #ffffff; }
+    @container (width < 720px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr {
+        margin-block-end: 14px;
+        border-bottom: 2px solid var(--border-strong);
+      }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface-alt);
+        min-width: 0;
+      }
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: right;
+      }
+      td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: var(--muted); text-align: left; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: var(--muted); text-align: left; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: var(--muted); text-align: left; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 700; color: var(--muted); text-align: left; }
+      td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 700; color: var(--muted); text-align: left; }
+    }
+    /* Native exclusive FAQ details */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::before {
+      content: "+ ";
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-weight: 800;
+    }
+    details.faq-item[open] summary::before {
+      content: "- ";
+    }
+    details.faq-item p {
+      margin: 10px 0 2px;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+    /* FTC Affiliate Disclosure Box ABOVE first affiliate link */
+    .ftc-box {
+      margin-block-start: 28px;
+      padding: 15px 18px;
+      border-radius: var(--radius);
+      background: var(--amber-bg);
+      border: 2px solid var(--amber-border);
+      color: #5c2a04;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .upsell-banner {
+      margin-block-start: 14px;
+      padding: 24px 26px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--surface-ink);
+      background: var(--surface-ink);
+      color: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .upsell-banner h2 {
+      font-family: var(--font-serif);
+      margin: 0 0 6px;
+      font-size: 1.32rem;
+      color: #ffffff;
+    }
+    .upsell-banner p {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 66ch;
+      font-size: 0.94rem;
+    }
+    .upsell-banner .btn-outline {
+      background: #1e293b;
+      color: #ffffff;
+      border-color: #64748b;
+    }
+    .upsell-banner .btn-outline:hover { border-color: #ffffff; }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding-block: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a {
+      color: var(--emerald);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      margin-block-start: 10px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .copy-tip { transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-title" class="skip-link visually-hidden">Skip to MCP + n8n Blueprint Estimator</a>
+  <header>
+    <div class="wrap nav-bar">
+      <a class="brand" href="../">Lee Sinho <span>Studio</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="../">Portfolio Hub</a></li>
+          <li><a href="../setup-service/">Setup Service</a></li>
+          <li><a href="../proposal-fee-calculator/">Fee &amp; SOW Calc</a></li>
+          <li><a href="../pricing.md">pricing.md</a></li>
+          <li><a href="../llms.txt">llms.txt</a></li>
+          <li><a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Payhip Store</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow-row">
+        <span class="pill pill-emerald">100% Client-Side | Zero Email Gate</span>
+        <span class="pill pill-amber">n8n Native MCP (Streamable HTTP)</span>
+        <span class="pill pill-danger">Post-Smithery Proxy Sunset Ready (Oct 31, 2026)</span>
+      </div>
+      <h1 id="main-title" tabindex="-1">MCP + n8n Architecture, BYOK Margin &amp; Official server.json Generator</h1>
+      <p class="lead">
+        Stop routing client CRM data through sunsetting third-party MCP proxies. Model fixed-fee B2B MCP project margins with 100% client BYOK token pass-through and 15%-30% annual governance retainers, then generate a valid Official MCP Registry <code>server.json</code>, Claude Desktop / Cursor config, and BYOK SOW clause in one click.
+      </p>
+    </section>
+
+    <section class="tabs-shell" aria-label="Interactive MCP + n8n Estimator Workspace">
+      <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="MCP Blueprint Estimator Modes">
+        <button type="button" role="tab" id="tab-calc" aria-selected="true" focusgroupstart>1. B2B Scope &amp; BYOK Margin Calculator</button>
+        <button type="button" role="tab" id="tab-gen" aria-selected="false">2. Official server.json &amp; Config Generator</button>
+      </div>
+
+      <div class="tab-panels">
+        <!-- TAB PANEL 1: B2B Scope & Pass-Through Margin Calculator -->
+        <div role="tabpanel" id="panel-calc" aria-labelledby="tab-calc">
+          <div class="tab-panel-inner">
+            <div class="grid-controls">
+              <div class="card">
+                <form id="margin-form" aria-label="B2B MCP Scope and BYOK Margin Inputs" novalidate>
+                  <fieldset>
+                    <legend>B2B MCP Delivery Presets</legend>
+                    <div class="preset-row" id="preset-row">
+                      <button type="button" class="preset-btn" data-preset="local500" aria-pressed="false">Local Trade CRM ($500)</button>
+                      <button type="button" class="preset-btn" data-preset="saas1500" aria-pressed="true">SaaS Ops Multi-Flow ($1,500)</button>
+                      <button type="button" class="preset-btn" data-preset="hub3500" aria-pressed="false">Agency AI Hub ($3,500)</button>
+                      <button type="button" class="preset-btn" data-preset="custom" aria-pressed="false">Custom</button>
+                    </div>
+                  </fieldset>
+
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="build-fee">Quoted Agency Setup Fee (USD)</label>
+                      <span class="hint">Fixed project price anchored on 3-tier SOW.</span>
+                      <input type="number" id="build-fee" min="100" max="100000" step="50" value="1500" inputmode="numeric" />
+                    </div>
+                    <div class="field">
+                      <label for="retainer-pct">Annual Governance Retainer (%)</label>
+                      <span class="hint">Industry range: 15% to 30% of setup fee per year.</span>
+                      <input type="number" id="retainer-pct" min="0" max="50" step="1" value="20" inputmode="numeric" />
+                    </div>
+                  </div>
+
+                  <div class="field-row-3">
+                    <div class="field">
+                      <label for="agency-hours">Delivery Hours</label>
+                      <input type="number" id="agency-hours" min="1" max="400" step="1" value="11" inputmode="numeric" />
+                    </div>
+                    <div class="field">
+                      <label for="hourly-cost">Internal Rate ($/hr)</label>
+                      <input type="number" id="hourly-cost" min="5" max="500" step="5" value="25" inputmode="numeric" />
+                    </div>
+                    <div class="field">
+                      <label for="workflow-count">MCP Workflows</label>
+                      <input type="number" id="workflow-count" min="1" max="30" step="1" value="3" inputmode="numeric" />
+                    </div>
+                  </div>
+
+                  <fieldset>
+                    <legend>Client BYOK Token &amp; n8n Hosting Pass-Through (Paid Directly by Client)</legend>
+                    <div class="field-row">
+                      <div class="field">
+                        <label for="byok-model">Client BYOK LLM Model</label>
+                        <select id="byok-model">
+                          <option value="claude-sonnet-4" selected>Claude Sonnet 4 ($3.00 / $15.00 per 1M)</option>
+                          <option value="claude-haiku-4">Claude Haiku 4 ($0.80 / $4.00 per 1M)</option>
+                          <option value="gpt-4o">OpenAI GPT-4o ($2.50 / $10.00 per 1M)</option>
+                          <option value="gpt-4o-mini">OpenAI GPT-4o-mini ($0.15 / $0.60 per 1M)</option>
+                          <option value="gemini-2.5-pro">Gemini 2.5 Pro ($1.25 / $10.00 per 1M)</option>
+                          <option value="gemini-2.5-flash">Gemini 2.5 Flash ($0.15 / $0.60 per 1M)</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="host-cost">Client n8n Host Plan</label>
+                        <select id="host-cost">
+                          <option value="12">Self-Hosted VPS Docker ($12/mo)</option>
+                          <option value="24" selected>n8n Cloud Starter / Managed VPS ($24/mo)</option>
+                          <option value="50">Dedicated Production VPS ($50/mo)</option>
+                          <option value="60">n8n Cloud Pro ($60/mo)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="field-row-3">
+                      <div class="field" style="margin-block-end: 0;">
+                        <label for="monthly-calls">Monthly Tool Calls</label>
+                        <input type="number" id="monthly-calls" min="50" max="1000000" step="100" value="6000" inputmode="numeric" />
+                      </div>
+                      <div class="field" style="margin-block-end: 0;">
+                        <label for="avg-in-tok">Avg Input Tokens</label>
+                        <input type="number" id="avg-in-tok" min="100" max="200000" step="100" value="2400" inputmode="numeric" />
+                      </div>
+                      <div class="field" style="margin-block-end: 0;">
+                        <label for="avg-out-tok">Avg Output Tokens</label>
+                        <input type="number" id="avg-out-tok" min="50" max="50000" step="50" value="600" inputmode="numeric" />
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset style="margin-block-end: 0;">
+                    <legend>Agency Payout Rail &amp; Write-Guard Policy</legend>
+                    <div class="radio-row">
+                      <label class="radio-opt"><input type="radio" name="rail_fee" value="0.007" checked /> Contra Direct (~0.7%)</label>
+                      <label class="radio-opt"><input type="radio" name="rail_fee" value="0.02" /> Payoneer (~2.0%)</label>
+                      <label class="radio-opt"><input type="radio" name="rail_fee" value="0.055" /> Polar.sh MoR (~5.5%)</label>
+                    </div>
+                  </fieldset>
+                </form>
+              </div>
+
+              <div class="card" aria-live="polite">
+                <h2 style="margin: 0 0 12px; font-family: var(--font-serif); font-size: 1.2rem;">Live Margin &amp; Pass-Through Verdict</h2>
+                <div class="kpi-grid">
+                  <div class="kpi best">
+                    <div class="kpi-label">Agency Setup Profit</div>
+                    <div class="kpi-val" id="kpi-agency-profit">$1,214.50</div>
+                    <div class="kpi-sub" id="kpi-agency-margin">81.0% gross margin ($110.41/hr net)</div>
+                  </div>
+                  <div class="kpi">
+                    <div class="kpi-label">Client Monthly BYOK + Host</div>
+                    <div class="kpi-val" id="kpi-client-mo">$124.20</div>
+                    <div class="kpi-sub" id="kpi-client-sub">Paid directly by client ($0 agency COGS)</div>
+                  </div>
+                  <div class="kpi" id="kpi-cap-box">
+                    <div class="kpi-label">Avg Cost Per Run vs $0.50 Cap</div>
+                    <div class="kpi-val" id="kpi-cost-run">$0.0167</div>
+                    <div class="kpi-sub" id="kpi-cap-status">SAFE: within Workflow #8 $0.50 ceiling</div>
+                  </div>
+                  <div class="kpi warn">
+                    <div class="kpi-label">Annual Governance Retainer</div>
+                    <div class="kpi-val" id="kpi-retainer-yr">$300/yr</div>
+                    <div class="kpi-sub" id="kpi-retainer-sub">$25/mo equiv | 12-mo rev: $1,800</div>
+                  </div>
+                </div>
+
+                <ul class="breakdown-list" aria-label="Detailed Margin Breakdown">
+                  <li><span>50% Upfront Deposit (Kickoff Gate)</span><span class="mono" id="bd-deposit">$750.00</span></li>
+                  <li><span>Agency Labor + Payout Rail Drag</span><span class="mono" id="bd-agency-cost">$285.50</span></li>
+                  <li><span>Client Monthly BYOK LLM Tokens</span><span class="mono" id="bd-tokens-mo">$100.20/mo</span></li>
+                  <li><span>Client Monthly n8n Host (Direct Bill)</span><span class="mono" id="bd-host-mo">$24.00/mo</span></li>
+                  <li><span>Annual Token Risk Avoided via BYOK</span><span class="mono" id="bd-risk-saved">$1,202.40/yr</span></li>
+                </ul>
+
+                <div class="callout callout-emerald" id="byok-verdict-box">
+                  <strong>BYOK Margin Shield Active:</strong> If you foolishly bundled client API usage into your setup fee, token spend would wipe out your entire setup profit in <strong id="wipeout-months">12.1 months</strong>. 100% BYOK Pass-Through locks your setup profit permanently.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 2: Official server.json & Claude/Cursor Config Generator -->
+        <div role="tabpanel" id="panel-gen" aria-labelledby="tab-gen" hidden="until-found">
+          <div class="tab-panel-inner">
+            <div class="grid-2">
+              <div class="card">
+                <form id="gen-form" aria-label="Official MCP Registry server.json and Config Generator" novalidate>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="gh-namespace">GitHub Namespace</label>
+                      <span class="hint">Generates <code>io.github.&lt;namespace&gt;/&lt;slug&gt;</code>.</span>
+                      <input type="text" id="gh-namespace" value="leesinho52-spec" maxlength="64" />
+                    </div>
+                    <div class="field">
+                      <label for="server-slug">MCP Server Slug</label>
+                      <span class="hint">Lowercase alphanumeric with hyphens.</span>
+                      <input type="text" id="server-slug" value="n8n-mcp-bridge-starter" maxlength="64" />
+                    </div>
+                  </div>
+
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="server-title">Server Display Title</label>
+                      <input type="text" id="server-title" value="n8n Native MCP Server Bridge Starter" maxlength="90" />
+                    </div>
+                    <div class="field">
+                      <label for="server-version">Semver Version</label>
+                      <input type="text" id="server-version" value="1.0.0" maxlength="24" />
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="n8n-url">Direct n8n Streamable HTTP MCP Endpoint URL</label>
+                    <span class="hint">Use your own n8n Cloud or VPS HTTPS URL (never a deprecated third-party proxy).</span>
+                    <input type="url" id="n8n-url" value="https://YOUR_N8N_DOMAIN/mcp/lead-bridge" maxlength="180" />
+                  </div>
+
+                  <div class="callout callout-danger" id="proxy-warning" hidden>
+                    <strong>Deprecated Proxy URL Detected:</strong> Third-party MCP proxy URLs (such as Smithery) sunset on October 31, 2026. Replace this URL with your direct n8n Streamable HTTP endpoint (<code>https://YOUR_N8N_DOMAIN/mcp/...</code>).
+                  </div>
+
+                  <fieldset style="margin-block-start: 14px;">
+                    <legend>Bridge Security &amp; Tool Exposure Mode</legend>
+                    <div class="radio-row">
+                      <label class="radio-opt"><input type="radio" name="bridge_mode" value="readonly" /> Read-Only Bridge (WF #7)</label>
+                      <label class="radio-opt"><input type="radio" name="bridge_mode" value="writeguard" /> Write-Guarded + $0.50 Cap (WF #8)</label>
+                      <label class="radio-opt"><input type="radio" name="bridge_mode" value="both" checked /> Dual Bridge (WF #7 + #8)</label>
+                    </div>
+                  </fieldset>
+
+                  <div class="field-row" style="margin-block-end: 0;">
+                    <div class="field" style="margin-block-end: 0;">
+                      <label for="sow-client">Client Name (for SOW Clause)</label>
+                      <input type="text" id="sow-client" value="Acme B2B Operations" maxlength="80" />
+                    </div>
+                    <div class="field" style="margin-block-end: 0;">
+                      <label for="sow-agency">Agency / Studio Name</label>
+                      <input type="text" id="sow-agency" value="Lee Sinho Studio" maxlength="80" />
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="output-block">
+                  <label for="out-server-json">Official MCP Registry <code>server.json</code> (Schema 2025-12-11)</label>
+                  <textarea id="out-server-json" class="snippet-box" readonly></textarea>
+                  <div class="action-bar">
+                    <span class="copy-wrap">
+                      <button type="button" class="btn btn-primary" command="--copy" commandfor="out-server-json">Copy server.json</button>
+                      <span class="copy-tip" role="status" aria-live="polite"></span>
+                    </span>
+                    <button type="button" class="btn btn-dark" id="dl-server-json">Download server.json</button>
+                  </div>
+                </div>
+
+                <div class="output-block">
+                  <label for="out-claude-json">Claude Desktop / Cursor <code>claude_desktop_config.json</code> (Streamable HTTP)</label>
+                  <textarea id="out-claude-json" class="snippet-box" readonly></textarea>
+                  <div class="action-bar">
+                    <span class="copy-wrap">
+                      <button type="button" class="btn btn-primary" command="--copy" commandfor="out-claude-json">Copy Client Config</button>
+                      <span class="copy-tip" role="status" aria-live="polite"></span>
+                    </span>
+                    <button type="button" class="btn btn-dark" id="dl-claude-json">Download claude_desktop_config.json</button>
+                  </div>
+                </div>
+
+                <div class="output-block">
+                  <label for="out-byok-sow">1-Click Copy: 100% BYOK Pass-Through &amp; 4-Clause Scope-Guard SOW</label>
+                  <textarea id="out-byok-sow" class="snippet-box tall" readonly></textarea>
+                  <div class="action-bar">
+                    <span class="copy-wrap">
+                      <button type="button" class="btn btn-primary" command="--copy" commandfor="out-byok-sow">Copy BYOK SOW Clause</button>
+                      <span class="copy-tip" role="status" aria-live="polite"></span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATIC HTML BENCHMARK TABLES FOR HUMAN & AI CITATION (GEO) -->
+    <section class="section-block" aria-labelledby="bench-heading">
+      <div class="section-head">
+        <h2 id="bench-heading">2026 MCP Architecture Benchmark: Direct n8n vs Self-Hosted VPS vs Deprecated Proxy</h2>
+        <span class="section-tag">Verified Post-Proxy Reference</span>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="arch-table-caption" class="table-wrapper">
+        <table class="arch-table">
+          <caption id="arch-table-caption">2026 MCP Deployment Architecture Comparison (Direct n8n Streamable HTTP vs Self-Hosted VPS vs Deprecated Proxy)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Architecture Pattern</th>
+              <th scope="col">Latency &amp; Hops</th>
+              <th scope="col">Credential Custody</th>
+              <th scope="col">Monthly Infra Cost</th>
+              <th scope="col">Sunset / Proxy Risk</th>
+              <th scope="col">Recommended Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-best">
+              <th scope="row">Direct n8n Native MCP (Streamable HTTP) <span class="badge badge-best">Recommended</span></th>
+              <td>1 hop (Direct TLS to n8n)</td>
+              <td>100% Client workspace + Bearer auth</td>
+              <td>$24/mo (n8n Cloud Starter)</td>
+              <td>Zero proxy dependency</td>
+              <td>Fast B2B SaaS ops, CRM read bridges, human-approved write queues</td>
+            </tr>
+            <tr>
+              <th scope="row">Self-Hosted VPS Docker n8n + MCP <span class="badge badge-mid">Lowest Cost</span></th>
+              <td>1 hop (Direct custom domain TLS)</td>
+              <td>100% Client VPC / VPS isolation</td>
+              <td>$12-$50/mo (Client VPS)</td>
+              <td>Zero vendor lock-in</td>
+              <td>High-volume agencies, PII-sensitive trades, unlimited workflow executions</td>
+            </tr>
+            <tr class="row-warn">
+              <th scope="row">Deprecated 3rd-Party Proxy (Smithery) <span class="badge badge-warn">Sunset Oct 31, 2026</span></th>
+              <td>2+ hops (Client -&gt; Proxy -&gt; API)</td>
+              <td>Shared middleware token relay</td>
+              <td>Opaque / sunsetting</td>
+              <td>High (Hard shutdown Oct 31, 2026)</td>
+              <td>Migrate immediately to Direct n8n Streamable HTTP + Official server.json</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="tier-heading">
+      <div class="section-head">
+        <h2 id="tier-heading">3-Tier B2B MCP + n8n Agency Pricing Matrix (100% BYOK Pass-Through)</h2>
+        <span class="section-tag">Productized SOW Benchmark</span>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="tier-table-caption" class="table-wrapper">
+        <table class="tier-table">
+          <caption id="tier-table-caption">Standardized 3-Tier B2B MCP + n8n Agency Offer Structure with Annual Governance Retainer</caption>
+          <thead>
+            <tr>
+              <th scope="col">Offer Tier</th>
+              <th scope="col">Fixed Setup Price</th>
+              <th scope="col">MCP Workflows &amp; Guardrails</th>
+              <th scope="col">Client BYOK Pass-Through</th>
+              <th scope="col">Annual Retainer (15%-30%)</th>
+              <th scope="col">Turnaround</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Tier 1: Starter MCP Bridge</th>
+              <td class="mono">$500</td>
+              <td>1 Read-Only n8n MCP bridge (WF #7), Bearer auth, automatic email/phone PII redaction, Official server.json</td>
+              <td>100% Client-owned LLM API + n8n host</td>
+              <td class="mono">$75-$150/yr</td>
+              <td>3 business days</td>
+            </tr>
+            <tr class="row-best">
+              <th scope="row">Tier 2: Production Multi-Workflow <span class="badge badge-best">Anchor</span></th>
+              <td class="mono">$1,500</td>
+              <td>Read-Only Bridge + Write Guard (WF #7 &amp; #8), $0.50/run BYOK cost cap, pure-JS SHA-256 audit log, Gmail Draft + Slack approval</td>
+              <td>100% Client-owned LLM API + n8n host</td>
+              <td class="mono">$225-$450/yr</td>
+              <td>7 business days</td>
+            </tr>
+            <tr>
+              <th scope="row">Tier 3: Enterprise Agentic Ecosystem</th>
+              <td class="mono">$3,500+</td>
+              <td>5+ multi-department MCP tool hubs, scoped per-team Bearer tokens, staging/prod VPS Docker isolation, incident runbook</td>
+              <td>100% Client-owned LLM API + dedicated VPS</td>
+              <td class="mono">$525-$1,050+/yr</td>
+              <td>14-21 business days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="faq-heading">
+      <div class="section-head">
+        <h2 id="faq-heading">Frequently Asked Questions (Post-Proxy MCP Migration &amp; BYOK)</h2>
+        <span class="section-tag">Technical &amp; Commercial FAQ</span>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" name="mcp-faq" open>
+          <summary>Why should agencies migrate off Smithery MCP Proxy before the October 31, 2026 sunset?</summary>
+          <p>Third-party hosted MCP proxies such as Smithery MCP Proxy sunset on October 31, 2026, leaving wrapped endpoints dead and exposing client credentials to unnecessary middleware hops. Moving directly to n8n Native MCP over Streamable HTTP eliminates proxy downtime, keeps API keys inside the client's own workspace, and cuts round-trip latency.</p>
+        </details>
+        <details class="faq-item" name="mcp-faq">
+          <summary>How does n8n Native MCP work without a third-party proxy?</summary>
+          <p>n8n v1.88+ ships with the built-in <code>@n8n/n8n-nodes-langchain.mcpTrigger</code> node, which exposes an authenticated Streamable HTTP endpoint directly on your n8n Cloud or Self-Hosted VPS domain. Clients such as Claude Desktop and Cursor connect straight to <code>https://YOUR_N8N_DOMAIN/mcp/lead-bridge</code> with a Bearer Authorization header.</p>
+        </details>
+        <details class="faq-item" name="mcp-faq">
+          <summary>What fields are required for a valid Official MCP Registry server.json manifest?</summary>
+          <p>A remote-only Official MCP Registry <code>server.json</code> uses the 2025-12-11 schema (<code>https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json</code>), a reverse-DNS GitHub name such as <code>io.github.namespace/server-slug</code>, a semantic version, and a <code>remotes</code> array declaring <code>type: "streamable-http"</code>, a direct HTTPS endpoint URL, and secret <code>Authorization</code> header metadata.</p>
+        </details>
+        <details class="faq-item" name="mcp-faq">
+          <summary>How does 100% BYOK Pass-Through protect B2B agency margins on MCP builds?</summary>
+          <p>Under a 100% Bring-Your-Own-Key (BYOK) Pass-Through clause, the client owns and directly bills their own OpenAI, Anthropic, or Google Gemini API keys and n8n VPS hosting. The agency earns an insulated 80%-90% setup margin plus a predictable 15%-30% annual governance retainer without absorbing unexpected token usage spikes.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- PROMINENT FTC 16 CFR PART 255 AFFILIATE DISCLOSURE ABOVE FIRST AFFILIATE LINK -->
+    <aside class="ftc-box" aria-label="FTC Affiliate Disclosure">
+      <strong>FTC 16 CFR Part 255 Notice:</strong> Disclosure: Some partner links below are affiliate links. If you sign up or upgrade through a partner link marked with an asterisk (*), such as Systeme.io, Lee Sinho Studio may earn a referral commission at zero extra cost to you. This estimator, every generated <code>server.json</code> file, and all SOW snippets on this page are 100% free with zero email gate.
+    </aside>
+
+    <section class="upsell-banner" aria-labelledby="kit-heading">
+      <div>
+        <h2 id="kit-heading">Ship Both Tested n8n MCP Workflows (#7 &amp; #8) in 15 Minutes</h2>
+        <p>
+          Get Product #09 (n8n MCP Server Bridge Starter Kit: Read-Only PII Bridge + Human-Approved Write Guard with $0.50 BYOK cap and pure-JS SHA-256 audit log, Official <code>server.json</code>, Claude config, and B2B 3-Tier SOW Guide for $39, or $99 with a 45-min live setup call).
+        </p>
+      </div>
+      <div class="action-bar" style="margin-block-start: 0;">
+        <a class="btn btn-primary" href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Get Product #09 on Payhip ($39)</a>
+        <a class="btn btn-outline" href="../setup-service/">Book Done-With-You Setup ($99+)</a>
+        <a class="btn btn-outline" href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="sponsored noopener noreferrer">Start Free Intake Funnel on Systeme.io*</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        Built by Lee Sinho Studio. 100% client-side vanilla HTML/CSS/JS with zero cookies, zero email gates, and zero server uploads. Updated 2026-12-11 for Direct n8n Native MCP (Streamable HTTP) and Official MCP Registry schema 2025-12-11.
+      </div>
+      <div class="footer-links">
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../pricing.md">pricing.md</a>
+        <a href="../setup-service/">Setup Service</a>
+        <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Payhip Storefront</a>
+        <a href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="sponsored noopener noreferrer">Systeme.io Partner*</a>
+        <a href="../proposal-fee-calculator/">Fee &amp; SOW Calculator</a>
+        <a href="../ai-roi-calculator/">AI ROI Calculator</a>
+        <a href="../missed-call-calculator/">Missed-Call Calculator</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------------
+      // 1. Accessible Tabs with hidden="until-found" + beforematch sync
+      // -----------------------------------------------------------------------
+      const tablist = document.querySelector('.tablist');
+      const tabs = Array.prototype.slice.call(document.querySelectorAll('.tablist [role="tab"]'));
+      const panels = tabs.map(function (t) {
+        return document.querySelector('[role="tabpanel"][aria-labelledby="' + t.id + '"]');
+      });
+
+      function activateTab(selectedTab, moveFocus) {
+        tabs.forEach(function (tab, idx) {
+          const isSelected = tab === selectedTab;
+          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tab.toggleAttribute('focusgroupstart', isSelected);
+          tab.tabIndex = isSelected ? 0 : -1;
+          const panel = panels[idx];
+          if (panel) {
+            if (isSelected) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.hidden = 'until-found';
+            }
+          }
+        });
+        if (typeof selectedTab.scrollIntoView === 'function') {
+          selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+        if (moveFocus) {
+          selectedTab.focus();
+        }
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.tabIndex = idx === 0 ? 0 : -1;
+        tab.addEventListener('click', function () {
+          activateTab(tab, false);
+        });
+      });
+
+      if (tablist) {
+        tablist.addEventListener('keydown', function (e) {
+          const currentIdx = tabs.indexOf(document.activeElement);
+          if (currentIdx === -1) return;
+          let nextIdx = -1;
+          if (e.key === 'ArrowRight') nextIdx = (currentIdx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (currentIdx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== -1) {
+            e.preventDefault();
+            activateTab(tabs[nextIdx], true);
+          }
+        });
+      }
+
+      document.querySelector('.tab-panels').addEventListener('beforematch', function (e) {
+        const matchedPanel = e.target.closest('[role="tabpanel"]');
+        if (!matchedPanel) return;
+        const idx = panels.indexOf(matchedPanel);
+        if (idx !== -1) {
+          activateTab(tabs[idx], false);
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // 2. B2B MCP Scope & BYOK Pass-Through Margin Calculator
+      // -----------------------------------------------------------------------
+      const MODEL_RATES = {
+        'claude-sonnet-4': { inPer1M: 3.00, outPer1M: 15.00 },
+        'claude-haiku-4': { inPer1M: 0.80, outPer1M: 4.00 },
+        'gpt-4o': { inPer1M: 2.50, outPer1M: 10.00 },
+        'gpt-4o-mini': { inPer1M: 0.15, outPer1M: 0.60 },
+        'gemini-2.5-pro': { inPer1M: 1.25, outPer1M: 10.00 },
+        'gemini-2.5-flash': { inPer1M: 0.15, outPer1M: 0.60 }
+      };
+
+      const PRESETS = {
+        local500: {
+          fee: 500, retainerPct: 15, hours: 4, hourly: 25, workflows: 1,
+          model: 'gemini-2.5-flash', host: '12', calls: 1200, inTok: 1800, outTok: 450
+        },
+        saas1500: {
+          fee: 1500, retainerPct: 20, hours: 11, hourly: 25, workflows: 3,
+          model: 'claude-sonnet-4', host: '24', calls: 6000, inTok: 2400, outTok: 600
+        },
+        hub3500: {
+          fee: 3500, retainerPct: 25, hours: 24, hourly: 35, workflows: 7,
+          model: 'claude-sonnet-4', host: '50', calls: 18000, inTok: 3200, outTok: 900
+        },
+        custom: {
+          fee: 2200, retainerPct: 20, hours: 15, hourly: 30, workflows: 4,
+          model: 'gpt-4o', host: '24', calls: 9000, inTok: 2500, outTok: 700
+        }
+      };
+
+      const elFee = document.getElementById('build-fee');
+      const elRetPct = document.getElementById('retainer-pct');
+      const elHours = document.getElementById('agency-hours');
+      const elHourly = document.getElementById('hourly-cost');
+      const elWfCount = document.getElementById('workflow-count');
+      const elModel = document.getElementById('byok-model');
+      const elHost = document.getElementById('host-cost');
+      const elCalls = document.getElementById('monthly-calls');
+      const elInTok = document.getElementById('avg-in-tok');
+      const elOutTok = document.getElementById('avg-out-tok');
+
+      function clampNum(el, fallback, minVal, maxVal) {
+        const v = parseFloat(el.value);
+        if (!Number.isFinite(v)) return fallback;
+        return Math.min(maxVal, Math.max(minVal, v));
+      }
+
+      function fmtUsd(val, decimals) {
+        const d = typeof decimals === 'number' ? decimals : 2;
+        const sign = val < 0 ? '-' : '';
+        return sign + '$' + Math.abs(val).toLocaleString('en-US', {
+          minimumFractionDigits: d,
+          maximumFractionDigits: d
+        });
+      }
+
+      function getRadio(name, fallback) {
+        const el = document.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : fallback;
+      }
+
+      function renderMarginCalc() {
+        const fee = clampNum(elFee, 1500, 100, 100000);
+        const retPct = clampNum(elRetPct, 20, 0, 50);
+        const hours = clampNum(elHours, 11, 1, 400);
+        const hourly = clampNum(elHourly, 25, 5, 500);
+        const calls = clampNum(elCalls, 6000, 50, 1000000);
+        const inTok = clampNum(elInTok, 2400, 100, 200000);
+        const outTok = clampNum(elOutTok, 600, 50, 50000);
+        const hostMo = clampNum(elHost, 24, 0, 5000);
+        const railRate = parseFloat(getRadio('rail_fee', '0.007')) || 0.007;
+        const rates = MODEL_RATES[elModel.value] || MODEL_RATES['claude-sonnet-4'];
+
+        const laborCost = hours * hourly;
+        const railDrag = fee * railRate;
+        const totalAgencyCost = laborCost + railDrag;
+        const agencyProfit = fee - totalAgencyCost;
+        const marginPct = fee > 0 ? (agencyProfit / fee) * 100 : 0;
+        const netHourly = hours > 0 ? (agencyProfit / hours) : 0;
+
+        const costPerRun = (inTok / 1000000) * rates.inPer1M + (outTok / 1000000) * rates.outPer1M + 0.0005;
+        const tokensMo = costPerRun * calls;
+        const clientMo = tokensMo + hostMo;
+        const retainerYr = fee * (retPct / 100);
+        const retainerMo = retainerYr / 12;
+        const totalRev12Mo = fee + retainerYr;
+        const riskAvoidedYr = tokensMo * 12;
+
+        document.getElementById('kpi-agency-profit').textContent = fmtUsd(agencyProfit, 2);
+        document.getElementById('kpi-agency-margin').textContent =
+          marginPct.toFixed(1) + '% gross margin (' + fmtUsd(netHourly, 2) + '/hr net)';
+
+        document.getElementById('kpi-client-mo').textContent = fmtUsd(clientMo, 2) + '/mo';
+        document.getElementById('kpi-client-sub').textContent =
+          'Paid directly by client ($0.00 agency COGS)';
+
+        const capBox = document.getElementById('kpi-cap-box');
+        const capExceeded = costPerRun > 0.50;
+        capBox.className = 'kpi ' + (capExceeded ? 'danger' : 'best');
+        document.getElementById('kpi-cost-run').textContent = fmtUsd(costPerRun, 4);
+        document.getElementById('kpi-cap-status').textContent = capExceeded
+          ? 'ALERT: exceeds Workflow #8 $0.50/run cap'
+          : 'SAFE: within Workflow #8 $0.50 ceiling';
+
+        document.getElementById('kpi-retainer-yr').textContent = fmtUsd(retainerYr, 0) + '/yr';
+        document.getElementById('kpi-retainer-sub').textContent =
+          fmtUsd(retainerMo, 0) + '/mo equiv | 12-mo rev: ' + fmtUsd(totalRev12Mo, 0);
+
+        document.getElementById('bd-deposit').textContent = fmtUsd(fee * 0.5, 2);
+        document.getElementById('bd-agency-cost').textContent = fmtUsd(totalAgencyCost, 2);
+        document.getElementById('bd-tokens-mo').textContent = fmtUsd(tokensMo, 2) + '/mo';
+        document.getElementById('bd-host-mo').textContent = fmtUsd(hostMo, 2) + '/mo';
+        document.getElementById('bd-risk-saved').textContent = fmtUsd(riskAvoidedYr, 2) + '/yr';
+
+        const wipeoutEl = document.getElementById('wipeout-months');
+        if (tokensMo > 0 && agencyProfit > 0) {
+          wipeoutEl.textContent = (agencyProfit / tokensMo).toFixed(1) + ' months';
+        } else {
+          wipeoutEl.textContent = 'under 1 month';
+        }
+      }
+
+      document.getElementById('preset-row').addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-preset]');
+        if (!btn) return;
+        const p = PRESETS[btn.getAttribute('data-preset')];
+        if (!p) return;
+        elFee.value = String(p.fee);
+        elRetPct.value = String(p.retainerPct);
+        elHours.value = String(p.hours);
+        elHourly.value = String(p.hourly);
+        elWfCount.value = String(p.workflows);
+        elModel.value = p.model;
+        elHost.value = p.host;
+        elCalls.value = String(p.calls);
+        elInTok.value = String(p.inTok);
+        elOutTok.value = String(p.outTok);
+        document.querySelectorAll('#preset-row .preset-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        renderMarginCalc();
+        renderGenerators();
+      });
+
+      document.getElementById('margin-form').addEventListener('input', function () {
+        renderMarginCalc();
+        renderGenerators();
+      });
+      document.getElementById('margin-form').addEventListener('change', function () {
+        renderMarginCalc();
+        renderGenerators();
+      });
+
+      // -----------------------------------------------------------------------
+      // 3. Official MCP Registry server.json, Claude Config & BYOK SOW Generator
+      // -----------------------------------------------------------------------
+      const elNs = document.getElementById('gh-namespace');
+      const elSlug = document.getElementById('server-slug');
+      const elTitle = document.getElementById('server-title');
+      const elVer = document.getElementById('server-version');
+      const elUrl = document.getElementById('n8n-url');
+      const elClient = document.getElementById('sow-client');
+      const elAgency = document.getElementById('sow-agency');
+      const elOutServer = document.getElementById('out-server-json');
+      const elOutClaude = document.getElementById('out-claude-json');
+      const elOutSow = document.getElementById('out-byok-sow');
+      const elProxyWarn = document.getElementById('proxy-warning');
+
+      function slugify(val, fallback) {
+        const cleaned = String(val || '').toLowerCase().replace(/[^a-z0-9\-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+        return cleaned || fallback;
+      }
+
+      function renderGenerators() {
+        const ns = slugify(elNs.value, 'your-github-handle');
+        const slug = slugify(elSlug.value, 'n8n-mcp-bridge-starter');
+        const title = String(elTitle.value || 'n8n Native MCP Server Bridge').trim();
+        const ver = String(elVer.value || '1.0.0').trim();
+        const endpoint = String(elUrl.value || 'https://YOUR_N8N_DOMAIN/mcp/lead-bridge').trim();
+        const mode = getRadio('bridge_mode', 'both');
+        const clientName = String(elClient.value || 'Client Organization').trim();
+        const agencyName = String(elAgency.value || 'Lee Sinho Studio').trim();
+
+        const isDeprecatedProxy = /smithery\.ai/i.test(endpoint);
+        elProxyWarn.hidden = !isDeprecatedProxy;
+
+        const baseOrigin = endpoint.replace(/\/mcp\/.*$/i, '');
+        const writeEndpoint = (baseOrigin && baseOrigin !== endpoint ? baseOrigin : 'https://YOUR_N8N_DOMAIN') + '/mcp/write-guard';
+
+        const remotes = [];
+        if (mode === 'readonly' || mode === 'both') {
+          remotes.push({
+            type: 'streamable-http',
+            url: endpoint,
+            headers: [
+              {
+                name: 'Authorization',
+                description: 'Bearer token for direct n8n Read-Only MCP Trigger. Format: Bearer YOUR_MCP_BEARER_TOKEN',
+                isRequired: true,
+                isSecret: true
+              }
+            ]
+          });
+        }
+        if (mode === 'writeguard' || mode === 'both') {
+          remotes.push({
+            type: 'streamable-http',
+            url: mode === 'writeguard' ? endpoint : writeEndpoint,
+            headers: [
+              {
+                name: 'Authorization',
+                description: 'Bearer token for direct n8n Write-Guard MCP Trigger. Format: Bearer YOUR_MCP_WRITE_GUARD_TOKEN',
+                isRequired: true,
+                isSecret: true
+              }
+            ]
+          });
+        }
+
+        const descMap = {
+          readonly: 'Direct n8n Streamable HTTP read-only MCP bridge with automatic email/phone PII redaction and zero proxy hops.',
+          writeguard: 'Direct n8n Streamable HTTP human-approved MCP write guard with $0.50/run BYOK cost cap and pure-JS SHA-256 audit logging.',
+          both: 'Direct n8n Streamable HTTP MCP bridge with read-only CRM PII redaction, human-approved write guard, and $0.50/run BYOK cost metering.'
+        };
+
+        const serverJsonObj = {
+          $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
+          name: 'io.github.' + ns + '/' + slug,
+          title: title,
+          description: descMap[mode] || descMap.both,
+          repository: {
+            url: 'https://github.com/' + ns + '/' + slug,
+            source: 'github'
+          },
+          version: ver,
+          remotes: remotes
+        };
+        elOutServer.value = JSON.stringify(serverJsonObj, null, 2);
+
+        const mcpServers = {};
+        if (mode === 'readonly' || mode === 'both') {
+          mcpServers[slug + '-readonly'] = {
+            command: 'npx',
+            args: [
+              '-y',
+              'mcp-remote',
+              endpoint,
+              '--transport',
+              'http-only',
+              '--header',
+              'Authorization: Bearer YOUR_MCP_BEARER_TOKEN'
+            ]
+          };
+        }
+        if (mode === 'writeguard' || mode === 'both') {
+          mcpServers[slug + '-write-guard'] = {
+            command: 'npx',
+            args: [
+              '-y',
+              'mcp-remote',
+              mode === 'writeguard' ? endpoint : writeEndpoint,
+              '--transport',
+              'http-only',
+              '--header',
+              'Authorization: Bearer YOUR_MCP_WRITE_GUARD_TOKEN'
+            ]
+          };
+        }
+        elOutClaude.value = JSON.stringify({ mcpServers: mcpServers }, null, 2);
+
+        const fee = clampNum(elFee, 1500, 100, 100000);
+        const retPct = clampNum(elRetPct, 20, 0, 50);
+        const dep = fmtUsd(fee * 0.5, 0);
+        const retYr = fmtUsd(fee * (retPct / 100), 0);
+
+        const sowLines = [
+          'MCP + N8N STATEMENT OF WORK: BYOK PASS-THROUGH & SCOPE-GUARD CLAUSES',
+          '====================================================================',
+          'Client: ' + clientName + ' | Provider: ' + agencyName,
+          'MCP Server Identifier: io.github.' + ns + '/' + slug + ' (Direct Streamable HTTP)',
+          'Fixed Setup Fee: ' + fmtUsd(fee, 0) + ' | Optional Annual Governance Retainer (' + retPct + '%): ' + retYr + '/yr',
+          '',
+          '1. 100% BYOK PASS-THROUGH CLAUSE (ZERO TOKEN RESALE)',
+          '   Client owns and directly bills all third-party AI API keys (OpenAI, Anthropic, Google Gemini),',
+          '   n8n Cloud or VPS hosting, and connected workspace credentials. Provider does not resell LLM',
+          '   tokens or absorb vendor overages. Sensitive write workflows enforce a $0.50/run cost ceiling',
+          '   and route proposed writes to Gmail Draft + Slack approval (zero unapproved auto-writes).',
+          '',
+          '2. 50% UPFRONT DEPOSIT ("NO DEPOSIT = NO REPO / NO DEPLOY")',
+          '   Work begins only after the 50% non-refundable deposit (' + dep + ') clears. The final 50%',
+          '   balance is due upon staging verification and prior to production handover.',
+          '',
+          '3. 02-ROUND REVISION CAP & WRITTEN CHANGE ORDER',
+          '   Includes exactly 2 consolidated rounds of revisions inside the agreed MCP tool schema.',
+          '   Additional MCP tools, connectors, or write actions require a written Change Order with flat',
+          '   fee and added turnaround time approved in writing before build begins.',
+          '',
+          '4. 25% KILL FEE & 14-DAY CLIENT PAUSE CLAUSE',
+          '   Cancellation after staging incurs a 25% kill fee on the remaining balance. Client delays',
+          '   exceeding 14 calendar days on credentials or feedback place the build on administrative pause.'
+        ];
+        elOutSow.value = sowLines.join('\n');
+      }
+
+      document.getElementById('gen-form').addEventListener('input', renderGenerators);
+      document.getElementById('gen-form').addEventListener('change', renderGenerators);
+
+      // -----------------------------------------------------------------------
+      // 4. Copy Button (Modern Web Guidance Invoker Commands + CommandEvent fallback)
+      // -----------------------------------------------------------------------
+      const timers = new WeakMap();
+      let lastLiveMessage = '';
+
+      function legacyCopy(text) {
+        const prev = document.activeElement;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          return document.execCommand('copy');
+        } finally {
+          ta.remove();
+          if (prev && typeof prev.focus === 'function') {
+            prev.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function reportCopy(button, ok, label) {
+        const tip = button.nextElementSibling;
+        if (!tip) return;
+        clearTimeout(timers.get(button));
+        let msg = ok ? (label || 'Copied') : 'Copy failed';
+        if (msg === lastLiveMessage) msg += '\u00a0';
+        lastLiveMessage = msg;
+
+        tip.classList.remove('is-visible', 'is-error');
+        tip.textContent = '';
+        void button.offsetWidth;
+        if (!ok) tip.classList.add('is-error');
+        tip.classList.add('is-visible');
+        requestAnimationFrame(function () {
+          tip.textContent = msg;
+        });
+
+        timers.set(button, setTimeout(function () {
+          tip.classList.remove('is-visible', 'is-error');
+          tip.textContent = '';
+        }, 2200));
+      }
+
+      async function handleCopy(button, target) {
+        const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+        if (!text) return;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(text);
+          } else if (!legacyCopy(text)) {
+            throw new Error('Copy unavailable');
+          }
+          reportCopy(button, true, 'Copied');
+        } catch (err) {
+          if (legacyCopy(text)) {
+            reportCopy(button, true, 'Copied');
+          } else {
+            reportCopy(button, false, 'Copy failed');
+          }
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', function (event) {
+          if (event.command === '--copy' && event.source && event.target) {
+            handleCopy(event.source, event.target);
+          }
+        }, true);
+      } else {
+        document.addEventListener('click', function (event) {
+          if (event.defaultPrevented) return;
+          const btn = event.target.closest('button[command="--copy"]');
+          if (!btn) return;
+          const target = document.getElementById(btn.getAttribute('commandfor'));
+          if (target) handleCopy(btn, target);
+        });
+      }
+
+      // Download helpers for server.json & claude_desktop_config.json
+      function downloadJson(filename, content, statusAnchorBtn) {
+        const blob = new Blob([content + '\n'], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        if (statusAnchorBtn) {
+          reportCopy(statusAnchorBtn, true, 'Downloaded ' + filename);
+        }
+      }
+
+      document.getElementById('dl-server-json').addEventListener('click', function () {
+        const copyBtn = document.querySelector('button[commandfor="out-server-json"]');
+        downloadJson('server.json', elOutServer.value, copyBtn);
+      });
+
+      document.getElementById('dl-claude-json').addEventListener('click', function () {
+        const copyBtn = document.querySelector('button[commandfor="out-claude-json"]');
+        downloadJson('claude_desktop_config.json', elOutClaude.value, copyBtn);
+      });
+
+      renderMarginCalc();
+      renderGenerators();
+    })();
+  </script>
+</body>
+</html>
