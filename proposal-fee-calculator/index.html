@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Cross-Border Freelance Fee &amp; Scope-Guard Proposal Calculator | Lee Sinho Studio</title>
+  <meta name="description" content="Free zero-gate 2026 Cross-Border Freelance Fee, Net-Take-Home, and Gross-Up Calculator comparing Contra, Polar.sh, Payoneer, Payhip + PayPal VN, Gumroad, and PayPal Direct, plus a 3-Tier Anchor and 4-Clause Scope-Guard SOW generator." />
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/proposal-fee-calculator/" />
+  <link rel="alternate" type="text/plain" title="LLM Context Guide" href="https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Structured Pricing for AI Agents" href="https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lee Sinho Studio" />
+  <meta property="og:title" content="2026 Cross-Border Freelance Fee &amp; Scope-Guard Proposal Calculator" />
+  <meta property="og:description" content="Compare real 2026 net take-home and required gross-up pricing across 6 global payout rails (Contra, Polar.sh, Payoneer, Payhip, Gumroad, PayPal) and generate a 4-Clause Scope-Guard SOW in one click." />
+  <meta property="og:url" content="https://leesinho52-spec.github.io/lee-sinho-demos/proposal-fee-calculator/" />
+  <meta property="og:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cross-Border Freelance Fee &amp; Scope-Guard Proposal Calculator | Lee Sinho Studio" />
+  <meta name="twitter:description" content="100% browser-based 2026 payout rail calculator (VN and Global solo builders) plus 3-tier anchor and 4-clause scope-guard SOW generator." />
+  <meta name="twitter:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cross-Border Freelance Fee & Scope-Guard Proposal Calculator",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/proposal-fee-calculator/",
+        "description": "Free zero-gate client-side calculator for solo builders and freelancers in Vietnam and globally to compare 2026 net take-home, FX drag, and gross-up pricing across Contra, Polar.sh, Payoneer, Payhip + PayPal VN, Gumroad, and PayPal Direct, and generate a 3-Tier Anchor and 4-Clause Scope-Guard SOW.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Runs 100% client-side with zero email gate or external trackers.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Lee Sinho Studio",
+          "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+          "sameAs": [
+            "https://payhip.com/LeeSinhoStudio",
+            "https://github.com/leesinho52-spec"
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Lee Sinho Studio",
+            "item": "https://leesinho52-spec.github.io/lee-sinho-demos/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cross-Border Freelance Fee & Scope-Guard Proposal Calculator",
+            "item": "https://leesinho52-spec.github.io/lee-sinho-demos/proposal-fee-calculator/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #f0ece3;
+      --surface-ink: #101927;
+      --ink: #111827;
+      --ink-soft: #334155;
+      --muted: #475569;
+      --border: #d5cfc2;
+      --border-strong: #94a3b8;
+      --emerald: #0b6b4f;
+      --emerald-hover: #08553e;
+      --emerald-bg: #e6f4ef;
+      --emerald-border: #86c7b1;
+      --amber: #9a4a06;
+      --amber-bg: #fef3e2;
+      --amber-border: #e7b575;
+      --danger: #9f1239;
+      --danger-bg: #fff1f2;
+      --danger-border: #fda4af;
+      --focus: #0b57d0;
+      --radius: 10px;
+      --shadow: 0 1px 2px rgba(17, 24, 39, 0.06), 0 6px 18px rgba(17, 24, 39, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100dvh;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus {
+      position: fixed;
+      inset-block-start: 12px;
+      inset-inline-start: 12px;
+      z-index: 999;
+      background: var(--surface-ink);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    :where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    header {
+      background: var(--surface-ink);
+      color: #f8fafc;
+      border-bottom: 3px solid var(--emerald);
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 50;
+    }
+    .wrap {
+      max-width: 1160px;
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 14px;
+    }
+    .brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.15rem;
+    }
+    .brand span {
+      color: #6ee7b7;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-inline-start: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: #ffffff; text-decoration: underline; }
+    main { padding-block: 28px 64px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--surface-ink);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-block-end: 24px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block-end: 12px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .pill-emerald {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+    .pill-amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .lead {
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+      max-width: 78ch;
+      margin: 0;
+    }
+    .section-block {
+      margin-block-start: 28px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-block-end: 14px;
+      border-bottom: 2px solid var(--ink);
+      padding-block-end: 8px;
+    }
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      margin: 0;
+      color: var(--ink);
+    }
+    .section-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .grid-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .grid-2, .grid-controls { grid-template-columns: 1fr; }
+    }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px 14px;
+      margin: 0 0 16px;
+      background: #fcfbf9;
+    }
+    legend {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink);
+      padding-inline: 6px;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--emerald); }
+    .preset-btn[aria-pressed="true"] {
+      background: var(--surface-ink);
+      border-color: var(--surface-ink);
+      color: #ffffff;
+    }
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+    }
+    .radio-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .radio-opt input[type="radio"] {
+      accent-color: var(--emerald);
+      inline-size: 18px;
+      block-size: 18px;
+      margin: 0;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-block-end: 14px;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .field-row, .field-row-3 { grid-template-columns: 1fr; }
+    }
+    label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .hint {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    input[type="text"],
+    input[type="number"] {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      width: 100%;
+    }
+    input:user-invalid {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-block-end: 16px;
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi {
+      border-radius: 8px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .kpi.best {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+    }
+    .kpi.warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      font-weight: 800;
+      color: var(--ink);
+      margin-block: 4px 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+    }
+    .callout {
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-block-start: 16px;
+      font-size: 0.9rem;
+    }
+    .callout-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #5b2c04;
+    }
+    .callout-danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #7f102d;
+    }
+    .callout strong { color: inherit; }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      container-type: inline-size;
+      margin-block-start: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-variant-numeric: tabular-nums;
+      --label-1: "Payment Rail (2026)";
+      --label-2: "Platform Fee";
+      --label-3: "FX / Payout Drag";
+      --label-4: "Net Take-Home";
+      --label-5: "Effective Fee %";
+      --label-6: "Required Gross-Up";
+    }
+    caption {
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+    thead th {
+      background: var(--surface-ink);
+      color: #f8fafc;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid var(--emerald);
+      white-space: nowrap;
+    }
+    tbody th, tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      text-align: left;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 195px;
+    }
+    tbody tr.row-best th,
+    tbody tr.row-best td {
+      background: #edf9f4;
+    }
+    .rail-sub {
+      display: block;
+      font-weight: 400;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-block-start: 3px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-inline-start: 6px;
+      vertical-align: middle;
+    }
+    .badge-best {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+    .badge-warn {
+      background: var(--danger);
+      color: #ffffff;
+    }
+    .num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .num-good { color: var(--emerald); }
+    .num-bad { color: var(--danger); }
+    @container (width < 720px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr {
+        margin-block-end: 14px;
+        border-bottom: 2px solid var(--border-strong);
+      }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface-alt);
+        min-width: 0;
+      }
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: right;
+      }
+      td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: var(--muted); text-align: left; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: var(--muted); text-align: left; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: var(--muted); text-align: left; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 700; color: var(--muted); text-align: left; }
+      td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 700; color: var(--muted); text-align: left; }
+    }
+    .tier-preview {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-block-end: 16px;
+    }
+    @media (max-width: 680px) {
+      .tier-preview { grid-template-columns: 1fr; }
+    }
+    .tier-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fcfbf9;
+    }
+    .tier-box.featured {
+      border: 2px solid var(--emerald);
+      background: var(--emerald-bg);
+    }
+    .tier-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .tier-price {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-block: 4px;
+    }
+    .tier-meta {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+    .snippet-box {
+      width: 100%;
+      min-height: 290px;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: #0f172a;
+      color: #f1f5f9;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.52;
+      resize: vertical;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-block-start: 14px;
+    }
+    .copy-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 48px;
+      min-inline-size: 48px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--emerald-hover); }
+    .btn-dark {
+      background: var(--surface-ink);
+      color: #ffffff;
+    }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+    .copy-tip {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--emerald);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .copy-tip.is-visible { opacity: 1; }
+    .copy-tip.is-error { color: var(--danger); }
+    @media (prefers-reduced-motion: reduce) {
+      .copy-tip { transition: none; }
+      html { scroll-behavior: auto; }
+    }
+    .upsell-banner {
+      margin-block-start: 30px;
+      padding: 24px 26px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--surface-ink);
+      background: var(--surface-ink);
+      color: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .upsell-banner h2 {
+      font-family: var(--font-serif);
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      color: #ffffff;
+    }
+    .upsell-banner p {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 64ch;
+      font-size: 0.94rem;
+    }
+    .upsell-banner .btn-outline {
+      background: #1e293b;
+      color: #ffffff;
+      border-color: #64748b;
+    }
+    .upsell-banner .btn-outline:hover { border-color: #ffffff; }
+    .disclosure-note {
+      width: 100%;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      border-top: 1px solid #334155;
+      padding-block-start: 10px;
+      margin-block-start: 4px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding-block: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a {
+      color: var(--emerald);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      margin-block-start: 10px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-title" class="skip-link visually-hidden">Skip to calculator</a>
+  <header>
+    <div class="wrap nav-bar">
+      <a class="brand" href="../">Lee Sinho <span>Studio</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="../">Portfolio Hub</a></li>
+          <li><a href="../missed-call-calculator/">Missed-Call Calc</a></li>
+          <li><a href="../ai-roi-calculator/">AI ROI Calc</a></li>
+          <li><a href="../pricing.md">Pricing.md</a></li>
+          <li><a href="../llms.txt">llms.txt</a></li>
+          <li><a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Payhip Store</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow-row">
+        <span class="pill pill-emerald">100% Client-Side | Zero Email Gate</span>
+        <span class="pill pill-amber">Verified 2026 VN &amp; Global Rails</span>
+      </div>
+      <h1 id="main-title" tabindex="-1">Cross-Border Freelance Fee &amp; Scope-Guard Proposal Calculator</h1>
+      <p class="lead">
+        Compare real 2026 platform fees, FX payout drag, exact net take-home, and required gross-up pricing across 6 verified payout rails (Contra, Polar.sh, Payoneer, Payhip + PayPal VN, Gumroad, and PayPal Direct), then generate a 3-Tier Anchor and 4-Clause Scope-Guard SOW in one click.
+      </p>
+    </section>
+
+    <section class="section-block" aria-labelledby="sec1-heading">
+      <div class="section-head">
+        <h2 id="sec1-heading">1. 2026 Cross-Border Net-Take-Home &amp; Gross-Up Calculator</h2>
+        <span class="section-tag">6 Verified Payout Rails</span>
+      </div>
+
+      <div class="grid-controls">
+        <div class="card">
+          <form id="fee-form" aria-labelledby="sec1-heading" novalidate>
+            <fieldset>
+              <legend>Quick Deal Presets</legend>
+              <div class="preset-row" id="preset-row">
+                <button type="button" class="preset-btn" data-preset="kit29" aria-pressed="false">$29 Digital Kit</button>
+                <button type="button" class="preset-btn" data-preset="starter299" aria-pressed="false">$299 Starter Web</button>
+                <button type="button" class="preset-btn" data-preset="growth799" aria-pressed="true">$799 Growth Anchor</button>
+                <button type="button" class="preset-btn" data-preset="sprint1500" aria-pressed="false">$1,500 AAA Sprint</button>
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="target-fee">Target Fee / Sale Price</label>
+                <span id="fee-hint" class="hint">Gross invoice or desired net target for gross-up math.</span>
+                <input type="number" id="target-fee" name="target_fee" min="5" max="100000" step="1" value="799" inputmode="decimal" aria-describedby="fee-hint" required />
+              </div>
+
+              <fieldset style="margin-block-end: 14px;">
+                <legend>Billing Currency</legend>
+                <div class="radio-row">
+                  <label class="radio-opt"><input type="radio" name="currency" value="USD" checked /> USD ($)</label>
+                  <label class="radio-opt"><input type="radio" name="currency" value="GBP" /> GBP (£)</label>
+                  <label class="radio-opt"><input type="radio" name="currency" value="AUD" /> AUD (A$)</label>
+                  <label class="radio-opt"><input type="radio" name="currency" value="CAD" /> CAD (C$)</label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="field-row">
+              <fieldset style="margin-block-end: 0;">
+                <legend>Buyer Card / Region</legend>
+                <div class="radio-row">
+                  <label class="radio-opt"><input type="radio" name="buyer_region" value="us" checked /> US Buyer</label>
+                  <label class="radio-opt"><input type="radio" name="buyer_region" value="non_us" /> Non-US (+1.5% Polar)</label>
+                </div>
+              </fieldset>
+
+              <fieldset style="margin-block-end: 0;">
+                <legend>Payout Destination</legend>
+                <div class="radio-row">
+                  <label class="radio-opt"><input type="radio" name="payout_dest" value="vnd" checked /> VND Bank (VN)</label>
+                  <label class="radio-opt"><input type="radio" name="payout_dest" value="usd_usdc" /> USD / USDC</label>
+                </div>
+              </fieldset>
+            </div>
+
+            <fieldset style="margin-block: 14px 0 0;">
+              <legend>Deal Type</legend>
+              <div class="radio-row">
+                <label class="radio-opt"><input type="radio" name="deal_type" value="service" checked /> B2B Service / Freelance Project</label>
+                <label class="radio-opt"><input type="radio" name="deal_type" value="digital" /> Digital Product / SaaS Kit</label>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+
+        <div class="card" aria-live="polite">
+          <h3 style="margin: 0 0 12px; font-size: 1.05rem;">Live Routing Verdict</h3>
+          <div class="kpi-grid">
+            <div class="kpi best">
+              <div class="kpi-label">Highest Net Rail</div>
+              <div class="kpi-val" id="kpi-best-rail">Contra Direct</div>
+              <div class="kpi-sub" id="kpi-best-net">$791.41 net (0.95% drag)</div>
+            </div>
+            <div class="kpi warn">
+              <div class="kpi-label">Savings vs Highest-Drag</div>
+              <div class="kpi-val" id="kpi-savings">$0.00</div>
+              <div class="kpi-sub" id="kpi-worst-rail">Saved per sale vs worst rail</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Best Rail Gross-Up Price</div>
+              <div class="kpi-val" id="kpi-gross-up">$0.00</div>
+              <div class="kpi-sub">Charge this to net 100% of target fee</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Recommended Setup</div>
+              <div class="kpi-val" id="kpi-fit-label" style="font-size: 1.15rem; font-family: var(--font-sans);">B2B Invoice / Escrow</div>
+              <div class="kpi-sub" id="kpi-fit-note">Zero-commission rail for services</div>
+            </div>
+          </div>
+
+          <div class="callout callout-amber">
+            <strong>Wise Vietnam Note (2026):</strong> Wise Personal accounts registered in Vietnam <strong>cannot open a US ACH receiving account</strong> or hold multi-currency USD balances. Only use Wise Personal when a client sends directly to a VND bank account, or confirm <strong>Wise Business</strong> eligibility first.
+          </div>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="rail-table-caption" class="table-wrapper">
+        <table>
+          <caption id="rail-table-caption">2026 Cross-Border Payout Rail Comparison (Updated live from your inputs)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Payment Rail (2026 Verified)</th>
+              <th scope="col">Platform Fee</th>
+              <th scope="col">FX / Payout Drag</th>
+              <th scope="col">Exact Net Take-Home</th>
+              <th scope="col">Effective Fee %</th>
+              <th scope="col">Required Gross-Up</th>
+            </tr>
+          </thead>
+          <tbody id="rail-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-danger">
+        <strong>PayPal VN Electronic Delivery Warning ($15 Dispute Shield):</strong> PayPal charges ~$15 per dispute (plus High-Volume tiers if dispute rate reaches 1.5%+ and 100+ orders per quarter). Chat screenshots from Telegram, Discord, or WhatsApp are weak chargeback evidence for digital files and services. Always store immutable electronic delivery logs (SHA-256 file hash, timestamp, IP, and client email matching PayPal Transaction Details).
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="sec2-heading">
+      <div class="section-head">
+        <h2 id="sec2-heading">2. 3-Tier Anchor &amp; 4-Clause Scope-Guard SOW Generator</h2>
+        <span class="section-tag">Stop Unbilled Scope Creep</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <form id="sow-form" aria-labelledby="sec2-heading" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="client-name">Client / Business Name</label>
+                <input type="text" id="client-name" name="client_name" value="Acme Local Plumbing" maxlength="90" required />
+              </div>
+              <div class="field">
+                <label for="studio-name">Your Studio / Freelancer Name</label>
+                <input type="text" id="studio-name" name="studio_name" value="Lee Sinho Studio" maxlength="90" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="project-scope">Core Project Scope</label>
+              <span id="scope-hint" class="hint">Plain-English deliverable boundary locked into the SOW.</span>
+              <input type="text" id="project-scope" name="project_scope" value="Mobile-First Quote Website + Missed-Call Automation" maxlength="140" aria-describedby="scope-hint" required />
+            </div>
+
+            <fieldset>
+              <legend>3-Tier Productized Anchor Pricing</legend>
+              <div class="field-row-3">
+                <div class="field" style="margin-block-end: 0;">
+                  <label for="tier1-price">Tier 1: Starter</label>
+                  <input type="number" id="tier1-price" name="tier1_price" min="25" max="100000" step="1" value="299" inputmode="numeric" required />
+                </div>
+                <div class="field" style="margin-block-end: 0;">
+                  <label for="tier2-price">Tier 2: Growth (Target)</label>
+                  <input type="number" id="tier2-price" name="tier2_price" min="50" max="100000" step="1" value="799" inputmode="numeric" required />
+                </div>
+                <div class="field" style="margin-block-end: 0;">
+                  <label for="tier3-price">Tier 3: Scale Anchor</label>
+                  <input type="number" id="tier3-price" name="tier3_price" min="100" max="200000" step="1" value="1500" inputmode="numeric" required />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset style="margin-block-end: 0;">
+              <legend>4-Clause Scope-Guard Terms</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="deposit-pct">Upfront Deposit (%)</label>
+                  <span id="dep-hint" class="hint">Recommended: 50% (No deposit = no repo).</span>
+                  <input type="number" id="deposit-pct" name="deposit_pct" min="20" max="100" step="5" value="50" inputmode="numeric" aria-describedby="dep-hint" required />
+                </div>
+                <div class="field">
+                  <label for="rev-cap">Revision Cap (Rounds)</label>
+                  <span id="rev-hint" class="hint">Hard limit included in SOW (default 2).</span>
+                  <input type="number" id="rev-cap" name="rev_cap" min="1" max="5" step="1" value="2" inputmode="numeric" aria-describedby="rev-hint" required />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field" style="margin-block-end: 0;">
+                  <label for="kill-fee-pct">Kill Fee / Pause Clause (%)</label>
+                  <span id="kill-hint" class="hint">% of remaining balance if canceled/stalled 14+ days.</span>
+                  <input type="number" id="kill-fee-pct" name="kill_fee_pct" min="10" max="50" step="5" value="25" inputmode="numeric" aria-describedby="kill-hint" required />
+                </div>
+                <div class="field" style="margin-block-end: 0;">
+                  <label for="extra-rate">Change Order Rate (per extra item)</label>
+                  <span id="extra-hint" class="hint">Flat add-on fee per new page, flow, or extra round.</span>
+                  <input type="number" id="extra-rate" name="extra_rate" min="25" max="5000" step="5" value="150" inputmode="numeric" aria-describedby="extra-hint" required />
+                </div>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="tier-preview" aria-label="3-Tier Pricing Anchor Preview">
+            <div class="tier-box">
+              <div class="tier-name">Tier 1: Starter</div>
+              <div class="tier-price" id="prev-t1">$299</div>
+              <div class="tier-meta" id="prev-t1-dep">50% deposit: $150</div>
+            </div>
+            <div class="tier-box featured">
+              <div class="tier-name">Tier 2: Growth (Most Popular)</div>
+              <div class="tier-price" id="prev-t2">$799</div>
+              <div class="tier-meta" id="prev-t2-dep">50% deposit: $400</div>
+            </div>
+            <div class="tier-box">
+              <div class="tier-name">Tier 3: Scale Anchor</div>
+              <div class="tier-price" id="prev-t3">$1,500</div>
+              <div class="tier-meta" id="prev-t3-ratio">1.9x Tier 2 anchor</div>
+            </div>
+          </div>
+
+          <label for="proposal-output">Plain-Text Proposal, 4-Clause Scope-Guard SOW &amp; Change Order Script</label>
+          <textarea id="proposal-output" class="snippet-box" readonly></textarea>
+
+          <div class="action-bar">
+            <span class="copy-wrap">
+              <button type="button" class="btn btn-primary" command="--copy" commandfor="proposal-output">Copy Proposal &amp; SOW</button>
+              <span class="copy-tip" role="status" aria-live="polite"></span>
+            </span>
+            <button type="button" class="btn btn-dark" id="download-audit-btn">Download Full Audit (.txt)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="upsell-banner" aria-labelledby="kit-heading">
+      <div>
+        <h2 id="kit-heading">Automate Deposit Tracking, Revision Caps &amp; Delivery Proof in n8n</h2>
+        <p>
+          Get Product #08 (Scope-Guard B2B Closing Kit: importable n8n SOW Deposit + Change Order Tracker with SHA-256 electronic delivery proof logger, full 4-Clause SOW template, and objection scripts) or launch your zero-fee client intake funnel with Systeme.io.
+        </p>
+      </div>
+      <div class="action-bar" style="margin-block-start: 0;">
+        <a class="btn btn-primary" href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Browse Kits on Payhip</a>
+        <a class="btn btn-outline" href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="noopener noreferrer sponsored">Start Free on Systeme.io*</a>
+      </div>
+      <div class="disclosure-note">
+        *Affiliate Disclosure (FTC): Links marked with an asterisk (*) such as Systeme.io are partner referral links. Lee Sinho Studio may earn a commission (up to 60% recurring via Systeme.io's official partner program) if you upgrade, at zero extra cost to you.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        Built by Lee Sinho Studio. 100% browser-based vanilla HTML/CSS/JS with zero cookies, zero email gates, and zero server uploads. Fee schedules reflect verified 2026 published pricing for Contra, Polar.sh, Payoneer, Payhip, Gumroad, and PayPal VN; verify live FX rates before signing contracts.
+      </div>
+      <div class="footer-links">
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../pricing.md">pricing.md</a>
+        <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Payhip Storefront</a>
+        <a href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="noopener noreferrer sponsored">Systeme.io Partner (60%*)</a>
+        <a href="../missed-call-calculator/">Missed-Call Calculator</a>
+        <a href="../ai-roi-calculator/">AI ROI Calculator</a>
+        <a href="../cold-email-qa/">Cold Email QA</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CURRENCIES = {
+        USD: { code: 'USD', symbol: '$', perUsd: 1.00 },
+        GBP: { code: 'GBP', symbol: '\u00a3', perUsd: 0.79 },
+        AUD: { code: 'AUD', symbol: 'A$', perUsd: 1.54 },
+        CAD: { code: 'CAD', symbol: 'C$', perUsd: 1.39 }
+      };
+
+      const PRESETS = {
+        kit29: { amount: 29, currency: 'USD', dealType: 'digital' },
+        starter299: { amount: 299, currency: 'USD', dealType: 'service' },
+        growth799: { amount: 799, currency: 'USD', dealType: 'service' },
+        sprint1500: { amount: 1500, currency: 'USD', dealType: 'service' }
+      };
+
+      const elFee = document.getElementById('target-fee');
+      const elRailTbody = document.getElementById('rail-tbody');
+      const elBestRail = document.getElementById('kpi-best-rail');
+      const elBestNet = document.getElementById('kpi-best-net');
+      const elSavings = document.getElementById('kpi-savings');
+      const elWorstRail = document.getElementById('kpi-worst-rail');
+      const elGrossUp = document.getElementById('kpi-gross-up');
+      const elFitLabel = document.getElementById('kpi-fit-label');
+      const elFitNote = document.getElementById('kpi-fit-note');
+
+      const elClient = document.getElementById('client-name');
+      const elStudio = document.getElementById('studio-name');
+      const elScope = document.getElementById('project-scope');
+      const elT1 = document.getElementById('tier1-price');
+      const elT2 = document.getElementById('tier2-price');
+      const elT3 = document.getElementById('tier3-price');
+      const elDep = document.getElementById('deposit-pct');
+      const elRev = document.getElementById('rev-cap');
+      const elKill = document.getElementById('kill-fee-pct');
+      const elExtra = document.getElementById('extra-rate');
+      const elProposal = document.getElementById('proposal-output');
+
+      let latestRailRows = [];
+
+      function getRadio(name, fallback) {
+        const node = document.querySelector('input[name="' + name + '"]:checked');
+        return node ? node.value : fallback;
+      }
+
+      function numVal(el, fallback, minVal, maxVal) {
+        const parsed = parseFloat(el.value);
+        if (!Number.isFinite(parsed)) return fallback;
+        return Math.min(maxVal, Math.max(minVal, parsed));
+      }
+
+      function fmtMoney(amount, sym, decimals) {
+        const d = typeof decimals === 'number' ? decimals : 2;
+        const sign = amount < 0 ? '-' : '';
+        const abs = Math.abs(amount);
+        return sign + sym + abs.toLocaleString('en-US', {
+          minimumFractionDigits: d,
+          maximumFractionDigits: d
+        });
+      }
+
+      function evaluateRails(gross, cur, buyerRegion, payoutDest, dealType) {
+        const fx = function (usdAmount) {
+          return usdAmount * cur.perUsd;
+        };
+        const grossUsd = gross / cur.perUsd;
+
+        const defs = [
+          {
+            id: 'contra',
+            name: 'Contra Direct',
+            note: payoutDest === 'vnd'
+              ? '0% commission | $2 VND flat + ~0.7% FX'
+              : '0% commission | 2% Free / 1% Pro USDC',
+            fit: 'service',
+            warnTag: '',
+            calc: function (amount) {
+              const platFee = 0;
+              const fxRate = payoutDest === 'vnd' ? 0.007 : 0.02;
+              const fxFixed = payoutDest === 'vnd' ? fx(2.00) : 0;
+              const fxDrag = amount * fxRate + fxFixed;
+              const net = Math.max(0, amount - platFee - fxDrag);
+              const grossUp = (amount + fxFixed) / (1 - fxRate);
+              return { platFee: platFee, fxDrag: fxDrag, net: net, grossUp: grossUp };
+            }
+          },
+          {
+            id: 'polar',
+            name: 'Polar.sh Starter (MoR)',
+            note: (buyerRegion === 'non_us' ? '5% + 1.5% non-US + $0.50' : '5% + $0.50') +
+              (payoutDest === 'vnd'
+                ? ' | MoR incl. | Express 0.25%+$0.25 + ~1% FX'
+                : ' | MoR incl. | Express 0.25%+$0.25'),
+            fit: 'digital',
+            warnTag: '',
+            calc: function (amount) {
+              const pRate = 0.05 + (buyerRegion === 'non_us' ? 0.015 : 0);
+              const pFixed = fx(0.50);
+              const platFee = amount * pRate + pFixed;
+              const sub = Math.max(0, amount - platFee);
+              const fxRate = payoutDest === 'vnd' ? 0.0125 : 0.0025;
+              const fxFixed = fx(0.25);
+              const fxDrag = sub * fxRate + fxFixed;
+              const net = Math.max(0, sub - fxDrag);
+              const grossUp = (amount + fxFixed + pFixed * (1 - fxRate)) / ((1 - pRate) * (1 - fxRate));
+              return { platFee: platFee, fxDrag: fxDrag, net: net, grossUp: grossUp };
+            }
+          },
+          {
+            id: 'payoneer',
+            name: 'Payoneer USD Receiving',
+            note: payoutDest === 'vnd'
+              ? '1% receiving (min $1) + up to 2% FX to VND'
+              : (grossUsd < 400
+                  ? '1% receiving (min $1) + $4 USD wire (<$400)'
+                  : '1% receiving (min $1) + $1.50 USD wire'),
+            fit: 'service',
+            warnTag: '',
+            calc: function (amount) {
+              const minFee = fx(1.00);
+              const pctFee = amount * 0.01;
+              const platFee = Math.max(pctFee, minFee);
+              const sub = Math.max(0, amount - platFee);
+              const fxRate = payoutDest === 'vnd' ? 0.02 : 0;
+              const fxFixed = payoutDest === 'vnd' ? 0 : fx(grossUsd < 400 ? 4.00 : 1.50);
+              const fxDrag = sub * fxRate + fxFixed;
+              const net = Math.max(0, sub - fxDrag);
+              const guByPct = (amount + fxFixed) / (0.99 * (1 - fxRate));
+              const guByMin = (amount + fxFixed + minFee * (1 - fxRate)) / (1 - fxRate);
+              const grossUp = Math.max(guByPct, guByMin);
+              return { platFee: platFee, fxDrag: fxDrag, net: net, grossUp: grossUp };
+            }
+          },
+          {
+            id: 'payhip',
+            name: 'Payhip Free + PayPal VN',
+            note: payoutDest === 'vnd'
+              ? '5% Payhip + 4.40% + $0.30 PayPal + ~3.5% FX'
+              : '5% Payhip + 4.40% + $0.30 PayPal (USD balance)',
+            fit: 'digital',
+            warnTag: '',
+            calc: function (amount) {
+              const pRate = 0.05 + 0.044;
+              const pFixed = fx(0.30);
+              const platFee = amount * pRate + pFixed;
+              const sub = Math.max(0, amount - platFee);
+              const fxRate = payoutDest === 'vnd' ? 0.035 : 0;
+              const fxDrag = sub * fxRate;
+              const net = Math.max(0, sub - fxDrag);
+              const grossUp = (amount + pFixed * (1 - fxRate)) / ((1 - pRate) * (1 - fxRate));
+              return { platFee: platFee, fxDrag: fxDrag, net: net, grossUp: grossUp };
+            }
+          },
+          {
+            id: 'gumroad',
+            name: 'Gumroad Direct',
+            note: payoutDest === 'vnd'
+              ? '10% + $0.50 (MoR incl.) + ~1% VND FX est.'
+              : '10% + $0.50 (MoR incl., USD payout)',
+            fit: 'digital',
+            warnTag: '',
+            calc: function (amount) {
+              const pRate = 0.10;
+              const pFixed = fx(0.50);
+              const platFee = amount * pRate + pFixed;
+              const sub = Math.max(0, amount - platFee);
+              const fxRate = payoutDest === 'vnd' ? 0.01 : 0;
+              const fxDrag = sub * fxRate;
+              const net = Math.max(0, sub - fxDrag);
+              const grossUp = (amount + pFixed * (1 - fxRate)) / ((1 - pRate) * (1 - fxRate));
+              return { platFee: platFee, fxDrag: fxDrag, net: net, grossUp: grossUp };
+            }
+          },
+          {
+            id: 'paypal',
+            name: 'PayPal Business Invoice VN',
+            note: payoutDest === 'vnd'
+              ? '4.40% + $0.30 + ~3.5% FX | Attach SHA-256 delivery proof'
+              : '4.40% + $0.30 (USD balance) | Attach delivery proof',
+            fit: 'service',
+            warnTag: '$15 Dispute Risk',
+            calc: function (amount) {
+              const pRate = 0.044;
+              const pFixed = fx(0.30);
+              const platFee = amount * pRate + pFixed;
+              const sub = Math.max(0, amount - platFee);
+              const fxRate = payoutDest === 'vnd' ? 0.035 : 0;
+              const fxDrag = sub * fxRate;
+              const net = Math.max(0, sub - fxDrag);
+              const grossUp = (amount + pFixed * (1 - fxRate)) / ((1 - pRate) * (1 - fxRate));
+              return { platFee: platFee, fxDrag: fxDrag, net: net, grossUp: grossUp };
+            }
+          }
+        ];
+
+        const rows = defs.map(function (d) {
+          const res = d.calc(gross);
+          const totalDrag = gross - res.net;
+          const effPct = gross > 0 ? (totalDrag / gross) * 100 : 0;
+          return {
+            id: d.id,
+            name: d.name,
+            note: d.note,
+            fit: d.fit,
+            warnTag: d.warnTag,
+            platFee: res.platFee,
+            fxDrag: res.fxDrag,
+            net: res.net,
+            effPct: effPct,
+            grossUp: res.grossUp
+          };
+        });
+
+        // Pick best rail matching the selected Deal Type first, plus overall net winner
+        const matchingRows = rows.filter(function (r) { return r.fit === dealType; });
+        const bestMatch = matchingRows.reduce(function (a, b) { return b.net > a.net ? b : a; }, matchingRows[0]);
+        const worstOverall = rows.reduce(function (a, b) { return b.net < a.net ? b : a; }, rows[0]);
+
+        return { rows: rows, bestMatch: bestMatch, worstOverall: worstOverall };
+      }
+
+      function renderAll() {
+        const curCode = getRadio('currency', 'USD');
+        const cur = CURRENCIES[curCode] || CURRENCIES.USD;
+        const buyerRegion = getRadio('buyer_region', 'us');
+        const payoutDest = getRadio('payout_dest', 'vnd');
+        const dealType = getRadio('deal_type', 'service');
+        const gross = numVal(elFee, 799, 5, 100000);
+
+        const result = evaluateRails(gross, cur, buyerRegion, payoutDest, dealType);
+        latestRailRows = result.rows;
+
+        elBestRail.textContent = result.bestMatch.name;
+        elBestNet.textContent = fmtMoney(result.bestMatch.net, cur.symbol) + ' net (' + result.bestMatch.effPct.toFixed(2) + '% effective drag)';
+
+        const saved = Math.max(0, result.bestMatch.net - result.worstOverall.net);
+        elSavings.textContent = fmtMoney(saved, cur.symbol);
+        elWorstRail.textContent = 'vs ' + result.worstOverall.name + ' (' + result.worstOverall.effPct.toFixed(2) + '% drag)';
+        elGrossUp.textContent = fmtMoney(result.bestMatch.grossUp, cur.symbol);
+
+        if (dealType === 'digital') {
+          elFitLabel.textContent = 'Polar.sh Starter MoR';
+          elFitNote.textContent = 'Handles global VAT/GST/Sales Tax automatically';
+        } else {
+          elFitLabel.textContent = 'Contra Direct / Payoneer';
+          elFitNote.textContent = 'Keep 97% to 99% on B2B milestones & contracts';
+        }
+
+        elRailTbody.innerHTML = '';
+        result.rows.forEach(function (r) {
+          const isBest = r.id === result.bestMatch.id;
+          const tr = document.createElement('tr');
+          if (isBest) tr.className = 'row-best';
+
+          const th = document.createElement('th');
+          th.scope = 'row';
+          const titleSpan = document.createElement('span');
+          titleSpan.textContent = r.name;
+          th.appendChild(titleSpan);
+
+          if (isBest) {
+            const b = document.createElement('span');
+            b.className = 'badge badge-best';
+            b.textContent = dealType === 'digital' ? 'Best Digital' : 'Best B2B';
+            th.appendChild(b);
+          }
+          if (r.warnTag) {
+            const w = document.createElement('span');
+            w.className = 'badge badge-warn';
+            w.textContent = r.warnTag;
+            th.appendChild(w);
+          }
+          const sub = document.createElement('span');
+          sub.className = 'rail-sub';
+          sub.textContent = r.note;
+          th.appendChild(sub);
+          tr.appendChild(th);
+
+          const tdPlat = document.createElement('td');
+          tdPlat.className = 'num';
+          tdPlat.textContent = fmtMoney(r.platFee, cur.symbol);
+          tr.appendChild(tdPlat);
+
+          const tdFx = document.createElement('td');
+          tdFx.className = 'num';
+          tdFx.textContent = fmtMoney(r.fxDrag, cur.symbol);
+          tr.appendChild(tdFx);
+
+          const tdNet = document.createElement('td');
+          tdNet.className = 'num ' + (isBest ? 'num-good' : '');
+          tdNet.textContent = fmtMoney(r.net, cur.symbol);
+          tr.appendChild(tdNet);
+
+          const tdPct = document.createElement('td');
+          tdPct.className = 'num ' + (r.effPct >= 10 ? 'num-bad' : (r.effPct <= 3.5 ? 'num-good' : ''));
+          tdPct.textContent = r.effPct.toFixed(2) + '%';
+          tr.appendChild(tdPct);
+
+          const tdGu = document.createElement('td');
+          tdGu.className = 'num';
+          tdGu.textContent = fmtMoney(r.grossUp, cur.symbol);
+          tr.appendChild(tdGu);
+
+          elRailTbody.appendChild(tr);
+        });
+
+        renderProposal(cur, result.bestMatch);
+      }
+
+      function renderProposal(cur, bestRail) {
+        const client = (elClient.value || 'Client Company').trim();
+        const studio = (elStudio.value || 'Lee Sinho Studio').trim();
+        const scope = (elScope.value || 'Custom Web & Automation Sprint').trim();
+        const t1 = numVal(elT1, 299, 25, 100000);
+        const t2 = numVal(elT2, 799, 50, 100000);
+        const t3 = numVal(elT3, 1500, 100, 200000);
+        const depPct = numVal(elDep, 50, 20, 100);
+        const revCap = Math.round(numVal(elRev, 2, 1, 5));
+        const killPct = numVal(elKill, 25, 10, 50);
+        const extraRate = numVal(elExtra, 150, 25, 5000);
+
+        const t1Dep = Math.round(t1 * (depPct / 100));
+        const t2Dep = Math.round(t2 * (depPct / 100));
+        const t3Dep = Math.round(t3 * (depPct / 100));
+        const ratio = t2 > 0 ? (t3 / t2).toFixed(1) : '2.0';
+
+        document.getElementById('prev-t1').textContent = fmtMoney(t1, cur.symbol, 0);
+        document.getElementById('prev-t1-dep').textContent = depPct + '% upfront: ' + fmtMoney(t1Dep, cur.symbol, 0);
+        document.getElementById('prev-t2').textContent = fmtMoney(t2, cur.symbol, 0);
+        document.getElementById('prev-t2-dep').textContent = depPct + '% upfront: ' + fmtMoney(t2Dep, cur.symbol, 0);
+        document.getElementById('prev-t3').textContent = fmtMoney(t3, cur.symbol, 0);
+        document.getElementById('prev-t3-ratio').textContent = ratio + 'x Tier 2 anchor';
+
+        const lines = [
+          'PROPOSAL & 4-CLAUSE SCOPE-GUARD STATEMENT OF WORK (SOW)',
+          '==============================================================',
+          'Prepared for: ' + client,
+          'Prepared by:  ' + studio,
+          'Project Scope: ' + scope,
+          'Currency: ' + cur.code + ' | Quote Valid: 14 Calendar Days',
+          'Preferred Payment Rail: ' + bestRail.name + ' (Zero surprise platform surcharges)',
+          '',
+          '1. CHOOSE YOUR PRODUCTIZED TIER (3-TIER ANCHOR)',
+          '--------------------------------------------------------------',
+          '[ ] Tier 1 - Starter (' + fmtMoney(t1, cur.symbol, 0) + ' flat)',
+          '    Core single-deliverable sprint (1 page or 1 core workflow), 1 revision round.',
+          '    Upfront Deposit (' + depPct + '%): ' + fmtMoney(t1Dep, cur.symbol, 0) + ' | Balance at handover: ' + fmtMoney(t1 - t1Dep, cur.symbol, 0),
+          '',
+          '[ ] Tier 2 - Growth / Most Popular (' + fmtMoney(t2, cur.symbol, 0) + ' flat) [RECOMMENDED]',
+          '    Full scope delivery (' + scope + '), mobile QA, analytics/SEO baseline, ' + revCap + ' structured revision rounds.',
+          '    Upfront Deposit (' + depPct + '%): ' + fmtMoney(t2Dep, cur.symbol, 0) + ' | Balance at handover: ' + fmtMoney(t2 - t2Dep, cur.symbol, 0),
+          '',
+          '[ ] Tier 3 - Scale Anchor (' + fmtMoney(t3, cur.symbol, 0) + '+ flat)',
+          '    Everything in Growth + custom CRM/n8n workflow automation, priority SLA, handover Loom docs.',
+          '    Upfront Deposit (' + depPct + '%): ' + fmtMoney(t3Dep, cur.symbol, 0) + ' | Balance at handover: ' + fmtMoney(t3 - t3Dep, cur.symbol, 0),
+          '',
+          '2. MANDATORY 4-CLAUSE SCOPE-GUARD TERMS',
+          '--------------------------------------------------------------',
+          'Clause 1 - ' + depPct + '% Upfront Deposit ("No Deposit = No Repo"):',
+          '  Work begins only after the ' + depPct + '% deposit clears. The remaining ' + (100 - depPct) + '% balance is due upon staging approval and BEFORE final source files, repository push, or live domain cutover.',
+          '',
+          'Clause 2 - Explicit Revision Cap (' + revCap + ' Structured Rounds):',
+          '  Includes up to ' + revCap + ' consolidated revision rounds for copy, color, or layout refinements inside the agreed SOW. New pages, extra workflows, or third-party integrations are outside scope.',
+          '',
+          'Clause 3 - Written Change Order Requirement:',
+          '  Any addition outside the SOW requires written approval via Change Order (+' + fmtMoney(extraRate, cur.symbol, 0) + ' per extra item/round, +1 to 2 business days) before implementation starts.',
+          '',
+          'Clause 4 - Kill Fee & Stalled Project Pause (' + killPct + '%):',
+          '  If ' + client + ' cancels mid-project or goes unresponsive for 14+ calendar days after kickoff, all completed work plus a ' + killPct + '% Kill Fee on the remaining balance becomes due to cover reserved schedule capacity.',
+          '',
+          '3. READY-TO-SEND WRITTEN CHANGE ORDER REPLY SNIPPET',
+          '--------------------------------------------------------------',
+          '"Happy to add that for you. Because this sits outside our original SOW (' + scope + '), I have prepared a quick Change Order for +' + fmtMoney(extraRate, cur.symbol, 0) + ' and +1 to 2 business days. Reply APPROVED and I will queue it right after our current milestone."',
+          '',
+          'Generated locally via Lee Sinho Studio (https://leesinho52-spec.github.io/lee-sinho-demos/proposal-fee-calculator/)'
+        ];
+
+        elProposal.value = lines.join('\n');
+      }
+
+      // Preset button handling
+      document.getElementById('preset-row').addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-preset]');
+        if (!btn) return;
+        const key = btn.getAttribute('data-preset');
+        const p = PRESETS[key];
+        if (!p) return;
+
+        elFee.value = String(p.amount);
+        const curRadio = document.querySelector('input[name="currency"][value="' + p.currency + '"]');
+        if (curRadio) curRadio.checked = true;
+        const dealRadio = document.querySelector('input[name="deal_type"][value="' + p.dealType + '"]');
+        if (dealRadio) dealRadio.checked = true;
+
+        document.querySelectorAll('#preset-row .preset-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        renderAll();
+      });
+
+      document.getElementById('fee-form').addEventListener('input', renderAll);
+      document.getElementById('fee-form').addEventListener('change', renderAll);
+      document.getElementById('sow-form').addEventListener('input', renderAll);
+      document.getElementById('sow-form').addEventListener('change', renderAll);
+
+      // Copy button (Invoker Commands + CommandEvent fallback + VoiceOver repeat dedupe)
+      const timers = new WeakMap();
+      let lastLiveMessage = '';
+
+      function legacyCopy(text) {
+        const prev = document.activeElement;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          return document.execCommand('copy');
+        } finally {
+          ta.remove();
+          if (prev && typeof prev.focus === 'function') {
+            prev.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function reportCopy(button, ok) {
+        const tip = button.nextElementSibling;
+        if (!tip) return;
+        clearTimeout(timers.get(button));
+        let msg = ok ? 'Copied Proposal & SOW' : 'Copy failed (select manually)';
+        if (msg === lastLiveMessage) msg += '\u00a0';
+        lastLiveMessage = msg;
+
+        tip.classList.remove('is-visible', 'is-error');
+        tip.textContent = '';
+        void button.offsetWidth;
+        if (!ok) tip.classList.add('is-error');
+        tip.classList.add('is-visible');
+        requestAnimationFrame(function () {
+          tip.textContent = msg;
+        });
+
+        timers.set(button, setTimeout(function () {
+          tip.classList.remove('is-visible', 'is-error');
+          tip.textContent = '';
+        }, 2400));
+      }
+
+      async function handleCopy(button, target) {
+        const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+        if (!text) return;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(text);
+          } else if (!legacyCopy(text)) {
+            throw new Error('Copy unavailable');
+          }
+          reportCopy(button, true);
+        } catch (err) {
+          if (legacyCopy(text)) {
+            reportCopy(button, true);
+          } else {
+            reportCopy(button, false);
+          }
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', function (event) {
+          if (event.command === '--copy' && event.source && event.target) {
+            handleCopy(event.source, event.target);
+          }
+        }, true);
+      } else {
+        document.addEventListener('click', function (event) {
+          if (event.defaultPrevented) return;
+          const btn = event.target.closest('button[command="--copy"]');
+          if (!btn) return;
+          const target = document.getElementById(btn.getAttribute('commandfor'));
+          if (target) handleCopy(btn, target);
+        });
+      }
+
+      // Download full .txt audit
+      document.getElementById('download-audit-btn').addEventListener('click', function () {
+        const curCode = getRadio('currency', 'USD');
+        const cur = CURRENCIES[curCode] || CURRENCIES.USD;
+        const gross = numVal(elFee, 799, 5, 100000);
+        const railLines = [
+          '2026 CROSS-BORDER PAYOUT RAIL AUDIT',
+          '==============================================================',
+          'Target Fee: ' + fmtMoney(gross, cur.symbol) + ' (' + cur.code + ') | Buyer: ' + getRadio('buyer_region', 'us') + ' | Payout: ' + getRadio('payout_dest', 'vnd'),
+          ''
+        ];
+        latestRailRows.forEach(function (r) {
+          railLines.push(
+            r.name + ': Platform ' + fmtMoney(r.platFee, cur.symbol) +
+            ' | FX/Payout ' + fmtMoney(r.fxDrag, cur.symbol) +
+            ' | Net ' + fmtMoney(r.net, cur.symbol) +
+            ' (' + r.effPct.toFixed(2) + '% drag)' +
+            ' | Gross-Up ' + fmtMoney(r.grossUp, cur.symbol)
+          );
+        });
+        railLines.push('', 'Note: Wise Personal VN cannot open a US ACH receiving account (Direct-to-VND or verified Wise Business only).', '', '');
+
+        const fullText = railLines.join('\n') + elProposal.value + '\n';
+        const blob = new Blob([fullText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'scope-guard-fee-proposal-audit.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+
+        const copyBtn = document.querySelector('button[command="--copy"]');
+        if (copyBtn && copyBtn.nextElementSibling) {
+          const tip = copyBtn.nextElementSibling;
+          tip.textContent = 'Downloaded scope-guard-fee-proposal-audit.txt';
+          tip.classList.remove('is-error');
+          tip.classList.add('is-visible');
+          setTimeout(function () {
+            tip.classList.remove('is-visible');
+            tip.textContent = '';
+          }, 2600);
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
