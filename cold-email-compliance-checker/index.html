@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-Country Cold Email Legal Compliance Checker (US, UK PECR, CA CASL, AU) | Lee Sinho Studio</title>
+  <meta name="description" content="Free zero-login browser tool to audit B2B cold emails against US CAN-SPAM, UK PECR Corporate Ltd-only, Canada CASL, Australia Spam Act 5-day SLA, and 0-link deliverability rules.">
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/cold-email-compliance-checker/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "4-Country Cold Email Legal Compliance Checker (US CAN-SPAM, UK PECR, CA CASL, AU Spam Act)", "applicationCategory": "BusinessApplication", "operatingSystem": "Web Browser", "url": "https://leesinho52-spec.github.io/lee-sinho-demos/cold-email-compliance-checker/", "dateModified": "2026-12-11", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Lee Sinho", "url": "https://leesinho52-spec.github.io/lee-sinho-demos/", "sameAs": ["https://github.com/leesinho52-spec", "https://payhip.com/LeeSinhoStudio"], "knowsAbout": ["UK PECR Corporate Subscriber Compliance", "Canada CASL Conspicuous Publication", "Australia Spam Act 2003", "US CAN-SPAM Cold Outreach", "n8n Automation Workflows", "WebMCP Browser Tool Registration"]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you send B2B cold emails to UK sole traders under PECR?", "acceptedAnswer": {"@type": "Answer", "text": "No. Under UK PECR, sole traders and non-LLP partnerships are treated like individual subscribers requiring prior opt-in consent. Unsolicited B2B outreach in the UK is lawful only for corporate subscribers such as Limited companies (Ltd/Limited), LLPs, and PLCs."}}, {"@type": "Question", "name": "What is required to email a Canadian or Australian business legally?", "acceptedAnswer": {"@type": "Answer", "text": "Both Canada CASL (Conspicuous Publication) and Australia Spam Act 2003 (Inferred Consent) require that the work email be conspicuously published online without a no-marketing statement, that your message directly relates to their business role, and that you honor opt-outs promptly (within 5 business days in Australia)."}}, {"@type": "Question", "name": "Why keep Email 1 strictly zero-link under 75 words?", "acceptedAnswer": {"@type": "Answer", "text": "Plain-text Email 1 drafts between 25 and 75 words with zero clickable links reduce spam filter triggers, avoid Microsoft 550 5.7.515 rejections on new domains, and typically double positive reply rates when paired with a soft interest CTA."}}]}]}</script>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #131d31;
+      --surface: #1b2842;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --border: #2c3e5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 56px; }
+    .disclosure {
+      background: #172554;
+      border: 1px solid #3b82f6;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      color: #dbeafe;
+    }
+    .disclosure a { color: #7dd3fc; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; font-size: 0.9rem; }
+    .topnav a { color: var(--accent); text-decoration: none; }
+    .topnav a:hover { text-decoration: underline; }
+    h1 { font-size: clamp(1.65rem, 3vw, 2.35rem); margin: 0 0 8px; line-height: 1.2; }
+    .lead { color: var(--muted); max-width: 78ch; margin: 0 0 20px; }
+    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-block-end: 14px; }
+    label { font-weight: 600; font-size: 0.92rem; }
+    .hint { font-size: 0.82rem; color: var(--muted); }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 0 0 14px;
+    }
+    legend { padding: 0 6px; font-weight: 700; font-size: 0.9rem; color: var(--accent); }
+    .radio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .radio-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .radio-opt input { accent-color: var(--accent); min-width: 18px; min-height: 18px; }
+    input[type="text"], input[type="email"], input[type="url"], select, textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      width: 100%;
+    }
+    textarea { min-height: 132px; resize: vertical; }
+    :is(input, select, textarea):focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    :is(input, select, textarea):user-invalid {
+      border-color: var(--err);
+      background: #2b1318;
+    }
+    :is(input, select, textarea):user-valid {
+      border-color: var(--ok);
+    }
+    .error-msg { display: none; color: #fca5a5; font-size: 0.84rem; }
+    :is(input, select, textarea):user-invalid + .error-msg { display: block; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    button {
+      font: inherit;
+      font-weight: 700;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #082f49; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .verdict-card { border-left: 5px solid var(--accent); }
+    .verdict-card.pass { border-left-color: var(--ok); }
+    .verdict-card.warn { border-left-color: var(--warn); }
+    .verdict-card.block { border-left-color: var(--err); }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .kpi { background: var(--surface); border-radius: 10px; padding: 10px; text-align: center; }
+    .kpi b { display: block; font-size: 1.2rem; }
+    .kpi span { font-size: 0.78rem; color: var(--muted); }
+    .findings { padding-left: 18px; margin: 10px 0; }
+    .findings li { margin-bottom: 8px; }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      margin-top: 22px;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.92rem; }
+    caption { text-align: left; font-weight: 700; padding: 12px 14px; color: var(--accent); }
+    thead { position: sticky; inset-block-start: 0; background: #0f172a; z-index: 1; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    tbody th { position: sticky; inset-inline-start: 0; background: var(--card); }
+    @container (width < 620px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { border-bottom: 2px solid var(--border); padding: 8px 10px; }
+      td { border: 0; padding: 4px 0; }
+      table {
+        --c2: "Governing Law";
+        --c3: "Hard Legal Gate";
+        --c4: "Opt-Out SLA";
+      }
+      td:nth-child(2)::before { content: var(--c2) ": "; font-weight: 700; color: var(--accent); }
+      td:nth-child(3)::before { content: var(--c3) ": "; font-weight: 700; color: var(--accent); }
+      td:nth-child(4)::before { content: var(--c4) ": "; font-weight: 700; color: var(--accent); }
+    }
+    .cta-box {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #13223b, #0f2942);
+      border: 1px solid #38bdf8;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .cta-box a { color: #7dd3fc; font-weight: 700; }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    footer { margin-top: 32px; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Tool navigation">
+      <a href="../">Lee Sinho Studio Hub</a>
+      <a href="../ai-deals/">AI Deals (57 Tools)</a>
+      <a href="../cold-email-qa/">Cold Email QA</a>
+      <a href="../proposal-fee-calculator/">Fee &amp; SOW Calc</a>
+      <a href="./privacy.html">Extension Privacy Policy</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../pricing.md">pricing.md</a>
+    </nav>
+
+    <div class="disclosure">
+      <strong>FTC 16 CFR Part 255 Disclosure:</strong> This calculator is 100% free and runs locally with zero login. Some partner links below (including <a href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" rel="sponsored noopener noreferrer" target="_blank">Systeme.io</a>) are affiliate links that may earn Lee Sinho Studio a commission at no extra cost to you. Operational compliance guidance only, not formal legal counsel.
+    </div>
+
+    <h1>4-Country Cold Email Legal Compliance Checker</h1>
+    <p class="lead">Audit B2B cold outreach drafts locally against US CAN-SPAM, UK PECR Corporate Subscriber (Ltd/Limited/LLP only), Canada CASL Conspicuous Publication, Australia Spam Act 2003 (5-day opt-out SLA), and zero-link Email 1 deliverability rules. Updated 2026-12-11.</p>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="formHeading">
+        <h2 id="formHeading" style="margin-top:0;">1. Lead &amp; Draft Pre-Flight Inputs</h2>
+        <form id="complianceForm" action="#results" method="POST" aria-labelledby="formHeading">
+          <fieldset>
+            <legend>Target Jurisdiction (choose 1)</legend>
+            <div class="radio-grid">
+              <label class="radio-opt"><input type="radio" name="jurisdiction" value="US" checked> US (CAN-SPAM)</label>
+              <label class="radio-opt"><input type="radio" name="jurisdiction" value="UK"> UK (PECR Ltd-Only)</label>
+              <label class="radio-opt"><input type="radio" name="jurisdiction" value="CA"> Canada (CASL)</label>
+              <label class="radio-opt"><input type="radio" name="jurisdiction" value="AU"> Australia (Spam Act)</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Outreach Step</legend>
+            <div class="radio-grid">
+              <label class="radio-opt"><input type="radio" name="step" value="email1" checked> Email 1 (0-Link)</label>
+              <label class="radio-opt"><input type="radio" name="step" value="day3"> Day 3 (Preview Link)</label>
+              <label class="radio-opt"><input type="radio" name="step" value="day7"> Day 7 Break-Up (0-Link)</label>
+              <label class="radio-opt"><input type="radio" name="step" value="reply"> On-Reply Proposal</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="companyName">Target Company Name <span aria-hidden="true">*</span></label>
+            <span id="companyHint" class="hint">For UK PECR, include Ltd, Limited, LLP, or PLC if registered.</span>
+            <input id="companyName" name="companyName" type="text" required aria-describedby="companyHint" data-error="companyError" value="Delta Flow Limited">
+            <div id="companyError" class="error-msg">Error: Enter the target business name.</div>
+          </div>
+
+          <div class="field">
+            <label for="recipientEmail">Recipient Work Email <span aria-hidden="true">*</span></label>
+            <span id="emailHint" class="hint">Format: name@companydomain.com (custom MX domain recommended).</span>
+            <input id="recipientEmail" name="recipientEmail" type="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="emailHint" data-error="emailError" value="info@deltaflow.co.uk">
+            <div id="emailError" class="error-msg">Error: Enter a valid recipient email in the format name@company.com.</div>
+          </div>
+
+          <div class="field">
+            <label for="sourceUrl">Public Webpage Where Email Was Published (Required for CA &amp; AU)</label>
+            <span id="sourceHint" class="hint">Exact https:// contact page URL proving conspicuous publication.</span>
+            <input id="sourceUrl" name="sourceUrl" type="url" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="sourceHint" data-error="sourceError" value="https://deltaflow.co.uk/contact">
+            <div id="sourceError" class="error-msg">Error: Enter a full URL starting with https:// or http://.</div>
+          </div>
+
+          <div class="field">
+            <label for="pageNote">Website Restriction Check (Optional snippet near contact email)</label>
+            <input id="pageNote" name="pageNote" type="text" placeholder="Paste any 'no unsolicited marketing' footer notice if seen">
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject Line <span aria-hidden="true">*</span></label>
+            <input id="subject" name="subject" type="text" required maxlength="100" data-error="subjectError" value="Quick mobile preview for Delta Flow Limited">
+            <div id="subjectError" class="error-msg">Error: Enter a factual subject line under 100 characters.</div>
+          </div>
+
+          <div class="field">
+            <label for="draftBody">Cold Email Draft <span aria-hidden="true">*</span></label>
+            <span id="bodyHint" class="hint">Target 25 to 75 words, 0 links on Email 1, 0 placeholders, clear opt-out line.</span>
+            <textarea id="draftBody" name="draftBody" required aria-describedby="bodyHint" data-error="bodyError">Hi Delta Flow Limited team,
+
+Saw your strong local reviews in Leeds. When I opened your site on mobile, I noticed there is no direct online booking widget for emergency jobs.
+
+I built a fast 1-page mobile preview tailored for Delta Flow Limited. Want me to send the link over? (Reply no anytime and I will remove your address immediately.)
+
+Best,
+Lee Sinho</textarea>
+            <div id="bodyError" class="error-msg">Error: Paste your cold email draft text to audit.</div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">Run Compliance Audit</button>
+            <button type="button" id="optOutBtn" class="btn-secondary">Append Matched Opt-Out</button>
+            <button type="button" id="copyBtn" class="btn-secondary">Copy Audit Report</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="results" class="card verdict-card pass" aria-labelledby="resHeading">
+        <h2 id="resHeading" style="margin-top:0;">2. Compliance Verdict</h2>
+        <div id="verdictTitle" style="font-size:1.15rem; font-weight:800;">PASS_READY</div>
+        <div class="kpi-row">
+          <div class="kpi"><b id="kpiScore">100/100</b><span>Readiness Score</span></div>
+          <div class="kpi"><b id="kpiWords">57</b><span>Word Count</span></div>
+          <div class="kpi"><b id="kpiSla">5d</b><span>Opt-Out SLA</span></div>
+        </div>
+        <p id="lawSummary" class="hint"></p>
+        <ul id="findingsUl" class="findings"></ul>
+        <div id="statusNotice" class="hint" role="status" aria-live="polite"></div>
+
+        <div class="cta-box">
+          <strong>Need Automated n8n Enforcement + Chrome Extension?</strong>
+          <p style="margin:6px 0 10px; font-size:0.9rem; color:#cbd5e1;">Grab our <strong>Global 4-Country Cold Email Compliance Kit (#12)</strong> with 2 tested n8n workflows (4-Market Legal Gate + 5-Day Opt-Out SHA-256 Suppression Guard) or build your lead-capture funnel on <a href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" rel="sponsored noopener noreferrer" target="_blank">Systeme.io (Free Forever Tier)</a>.</p>
+          <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Open Lee Sinho Studio Store ($0+ / $39 / $99)</a>
+        </div>
+      </section>
+    </div>
+
+    <div tabindex="0" role="region" aria-labelledby="matrixCaption" class="table-wrapper">
+      <table>
+        <caption id="matrixCaption">2026 Cold Email B2B Legal Comparison Matrix (4 Target Markets)</caption>
+        <thead>
+          <tr>
+            <th>Market</th>
+            <th>Governing Law</th>
+            <th>Hard Legal Gate</th>
+            <th>Opt-Out SLA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>United States</th>
+            <td>CAN-SPAM Act</td>
+            <td>Truthful header/subject + plain opt-out notice</td>
+            <td>&lt;= 10 business days</td>
+          </tr>
+          <tr>
+            <th>United Kingdom</th>
+            <td>PECR &amp; UK GDPR</td>
+            <td>Corporate subscribers ONLY (Ltd / Limited / LLP / PLC); zero sole traders</td>
+            <td>Prompt (&lt;= 5 business days best practice)</td>
+          </tr>
+          <tr>
+            <th>Canada</th>
+            <td>CASL (Conspicuous Publication)</td>
+            <td>Logged public source URL + absence of no-marketing notice + role relevance</td>
+            <td>&lt;= 10 business days</td>
+          </tr>
+          <tr>
+            <th>Australia</th>
+            <td>Spam Act 2003 (ACMA)</td>
+            <td>Logged public source URL + inferred consent + zero marketing restriction</td>
+            <td>&lt;= 5 business days (strict)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      Built by Lee Sinho Studio (2026-12-11). Companion to the Chrome MV3 extension (<a href="./privacy.html">Privacy Policy</a>).
+      <span id="webmcpBadge" style="margin-left:8px;"></span>
+    </footer>
+  </div>
+
+  <div id="srAnnouncer" class="visually-hidden" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const RULES = {
+        US: { law: "CAN-SPAM Act", sla: 10, optOut: "Reply no anytime and I will not follow up." },
+        UK: { law: "PECR & UK GDPR (Corporate Only)", sla: 5, optOut: "Reply no anytime and I will remove your address immediately." },
+        CA: { law: "CASL (Conspicuous Publication)", sla: 10, optOut: "Reply no anytime to opt out at zero cost." },
+        AU: { law: "Spam Act 2003 (ACMA Inferred Consent)", sla: 5, optOut: "Reply no anytime and I will remove your address within 5 business days." }
+      };
+
+      const URL_RE = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|co|uk|ca|au|ai|dev|app)\b)/gi;
+      const TOK_RE = /(\{\{[^}]+\}\}|\[[A-Z0-9_ ]{2,}\]|<[A-Z_]{2,}>)/g;
+      const UK_CORP_RE = /\b(ltd|limited|llp|plc)\b\.?/i;
+      const OPTOUT_RE = /\b(opt[\s-]?out|unsubscribe|reply\s+["']?no["']?|reply\s+["']?stop["']?|not\s+follow\s+up|remove\s+your\s+address)\b/i;
+      const NO_MKT_RE = /\b(no\s+unsolicited|no\s+marketing|do\s+not\s+send\s+(cold|marketing|sales)|strictly\s+no\s+sales)\b/i;
+      const FREE_DOMAINS = new Set(["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com", "live.com"]);
+      const SPAM_LIST = ["guaranteed results", "100% free", "act now", "risk-free", "risk free", "limited time offer", "double your revenue", "click here"];
+
+      function audit(params) {
+        const jur = RULES[params.jurisdiction] ? params.jurisdiction : "US";
+        const rule = RULES[jur];
+        const step = params.step || "email1";
+        const company = String(params.companyName || "").trim();
+        const email = String(params.recipientEmail || "").trim().toLowerCase();
+        const sourceUrl = String(params.sourceUrl || "").trim();
+        const pageNote = String(params.pageNote || "").trim();
+        const subject = String(params.subject || "").trim();
+        const body = String(params.draftBody || "").trim();
+        const domain = email.includes("@") ? email.split("@").pop() : "";
+
+        const findings = [];
+        const add = (sev, msg) => findings.push({ sev, msg });
+
+        const words = body ? body.split(/\s+/).filter(Boolean).length : 0;
+        if (words === 0) add("BLOCK", "Email body is empty.");
+        else if (step === "email1" && words > 80) add("WARN", "Email 1 has " + words + " words (keep under 75 words for higher replies).");
+
+        const links = body.match(URL_RE) || [];
+        if ((step === "email1" || step === "day7") && links.length > 0) {
+          add("BLOCK", "Found " + links.length + " link(s) in " + step + ". Keep Email 1 and Day 7 strictly 0-link.");
+        }
+
+        const combined = subject + "\n" + body;
+        const toks = combined.match(TOK_RE) || [];
+        if (toks.length > 0) add("BLOCK", "Unreplaced merge placeholder(s): " + toks.slice(0, 3).join(", "));
+        if (combined.includes("\u2014") || combined.includes("\u2013")) add("WARN", "Typographic em-dash or en-dash detected; prefer commas or periods.");
+
+        const lower = combined.toLowerCase();
+        const spamHits = SPAM_LIST.filter((p) => lower.includes(p));
+        if (spamHits.length > 0) add("WARN", "Spam trigger wording: " + spamHits.join(", "));
+
+        if (!OPTOUT_RE.test(body)) add("BLOCK", "Missing plain-text opt-out notice required for " + rule.law + ".");
+
+        if (jur === "UK") {
+          if (!UK_CORP_RE.test(company)) add("BLOCK", "UK PECR prohibits cold emails to sole traders. Confirm Ltd, Limited, LLP, or PLC corporate status.");
+          if (FREE_DOMAINS.has(domain)) add("BLOCK", "UK PECR blocks freemail addresses (" + domain + ") without opt-in.");
+        } else if (FREE_DOMAINS.has(domain)) {
+          add("WARN", "Freemail domain (" + domain + ") detected; custom business MX domains have lower bounce risk.");
+        }
+
+        if (jur === "CA" || jur === "AU") {
+          if (!/^https?:\/\//i.test(sourceUrl)) add("BLOCK", rule.law + " requires logging the public https:// webpage where the email was published.");
+          if (NO_MKT_RE.test(pageNote)) add("BLOCK", "No-marketing restriction found on source webpage; suppress this lead immediately.");
+        }
+
+        const blocks = findings.filter((f) => f.sev === "BLOCK").length;
+        const warns = findings.filter((f) => f.sev === "WARN").length;
+        const score = Math.max(0, 100 - blocks * 28 - warns * 8);
+        const verdict = blocks > 0 ? "BLOCK_DO_NOT_SEND" : warns > 0 ? "PASS_WITH_WARNINGS" : "PASS_READY";
+        return { verdict, score, words, sla: rule.sla, law: rule.law, jur, findings, optOut: rule.optOut };
+      }
+
+      const form = document.getElementById("complianceForm");
+      const resultsCard = document.getElementById("results");
+      const verdictTitle = document.getElementById("verdictTitle");
+      const kpiScore = document.getElementById("kpiScore");
+      const kpiWords = document.getElementById("kpiWords");
+      const kpiSla = document.getElementById("kpiSla");
+      const lawSummary = document.getElementById("lawSummary");
+      const findingsUl = document.getElementById("findingsUl");
+      const statusNotice = document.getElementById("statusNotice");
+      const announcer = document.getElementById("srAnnouncer");
+
+      const linkError = (el, shown) => {
+        const eid = el.dataset.error;
+        if (!eid) return;
+        const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter((x) => x && x !== eid);
+        if (shown) ids.push(eid);
+        if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+        else el.removeAttribute("aria-describedby");
+      };
+
+      const syncAria = (el) => {
+        if (!el || !el.matches || !el.matches("input, select, textarea")) return;
+        const inv = el.matches(":user-invalid");
+        el.setAttribute("aria-invalid", inv ? "true" : "false");
+        linkError(el, inv);
+      };
+
+      form.querySelectorAll("input, select, textarea").forEach((el) => el.setAttribute("aria-invalid", "false"));
+      form.addEventListener("blur", (e) => syncAria(e.target), true);
+      form.addEventListener("input", (e) => { if (e.target.hasAttribute("aria-invalid")) syncAria(e.target); });
+      form.addEventListener("invalid", (e) => syncAria(e.target), true);
+
+      let latestReport = null;
+
+      function readFormPayload() {
+        const fd = new FormData(form);
+        return {
+          jurisdiction: fd.get("jurisdiction"),
+          step: fd.get("step"),
+          companyName: fd.get("companyName"),
+          recipientEmail: fd.get("recipientEmail"),
+          sourceUrl: fd.get("sourceUrl"),
+          pageNote: fd.get("pageNote"),
+          subject: fd.get("subject"),
+          draftBody: fd.get("draftBody")
+        };
+      }
+
+      function render(res) {
+        latestReport = res;
+        resultsCard.classList.remove("pass", "warn", "block");
+        resultsCard.classList.add(res.verdict === "PASS_READY" ? "pass" : res.verdict === "PASS_WITH_WARNINGS" ? "warn" : "block");
+        verdictTitle.textContent = res.verdict + " (" + res.jur + ")";
+        kpiScore.textContent = res.score + "/100";
+        kpiWords.textContent = String(res.words);
+        kpiSla.textContent = res.sla + "d";
+        lawSummary.textContent = "Framework: " + res.law + " | Recommended opt-out: " + res.optOut;
+        findingsUl.textContent = "";
+        if (res.findings.length === 0) {
+          const li = document.createElement("li");
+          li.textContent = "PASS: Ready for manual Gmail Draft staging (0% auto-send).";
+          findingsUl.appendChild(li);
+        } else {
+          for (const f of res.findings) {
+            const li = document.createElement("li");
+            li.textContent = "[" + f.sev + "] " + f.msg;
+            findingsUl.appendChild(li);
+          }
+        }
+        announcer.textContent = "Audit complete: " + res.verdict + ", score " + res.score + " out of 100.";
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          const firstBad = form.querySelector(":invalid");
+          if (firstBad) { syncAria(firstBad); firstBad.focus(); }
+          return;
+        }
+        render(audit(readFormPayload()));
+      });
+
+      document.getElementById("optOutBtn").addEventListener("click", () => {
+        const jur = new FormData(form).get("jurisdiction") || "US";
+        const line = (RULES[jur] || RULES.US).optOut;
+        const ta = document.getElementById("draftBody");
+        if (!ta.value.toLowerCase().includes("reply no")) {
+          ta.value = ta.value.trim() + "\n\n(" + line + ")";
+        }
+        render(audit(readFormPayload()));
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        if (!latestReport) render(audit(readFormPayload()));
+        const text = [
+          "4-Country Cold Email Compliance Audit (" + latestReport.jur + " - " + latestReport.law + ")",
+          "Verdict: " + latestReport.verdict + " | Score: " + latestReport.score + "/100 | Words: " + latestReport.words + " | Opt-Out SLA: <= " + latestReport.sla + " business days",
+          ...latestReport.findings.map((f) => "- [" + f.sev + "] " + f.msg)
+        ].join("\n");
+        try {
+          await navigator.clipboard.writeText(text);
+          statusNotice.textContent = "Copied compliance report to clipboard.";
+        } catch (err) {
+          statusNotice.textContent = "Clipboard blocked; copy manually from findings above.";
+        }
+      });
+
+      const mc = navigator.modelContext || document.modelContext;
+      const badge = document.getElementById("webmcpBadge");
+      if (mc && typeof mc.registerTool === "function") {
+        try {
+          mc.registerTool({
+            name: "checkColdEmailCompliance",
+            description: "Audit a B2B cold email draft against US CAN-SPAM, UK PECR Corporate Ltd-only, Canada CASL, Australia Spam Act, and 0-link deliverability rules.",
+            inputSchema: {
+              type: "object",
+              properties: {
+                jurisdiction: { type: "string", enum: ["US", "UK", "CA", "AU"] },
+                step: { type: "string", enum: ["email1", "day3", "day7", "reply"] },
+                companyName: { type: "string" },
+                recipientEmail: { type: "string" },
+                sourceUrl: { type: "string" },
+                subject: { type: "string" },
+                draftBody: { type: "string" }
+              },
+              required: ["jurisdiction", "companyName", "recipientEmail", "draftBody"]
+            },
+            execute: async (args) => audit(args)
+          });
+          badge.textContent = "WebMCP tool registered.";
+        } catch (e) {
+          badge.textContent = "WebMCP preview ready.";
+        }
+      } else {
+        badge.textContent = "Client-side vanilla JS (WebMCP-ready).";
+      }
+
+      render(audit(readFormPayload()));
+    })();
+  </script>
+</body>
+</html>
