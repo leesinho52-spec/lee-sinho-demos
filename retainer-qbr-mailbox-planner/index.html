@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Retainer QBR CPA &amp; Multi-Mailbox Cold Email Scale Planner | Lee Sinho Studio</title>
+  <meta name="description" content="Free zero-login agency planner to calculate $199-$499/mo local retainer QBR CPA, <=2h/mo SLA Change Orders, and safe multi-mailbox cold email scale (20-30/mailbox, ~14 domains/1K, Postmaster <0.10%, BIMI brand-only).">
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/retainer-qbr-mailbox-planner/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/retainer-qbr-mailbox-planner/#app",
+        "name": "Local Retainer QBR CPA and Multi-Mailbox Cold Email Scale Planner",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/retainer-qbr-mailbox-planner/",
+        "dateModified": "2026-12-11",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/#person"
+        },
+        "publisher": {
+          "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/#org",
+        "name": "Lee Sinho Studio",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+        "sameAs": [
+          "https://github.com/leesinho52-spec",
+          "https://payhip.com/LeeSinhoStudio"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/#person",
+        "name": "Lee Sinho",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+        "worksFor": {
+          "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/#org"
+        },
+        "sameAs": [
+          "https://github.com/leesinho52-spec",
+          "https://payhip.com/LeeSinhoStudio"
+        ],
+        "knowsAbout": [
+          "Local Business Automation Retainers ($199-$499/mo)",
+          "Quarterly Business Review (QBR) CPA Tracking",
+          "Multi-Mailbox Cold Email Infrastructure",
+          "SPF DKIM DMARC and Google Postmaster Deliverability",
+          "n8n Agency Workflow Automation",
+          "WebMCP Browser Tool Registration"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/retainer-qbr-mailbox-planner/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate Effective CPA for a $199 to $499/mo local retainer QBR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the period retainer fee by total tracked local actions: Effective CPA = retainer_usd / (GBP phone calls + GBP direction requests + website form leads). When Effective CPA stays below the client target CPA and pairs with a 3-month minimum plus 30-day written exit notice, monthly churn drops sharply."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should solo agencies cap support hours on local service retainers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cap ongoing maintenance at 2 hours per month (non-rolling) with a 24 to 48 hour business-day review and support SLA. Any extra request past 2 hours per month or net-new workflow build requires a signed written Change Order at your hourly overage rate (for example $95/hr) before execution."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many mailboxes and secondary domains do you need to send 1,000 cold emails per day safely?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At a safe ceiling of 25 cold emails per mailbox per day (inside the 20 to 30/day band) and at most 3 mailboxes per secondary domain, sending 1,000 cold emails per day requires 40 mailboxes across 14 secondary domains. On Cloudflare Registrar plus Zoho Mail Lite ($46.34/yr per 3-mailbox domain), 14 domains cost about $648.76/yr."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should you pause cold email campaigns in Google Postmaster, and should burner domains buy BIMI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep Google Postmaster user-reported spam strictly below 0.10%. Pause campaigns and re-warm for 7 days the moment spam reaches 0.10%, and enforce a hard stop plus 14-day quarantine at 0.30%. Never purchase BIMI or a Verified Mark Certificate (VMC) on burner or secondary cold outreach domains; reserve BIMI strictly for your primary brand domain after DMARC p=reject is stable."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #08101c;
+      --card: #101b2e;
+      --surface: #17253e;
+      --surface-deep: #0b1424;
+      --text: #f1f5f9;
+      --muted: #9eb0c8;
+      --accent: #10b981;
+      --accent-bright: #34d399;
+      --amber: #f59e0b;
+      --amber-soft: #fcd34d;
+      --sky: #38bdf8;
+      --err: #ef4444;
+      --border: #263959;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .top-stripe {
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 50%, var(--amber) 50%, var(--amber) 100%);
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 22px 18px 64px; }
+    .disclosure {
+      background: #0d262b;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      color: #d1fae5;
+    }
+    .topnav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; font-size: 0.9rem; }
+    .topnav a { color: var(--sky); text-decoration: none; }
+    .topnav a:hover { text-decoration: underline; }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 0 0 8px; line-height: 1.18; }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; }
+    .lead { color: var(--muted); max-width: 84ch; margin: 0 0 18px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .preset-btn {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+    .grid { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-block-end: 10px; }
+    label { font-weight: 600; font-size: 0.9rem; }
+    .hint { font-size: 0.8rem; color: var(--muted); }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 0 0 14px;
+    }
+    legend { padding: 0 8px; font-weight: 700; font-size: 0.88rem; color: var(--accent-bright); }
+    legend.amber { color: var(--amber-soft); }
+    input[type="number"], input[type="text"], select {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-deep);
+      color: var(--text);
+      width: 100%;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-deep);
+    }
+    .checkbox-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--amber); cursor: pointer; }
+    :is(input, select):focus-visible, button:focus-visible, .table-wrapper:focus-visible, a:focus-visible {
+      outline: 3px solid var(--sky);
+      outline-offset: 2px;
+    }
+    :is(input, select):is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--err);
+      background: #2b1318;
+    }
+    :is(input, select):is(:user-valid, .user-valid-fallback) {
+      border-color: var(--accent);
+    }
+    .error-msg { display: none; color: #fca5a5; font-size: 0.82rem; margin-top: 2px; }
+    :is(input, select):is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .btn {
+      font: inherit;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent-bright); color: #052e16; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .verdict-card { border-left: 5px solid var(--accent); }
+    .verdict-card.warn { border-left-color: var(--amber); }
+    .verdict-card.alert { border-left-color: var(--err); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #064e3b;
+      color: #a7f3d0;
+    }
+    .pill.warn { background: #78350f; color: #fde68a; }
+    .pill.alert { background: #7f1d1d; color: #fecaca; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .kpi { background: var(--surface); border-radius: 10px; padding: 12px; border: 1px solid var(--border); }
+    .kpi b { display: block; font-size: 1.22rem; color: #ffffff; }
+    .kpi span { font-size: 0.78rem; color: var(--muted); }
+    .section-divider { border: 0; border-top: 1px solid var(--border); margin: 14px 0; }
+    .findings-list { padding-left: 18px; margin: 8px 0 12px; font-size: 0.9rem; }
+    .findings-list li { margin-bottom: 5px; }
+    .spec-box {
+      background: var(--surface-deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.81rem;
+      white-space: pre-wrap;
+      color: #cbd5e1;
+      max-height: 240px;
+      overflow: auto;
+      margin-top: 8px;
+    }
+    .tables-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 24px; }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(520px, 80vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
+    caption { text-align: left; font-weight: 700; padding: 12px 14px; color: var(--accent-bright); }
+    caption.amber { color: var(--amber-soft); }
+    thead { position: sticky; inset-block-start: 0; background: var(--surface-deep); z-index: 1; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    tbody th { position: sticky; inset-inline-start: 0; background: var(--card); font-weight: 700; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { border-bottom: 2px solid var(--border); padding: 10px 12px; margin-block-end: 0.75rem; }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: #16243d;
+        padding: 7px 10px;
+        border-radius: 6px;
+        margin-bottom: 6px;
+      }
+      td { border: 0; padding: 4px 0; }
+      table.retainer-table {
+        --c2: "Monthly Retainer";
+        --c3: "SLA & Exit Terms";
+        --c4: "Included Cap";
+        --c5: "Best Local Client Fit";
+      }
+      table.mailbox-table {
+        --c2: "Mailboxes (at 25/day)";
+        --c3: "Secondary Domains (<=3/dom)";
+        --c4: "Cloudflare + Zoho Est.";
+        --c5: "Postmaster & BIMI Policy";
+      }
+      td:nth-child(2)::before { content: var(--c2) ": "; font-weight: 700; color: var(--sky); }
+      td:nth-child(3)::before { content: var(--c3) ": "; font-weight: 700; color: var(--sky); }
+      td:nth-child(4)::before { content: var(--c4) ": "; font-weight: 700; color: var(--sky); }
+      td:nth-child(5)::before { content: var(--c5) ": "; font-weight: 700; color: var(--sky); }
+    }
+    .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+    @media (max-width: 780px) { .faq-grid { grid-template-columns: 1fr; } }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--accent-bright); }
+    .faq-item p { margin: 0; font-size: 0.88rem; color: #cbd5e1; }
+    .cta-box {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #0d2436, #112922);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .cta-box a { color: #6ee7b7; font-weight: 700; }
+    .author-box {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .author-box a { color: var(--sky); }
+    .meta-bar { margin-top: 16px; font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-stripe" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="disclosure" role="note">
+      <strong>FTC 16 CFR Part 255 Disclosure:</strong> This agency planner is 100% free and runs locally in your browser with zero login or data upload. Partner links below (including Systeme.io in the Agency Stack CTA section) are affiliate links and may earn Lee Sinho Studio a commission at no extra cost to you.
+    </div>
+
+    <nav class="topnav" aria-label="Studio navigation">
+      <a href="../index.html">Studio Hub</a>
+      <a href="../ai-deals/index.html">AI Deals Hub</a>
+      <a href="../n8n-execution-audit-calculator/index.html">Paid Discovery &amp; n8n VPS Calc</a>
+      <a href="../cold-email-compliance-checker/index.html">Cold Email Legal QA</a>
+      <a href="../proposal-fee-calculator/index.html">Fee &amp; SOW Calc</a>
+      <a href="../setup-service/index.html">B2B n8n + MCP Setup</a>
+    </nav>
+
+    <header>
+      <h1>Local Retainer QBR CPA &amp; Multi-Mailbox Cold Email Scale Planner</h1>
+      <p class="lead">Model churn-proof $199, $349, or $499/mo local retainers (3m + 30d exit, &lt;=2h/mo maintenance cap, 24-48h review SLA) alongside safe multi-mailbox outbound scale (20-30 emails/mailbox, ~14 secondary domains per 1,000/day, Postmaster &lt;0.10% spam gate, and BIMI brand-domain-only rules).</p>
+    </header>
+
+    <div class="preset-row" role="group" aria-label="Agency scenario presets">
+      <button type="button" class="preset-btn" data-preset="core_250">Preset: $199 Core + 250/day Pool</button>
+      <button type="button" class="preset-btn" data-preset="growth_1000">Preset: $349 Growth + 1,000/day (14 Domains)</button>
+      <button type="button" class="preset-btn" data-preset="scale_2500">Preset: $499 Scale + 2,500/day Pool</button>
+      <button type="button" class="preset-btn" data-preset="risk_alert">Preset: Churn Risk + 0.18% Spam + Burner BIMI</button>
+    </div>
+
+    <main class="grid">
+      <section class="card" aria-labelledby="inputsHeading">
+        <h2 id="inputsHeading">1. Retainer QBR &amp; Multi-Mailbox Inputs</h2>
+        <form id="plannerForm" novalidate>
+          <fieldset>
+            <legend>Local Retainer QBR &amp; SLA Guard ($199 / $349 / $499/mo)</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="retainerUsd">Period Retainer Spend (USD)</label>
+                <span id="retainer-hint" class="hint">Typical local tiers: $199, $349, or $499</span>
+                <input type="number" id="retainerUsd" name="retainerUsd" inputmode="numeric" min="50" max="10000" step="1" value="349" required aria-describedby="retainer-hint" data-error="retainer-err">
+                <div id="retainer-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter a retainer amount between $50 and $10,000.</div>
+              </div>
+              <div class="field">
+                <label for="targetCpaUsd">Target CPA Ceiling (USD)</label>
+                <span id="targetcpa-hint" class="hint">Alert triggers if effective CPA exceeds this</span>
+                <input type="number" id="targetCpaUsd" name="targetCpaUsd" inputmode="numeric" min="5" max="1000" step="1" value="30" required aria-describedby="targetcpa-hint" data-error="targetcpa-err">
+                <div id="targetcpa-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter a target CPA between $5 and $1,000.</div>
+              </div>
+              <div class="field">
+                <label for="callsCount">GBP Tracked Calls</label>
+                <span id="calls-hint" class="hint">Phone calls attributed in period</span>
+                <input type="number" id="callsCount" name="callsCount" inputmode="numeric" min="0" max="5000" step="1" value="14" required aria-describedby="calls-hint" data-error="calls-err">
+                <div id="calls-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter 0 to 5,000 calls.</div>
+              </div>
+              <div class="field">
+                <label for="directionsCount">GBP Direction Requests</label>
+                <span id="dir-hint" class="hint">Map tap / driving direction actions</span>
+                <input type="number" id="directionsCount" name="directionsCount" inputmode="numeric" min="0" max="5000" step="1" value="8" required aria-describedby="dir-hint" data-error="dir-err">
+                <div id="dir-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter 0 to 5,000 direction requests.</div>
+              </div>
+              <div class="field">
+                <label for="formLeadsCount">Website / Booking Form Leads</label>
+                <span id="forms-hint" class="hint">Inbound quote or calendar submissions</span>
+                <input type="number" id="formLeadsCount" name="formLeadsCount" inputmode="numeric" min="0" max="5000" step="1" value="6" required aria-describedby="forms-hint" data-error="forms-err">
+                <div id="forms-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter 0 to 5,000 form leads.</div>
+              </div>
+              <div class="field">
+                <label for="avgJobValueUsd">Avg Closed Job Ticket (USD)</label>
+                <span id="jobval-hint" class="hint">Used for QBR estimated ROI multiple</span>
+                <input type="number" id="avgJobValueUsd" name="avgJobValueUsd" inputmode="numeric" min="25" max="50000" step="5" value="360" required aria-describedby="jobval-hint" data-error="jobval-err">
+                <div id="jobval-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter an average job value from $25 to $50,000.</div>
+              </div>
+              <div class="field">
+                <label for="supportHoursUsed">Support Hours Used (vs 2h Cap)</label>
+                <span id="hours-hint" class="hint">Over 2.0h/mo triggers $95/hr Change Order</span>
+                <input type="number" id="supportHoursUsed" name="supportHoursUsed" inputmode="decimal" min="0" max="40" step="0.25" value="1.5" required aria-describedby="hours-hint" data-error="hours-err">
+                <div id="hours-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter support hours between 0 and 40.</div>
+              </div>
+              <div class="field">
+                <label for="reviewResponseHours">Avg Review Response SLA (Hours)</label>
+                <span id="reviewsla-hint" class="hint">Target business-day SLA: 24 to 48 hours</span>
+                <input type="number" id="reviewResponseHours" name="reviewResponseHours" inputmode="numeric" min="1" max="240" step="1" value="24" required aria-describedby="reviewsla-hint" data-error="reviewsla-err">
+                <div id="reviewsla-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter review response time from 1 to 240 hours.</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="amber">Multi-Mailbox Scale, DNS &amp; Postmaster Guard</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="dailyColdVolume">Target Cold Emails / Day</label>
+                <span id="vol-hint" class="hint">Example: 1,000/day = 40 mailboxes (~14 domains)</span>
+                <input type="number" id="dailyColdVolume" name="dailyColdVolume" inputmode="numeric" min="10" max="25000" step="10" value="1000" required aria-describedby="vol-hint" data-error="vol-err">
+                <div id="vol-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter 10 to 25,000 daily cold emails.</div>
+              </div>
+              <div class="field">
+                <label for="sendsPerMailbox">Cold Emails / Mailbox / Day</label>
+                <span id="permbox-hint" class="hint">Safe operating ceiling: 20 to 30 emails/day</span>
+                <input type="number" id="sendsPerMailbox" name="sendsPerMailbox" inputmode="numeric" min="20" max="30" step="1" value="25" required aria-describedby="permbox-hint" data-error="permbox-err">
+                <div id="permbox-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Keep sends per mailbox strictly between 20 and 30.</div>
+              </div>
+              <div class="field">
+                <label for="spfLookups">SPF DNS Lookups</label>
+                <span id="spf-hint" class="hint">RFC 7208 hard ceiling is &lt;= 10 lookups</span>
+                <input type="number" id="spfLookups" name="spfLookups" inputmode="numeric" min="0" max="25" step="1" value="6" required aria-describedby="spf-hint" data-error="spf-err">
+                <div id="spf-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter 0 to 25 SPF lookups.</div>
+              </div>
+              <div class="field">
+                <label for="postmasterSpamPct">Google Postmaster Spam Rate (%)</label>
+                <span id="spam-hint" class="hint">Target &lt;0.10% | Pause &gt;=0.10% | Stop &gt;=0.30%</span>
+                <input type="number" id="postmasterSpamPct" name="postmasterSpamPct" inputmode="decimal" min="0" max="5" step="0.01" value="0.05" required aria-describedby="spam-hint" data-error="spam-err">
+                <div id="spam-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter a spam percentage between 0 and 5.</div>
+              </div>
+              <div class="field">
+                <label for="dmarcStage">Current DMARC Policy Stage</label>
+                <span id="dmarc-hint" class="hint">Ramp: p=none -&gt; p=quarantine -&gt; p=reject</span>
+                <select id="dmarcStage" name="dmarcStage" required aria-describedby="dmarc-hint">
+                  <option value="missing">Missing DMARC Record</option>
+                  <option value="none" selected>Stage 1: p=none (Monitoring RUA)</option>
+                  <option value="quarantine">Stage 2: p=quarantine</option>
+                  <option value="reject">Stage 3: p=reject (Full Enforcement)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="domainRole">Domain Role</label>
+                <span id="role-hint" class="hint">Isolate cold volume onto secondary domains</span>
+                <select id="domainRole" name="domainRole" required aria-describedby="role-hint">
+                  <option value="secondary_cold" selected>Secondary / Burner Cold Domain</option>
+                  <option value="primary_brand">Primary Brand Domain</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="planBimiVmc">BIMI / Verified Mark Certificate (VMC) Check</label>
+              <div class="checkbox-row">
+                <input type="checkbox" id="planBimiVmc" name="planBimiVmc">
+                <label for="planBimiVmc" style="font-weight:500;cursor:pointer;">Planning to buy BIMI / VMC ($1,200-$1,500+/yr) on this domain</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Calculate QBR &amp; Mailbox Plan</button>
+            <button type="button" id="copyBriefBtn" class="btn btn-secondary">Copy QBR + Scale Brief</button>
+            <button type="button" id="downloadBtn" class="btn btn-secondary">Download .TXT Plan</button>
+          </div>
+          <p id="statusNotice" class="hint" style="margin-top:8px;" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="resultCard" class="card verdict-card" aria-labelledby="verdictTitle">
+        <div class="pill-row">
+          <span id="qbrPill" class="pill">RETENTION HEALTHY</span>
+          <span id="mailPill" class="pill">POSTMASTER &lt;0.10% CLEAR</span>
+        </div>
+        <h2 id="verdictTitle">QBR Scorecard &amp; Outbound Scale Verdict</h2>
+        <p id="verdictCopy" class="hint" style="margin:0 0 10px;"></p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <b id="kpiCpa">$12.46</b>
+            <span>Effective QBR CPA (28 Tracked Leads)</span>
+          </div>
+          <div class="kpi">
+            <b id="kpiRoi">7.22x ROI</b>
+            <span>Est. Closed Revenue &amp; Change Order</span>
+          </div>
+          <div class="kpi">
+            <b id="kpiMailboxes">40 Mailboxes / 14 Domains</b>
+            <span>Safe Multi-Mailbox Pool (&lt;=3/domain)</span>
+          </div>
+          <div class="kpi">
+            <b id="kpiInfraCost">$648.76/yr</b>
+            <span>Cloudflare + Zoho ($46.34/yr/domain)</span>
+          </div>
+        </div>
+
+        <hr class="section-divider">
+        <ul id="findingsList" class="findings-list"></ul>
+
+        <label for="briefPreview" style="display:block;margin-top:10px;">Auto-Generated QBR &amp; Multi-Mailbox Ops Spec</label>
+        <pre id="briefPreview" class="spec-box" tabindex="0"></pre>
+      </section>
+    </main>
+
+    <section class="tables-grid" aria-label="Agency retainer and mailbox benchmarks">
+      <div tabindex="0" role="region" aria-labelledby="retainerTableCaption" class="table-wrapper">
+        <table class="retainer-table">
+          <caption id="retainerTableCaption">2026 Local Retainer Pricing &amp; SLA Benchmark ($199 / $349 / $499/mo)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Retainer Tier</th>
+              <th scope="col">Monthly Retainer</th>
+              <th scope="col">SLA &amp; Exit Terms</th>
+              <th scope="col">Included Cap</th>
+              <th scope="col">Best Local Client Fit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Core Local Care</th>
+              <td>$199 / mo</td>
+              <td>3m min + 30d exit | 24-48h review SLA</td>
+              <td>&lt;= 2h/mo minor edits (non-rolling)</td>
+              <td>Solo trades, barber, mobile detailer</td>
+            </tr>
+            <tr>
+              <th scope="row">Growth Local Care</th>
+              <td>$349 / mo</td>
+              <td>3m min + 30d exit | 24-48h review SLA</td>
+              <td>&lt;= 2h/mo + $95/hr written Change Order</td>
+              <td>HVAC, plumbing, roofing, dental, medspa</td>
+            </tr>
+            <tr>
+              <th scope="row">Scale Multi-Channel</th>
+              <td>$499 / mo</td>
+              <td>3m min + 30d exit | Priority 24h triage</td>
+              <td>&lt;= 2h/mo per location; builds scoped separately</td>
+              <td>2-3 locations, multi-crew, AI voice + SMS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="mailboxTableCaption" class="table-wrapper">
+        <table class="mailbox-table">
+          <caption id="mailboxTableCaption" class="amber">Multi-Mailbox Cold Email Infrastructure Scale Matrix (25/mailbox, &lt;=3/domain)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Daily Cold Volume</th>
+              <th scope="col">Mailboxes (at 25/day)</th>
+              <th scope="col">Secondary Domains (&lt;=3/dom)</th>
+              <th scope="col">Cloudflare + Zoho Est.</th>
+              <th scope="col">Postmaster &amp; BIMI Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">250 emails / day</th>
+              <td>10 mailboxes</td>
+              <td>4 secondary domains</td>
+              <td>$185.36 / yr ($46.34/dom)</td>
+              <td>Spam &lt;0.10% | No BIMI on burner domains</td>
+            </tr>
+            <tr>
+              <th scope="row">500 emails / day</th>
+              <td>20 mailboxes</td>
+              <td>7 secondary domains</td>
+              <td>$324.38 / yr ($46.34/dom)</td>
+              <td>SPF &lt;=10 lookups | Ramp DMARC to reject</td>
+            </tr>
+            <tr>
+              <th scope="row">1,000 emails / day</th>
+              <td>40 mailboxes</td>
+              <td>14 secondary domains</td>
+              <td>$648.76 / yr ($46.34/dom)</td>
+              <td>Pause &gt;=0.10% spam | Hard stop &gt;=0.30%</td>
+            </tr>
+            <tr>
+              <th scope="row">2,500 emails / day</th>
+              <td>100 mailboxes</td>
+              <td>34 secondary domains</td>
+              <td>$1,575.56 / yr (blend GWS/M365)</td>
+              <td>Dedicated ESP mix | BIMI primary brand only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="faqHeading" style="margin-top:26px;">
+      <h2 id="faqHeading">Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3>How do you calculate Effective CPA for a $199 to $499/mo local retainer QBR?</h3>
+          <p>Divide the period retainer fee by total tracked local actions: Effective CPA = retainer_usd / (GBP phone calls + GBP direction requests + website form leads). When Effective CPA stays below the client target CPA and pairs with a 3-month minimum plus 30-day written exit notice, monthly churn drops sharply.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How should solo agencies cap support hours on local service retainers?</h3>
+          <p>Cap ongoing maintenance at 2 hours per month (non-rolling) with a 24 to 48 hour business-day review and support SLA. Any extra request past 2 hours per month or net-new workflow build requires a signed written Change Order at your hourly overage rate (for example $95/hr) before execution.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How many mailboxes and secondary domains do you need to send 1,000 cold emails per day safely?</h3>
+          <p>At a safe ceiling of 25 cold emails per mailbox per day (inside the 20 to 30/day band) and at most 3 mailboxes per secondary domain, sending 1,000 cold emails per day requires 40 mailboxes across 14 secondary domains. On Cloudflare Registrar plus Zoho Mail Lite ($46.34/yr per 3-mailbox domain), 14 domains cost about $648.76/yr.</p>
+        </article>
+        <article class="faq-item">
+          <h3>When should you pause cold email campaigns in Google Postmaster, and should burner domains buy BIMI?</h3>
+          <p>Keep Google Postmaster user-reported spam strictly below 0.10%. Pause campaigns and re-warm for 7 days the moment spam reaches 0.10%, and enforce a hard stop plus 14-day quarantine at 0.30%. Never purchase BIMI or a Verified Mark Certificate (VMC) on burner or secondary cold outreach domains; reserve BIMI strictly for your primary brand domain after DMARC p=reject is stable.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="cta-box" aria-labelledby="ctaHeading">
+      <h2 id="ctaHeading">Ready for the Tested n8n Creator Hub Workflows (#17 &amp; #18) + Playbook?</h2>
+      <p style="margin:0 0 10px;color:#cbd5e1;">Download <strong>Product #14 (Local Retainer QBR &amp; Multi-Mailbox Cold Email Scale Kit)</strong> with both Node.js-verified n8n workflows, RFC 6234 SHA-256 QBR audit hashing, 1-page client QBR template, and Cloudflare + Zoho JSON spec on <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Lee Sinho Studio Payhip</a>. Need a free all-in-one agency lead capture funnel and client onboarding portal? Start free on <a href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" rel="sponsored noopener noreferrer" target="_blank">Systeme.io</a>.</p>
+    </aside>
+
+    <section class="author-box" aria-label="About the creator">
+      <strong>Built by Lee Sinho at Lee Sinho Studio</strong> (<a href="https://github.com/leesinho52-spec" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Payhip Storefront</a>). Focus areas: Local Business Automation Retainers ($199-$499/mo), Quarterly Business Review (QBR) CPA Tracking, Multi-Mailbox Cold Email Infrastructure, SPF DKIM DMARC and Google Postmaster Deliverability, n8n Agency Workflow Automation, and WebMCP Browser Tool Registration.
+    </section>
+
+    <footer class="meta-bar">
+      <span>Lee Sinho Studio (Zero-Gate Vanilla JS Planner, 0% Auto-Send, Updated 2026-12-11)</span>
+      <span id="webmcpBadge">Checking WebMCP support...</span>
+    </footer>
+  </div>
+
+  <div id="srAnnouncer" class="visually-hidden" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        core_250: {
+          retainerUsd: 199,
+          targetCpaUsd: 25,
+          callsCount: 8,
+          directionsCount: 5,
+          formLeadsCount: 4,
+          avgJobValueUsd: 260,
+          supportHoursUsed: 1.25,
+          reviewResponseHours: 24,
+          dailyColdVolume: 250,
+          sendsPerMailbox: 25,
+          spfLookups: 5,
+          postmasterSpamPct: 0.04,
+          dmarcStage: "none",
+          domainRole: "secondary_cold",
+          planBimiVmc: false
+        },
+        growth_1000: {
+          retainerUsd: 349,
+          targetCpaUsd: 30,
+          callsCount: 14,
+          directionsCount: 8,
+          formLeadsCount: 6,
+          avgJobValueUsd: 360,
+          supportHoursUsed: 1.5,
+          reviewResponseHours: 24,
+          dailyColdVolume: 1000,
+          sendsPerMailbox: 25,
+          spfLookups: 6,
+          postmasterSpamPct: 0.05,
+          dmarcStage: "none",
+          domainRole: "secondary_cold",
+          planBimiVmc: false
+        },
+        scale_2500: {
+          retainerUsd: 499,
+          targetCpaUsd: 35,
+          callsCount: 22,
+          directionsCount: 14,
+          formLeadsCount: 11,
+          avgJobValueUsd: 480,
+          supportHoursUsed: 2.0,
+          reviewResponseHours: 18,
+          dailyColdVolume: 2500,
+          sendsPerMailbox: 25,
+          spfLookups: 8,
+          postmasterSpamPct: 0.06,
+          dmarcStage: "quarantine",
+          domainRole: "secondary_cold",
+          planBimiVmc: false
+        },
+        risk_alert: {
+          retainerUsd: 499,
+          targetCpaUsd: 30,
+          callsCount: 4,
+          directionsCount: 2,
+          formLeadsCount: 2,
+          avgJobValueUsd: 320,
+          supportHoursUsed: 4.5,
+          reviewResponseHours: 60,
+          dailyColdVolume: 1000,
+          sendsPerMailbox: 30,
+          spfLookups: 12,
+          postmasterSpamPct: 0.18,
+          dmarcStage: "missing",
+          domainRole: "secondary_cold",
+          planBimiVmc: true
+        }
+      };
+
+      function calculate(raw) {
+        const retainerUsd = Math.max(50, Number(raw.retainerUsd) || 349);
+        const targetCpaUsd = Math.max(5, Number(raw.targetCpaUsd) || 30);
+        const callsCount = Math.max(0, Math.round(Number(raw.callsCount) || 0));
+        const directionsCount = Math.max(0, Math.round(Number(raw.directionsCount) || 0));
+        const formLeadsCount = Math.max(0, Math.round(Number(raw.formLeadsCount) || 0));
+        const totalLeads = callsCount + directionsCount + formLeadsCount;
+        const avgJobValueUsd = Math.max(25, Number(raw.avgJobValueUsd) || 350);
+        const closeRatePct = 25;
+        const supportHoursUsed = Math.max(0, Number(raw.supportHoursUsed) || 0);
+        const reviewResponseHours = Math.max(1, Number(raw.reviewResponseHours) || 24);
+
+        const effectiveCpaUsd = totalLeads > 0 ? Number((retainerUsd / totalLeads).toFixed(2)) : null;
+        const estClosedJobs = Number((totalLeads * (closeRatePct / 100)).toFixed(2));
+        const estRevenueUsd = Number((estClosedJobs * avgJobValueUsd).toFixed(2));
+        const roiMultiple = Number((estRevenueUsd / retainerUsd).toFixed(2));
+
+        const includedCapHours = 2.0;
+        const overageHours = Number(Math.max(0, supportHoursUsed - includedCapHours).toFixed(2));
+        const changeOrderFeeUsd = Number((overageHours * 95).toFixed(2));
+        const reviewSlaPass = reviewResponseHours <= 48;
+
+        const churnRisk = totalLeads === 0 || (effectiveCpaUsd !== null && effectiveCpaUsd > targetCpaUsd);
+        let qbrBadge = "RETENTION HEALTHY";
+        let qbrTone = "ok";
+        if (totalLeads === 0) {
+          qbrBadge = "CHURN CRITICAL: 0 LEADS";
+          qbrTone = "alert";
+        } else if (effectiveCpaUsd > targetCpaUsd) {
+          qbrBadge = "CHURN RISK: CPA OVER TARGET";
+          qbrTone = "alert";
+        } else if (overageHours > 0 || !reviewSlaPass) {
+          qbrBadge = "SLA GUARD: CHANGE ORDER / REVIEW";
+          qbrTone = "warn";
+        }
+
+        const dailyColdVolume = Math.max(10, Math.round(Number(raw.dailyColdVolume) || 1000));
+        const sendsPerMailbox = Math.min(30, Math.max(20, Math.round(Number(raw.sendsPerMailbox) || 25)));
+        const maxMailboxesPerDomain = 3;
+        const mailboxesNeeded = Math.ceil(dailyColdVolume / sendsPerMailbox);
+        const domainsNeeded = Math.ceil(mailboxesNeeded / maxMailboxesPerDomain);
+        const cloudflareZohoUnitYr = 46.34;
+        const cloudflareZohoAnnualUsd = Number((domainsNeeded * cloudflareZohoUnitYr).toFixed(2));
+        const googleWorkspaceAnnualUsd = Number((domainsNeeded * (10.34 + maxMailboxesPerDomain * 72)).toFixed(2));
+        const annualSavingsVsGwsUsd = Number(Math.max(0, googleWorkspaceAnnualUsd - cloudflareZohoAnnualUsd).toFixed(2));
+
+        const spfLookups = Math.max(0, Math.round(Number(raw.spfLookups) || 0));
+        const spfPass = spfLookups <= 10;
+        const postmasterSpamPct = Math.max(0, Number(raw.postmasterSpamPct) || 0);
+        const dmarcStage = String(raw.dmarcStage || "none");
+        const domainRole = String(raw.domainRole || "secondary_cold");
+        const planBimiVmc = Boolean(raw.planBimiVmc);
+        const bimiBurnerBlocked = planBimiVmc && domainRole !== "primary_brand";
+        const primaryDomainViolation = domainRole === "primary_brand" && dailyColdVolume > 30;
+
+        let dmarcNext = "Publish v=DMARC1; p=none; rua=mailto:dmarc@domain first";
+        if (dmarcStage === "none") dmarcNext = "Hold p=none 14d -> escalate to p=quarantine (pct=25 -> 100)";
+        else if (dmarcStage === "quarantine") dmarcNext = "Confirm >=99% alignment -> escalate to p=reject (pct=100)";
+        else if (dmarcStage === "reject") dmarcNext = "Maintain p=reject enforcement";
+
+        let mailBadge = "POSTMASTER <0.10% CLEAR";
+        let mailTone = "ok";
+        let emergencyPause = false;
+
+        if (postmasterSpamPct >= 0.30 || primaryDomainViolation) {
+          mailBadge = primaryDomainViolation ? "BLOCKED: PRIMARY DOMAIN BLAST" : "HARD STOP: SPAM >=0.30%";
+          mailTone = "alert";
+          emergencyPause = true;
+        } else if (postmasterSpamPct >= 0.10) {
+          mailBadge = "EMERGENCY PAUSE: SPAM >=0.10%";
+          mailTone = "alert";
+          emergencyPause = true;
+        } else if (!spfPass || dmarcStage === "missing" || bimiBurnerBlocked) {
+          mailBadge = "DNS / BIMI FIX REQUIRED";
+          mailTone = "warn";
+          if (!spfPass || dmarcStage === "missing") emergencyPause = true;
+        }
+
+        const overallTone = (qbrTone === "alert" || mailTone === "alert")
+          ? "alert"
+          : ((qbrTone === "warn" || mailTone === "warn") ? "warn" : "ok");
+
+        const findings = [];
+        findings.push(
+          "QBR CPA: " + (effectiveCpaUsd === null ? "N/A (0 tracked leads)" : "$" + effectiveCpaUsd.toFixed(2)) +
+          " vs $" + targetCpaUsd + " target across " + totalLeads + " leads (" +
+          callsCount + " calls, " + directionsCount + " directions, " + formLeadsCount + " forms)."
+        );
+        findings.push(
+          "SLA Cap & Exit: 3m min + 30d notice | Maintenance " + supportHoursUsed + "h / 2.0h cap" +
+          (overageHours > 0 ? " -> Draft written Change Order ($" + changeOrderFeeUsd.toFixed(2) + " for " + overageHours + "h overage)." : " (within cap).") +
+          " Review SLA: " + reviewResponseHours + "h (" + (reviewSlaPass ? "passes 24-48h" : "breaches 48h ceiling") + ")."
+        );
+        findings.push(
+          "Multi-Mailbox Math: " + dailyColdVolume.toLocaleString("en-US") + "/day at " + sendsPerMailbox +
+          "/mailbox = " + mailboxesNeeded + " mailboxes across " + domainsNeeded +
+          " secondary domains (<=3/domain). Cloudflare + Zoho est. $" + cloudflareZohoAnnualUsd.toFixed(2) +
+          "/yr (saves ~$" + annualSavingsVsGwsUsd.toFixed(2) + "/yr vs full Google Workspace)."
+        );
+        findings.push(
+          "DNS & Postmaster Gate: SPF " + spfLookups + "/10 lookups (" + (spfPass ? "PASS" : "FAIL: flatten SPF") +
+          ") | DMARC next: " + dmarcNext + " | Postmaster spam " + postmasterSpamPct.toFixed(2) + "% (" +
+          (emergencyPause ? "PAUSE SEQUENCES" : "CLEAR") + ")."
+        );
+        if (bimiBurnerBlocked) {
+          findings.push("BIMI WARNING: Do not buy BIMI/VMC ($1,200-$1,500+/yr) on burner or secondary cold domains. Keep BIMI on your primary brand domain only after DMARC p=reject.");
+        } else if (primaryDomainViolation) {
+          findings.push("PRIMARY DOMAIN BLOCK: Never blast " + dailyColdVolume + "/day cold emails from your primary brand domain. Move cold pools to isolated secondary domains.");
+        }
+
+        const briefText = [
+          "LOCAL RETAINER QBR & MULTI-MAILBOX SCALE SPEC (LEE SINHO STUDIO)",
+          "--- MODULE 1: LOCAL RETAINER QBR & SLA ---",
+          "Period Retainer: $" + retainerUsd + " | Terms: 3-month minimum + 30-day written exit notice",
+          "Tracked Leads: " + totalLeads + " (" + callsCount + " calls + " + directionsCount + " directions + " + formLeadsCount + " form leads)",
+          "Effective CPA: " + (effectiveCpaUsd === null ? "N/A (0 leads)" : "$" + effectiveCpaUsd.toFixed(2)) + " (Target <= $" + targetCpaUsd + ") | Est. ROI: " + roiMultiple + "x ($" + estRevenueUsd.toLocaleString("en-US") + " est. revenue)",
+          "Retention Status: " + qbrBadge + " | Churn Risk: " + (churnRisk ? "YES" : "NO"),
+          "SLA Maintenance Cap: " + supportHoursUsed + "h / 2.0h | Change Order Fee: $" + changeOrderFeeUsd.toFixed(2) + " | Review SLA: " + reviewResponseHours + "h (Target 24-48h)",
+          "--- MODULE 2: MULTI-MAILBOX COLD EMAIL INFRASTRUCTURE ---",
+          "Target Volume: " + dailyColdVolume.toLocaleString("en-US") + " cold emails/day at " + sendsPerMailbox + "/mailbox/day",
+          "Required Pool: " + mailboxesNeeded + " mailboxes across " + domainsNeeded + " secondary domains (<= 3 mailboxes/domain)",
+          "Infra Cost (Cloudflare + Zoho $46.34/yr/domain): $" + cloudflareZohoAnnualUsd.toFixed(2) + "/yr (vs $" + googleWorkspaceAnnualUsd.toFixed(2) + "/yr Google Workspace)",
+          "SPF Lookups: " + spfLookups + "/10 (" + (spfPass ? "PASS" : "FAIL") + ") | DMARC Next: " + dmarcNext,
+          "Google Postmaster Spam: " + postmasterSpamPct.toFixed(2) + "% | Action: " + (emergencyPause ? "EMERGENCY PAUSE / FIX BEFORE SENDING" : "CLEAR TO SEND WITHIN CAP"),
+          "BIMI Policy: " + (bimiBurnerBlocked ? "BLOCKED (Never buy BIMI/VMC on burner cold domains)" : "Brand-domain-only compliant")
+        ].join("\n");
+
+        return {
+          retainerUsd,
+          targetCpaUsd,
+          totalLeads,
+          effectiveCpaUsd,
+          estRevenueUsd,
+          roiMultiple,
+          churnRisk,
+          overageHours,
+          changeOrderFeeUsd,
+          reviewSlaPass,
+          qbrBadge,
+          qbrTone,
+          dailyColdVolume,
+          sendsPerMailbox,
+          mailboxesNeeded,
+          domainsNeeded,
+          cloudflareZohoAnnualUsd,
+          annualSavingsVsGwsUsd,
+          spfLookups,
+          spfPass,
+          dmarcNext,
+          postmasterSpamPct,
+          emergencyPause,
+          bimiBurnerBlocked,
+          mailBadge,
+          mailTone,
+          overallTone,
+          findings,
+          briefText
+        };
+      }
+
+      const form = document.getElementById("plannerForm");
+      const resultCard = document.getElementById("resultCard");
+      const qbrPill = document.getElementById("qbrPill");
+      const mailPill = document.getElementById("mailPill");
+      const verdictTitle = document.getElementById("verdictTitle");
+      const verdictCopy = document.getElementById("verdictCopy");
+      const kpiCpa = document.getElementById("kpiCpa");
+      const kpiRoi = document.getElementById("kpiRoi");
+      const kpiMailboxes = document.getElementById("kpiMailboxes");
+      const kpiInfraCost = document.getElementById("kpiInfraCost");
+      const findingsList = document.getElementById("findingsList");
+      const briefPreview = document.getElementById("briefPreview");
+      const statusNotice = document.getElementById("statusNotice");
+      const announcer = document.getElementById("srAnnouncer");
+
+      const supportsUserInvalid = typeof CSS !== "undefined" && CSS.supports && CSS.supports("selector(:user-invalid)");
+      const dirtyFields = new WeakSet();
+      const flagged = new WeakSet();
+      const announced = new WeakSet();
+      let announceTimer;
+      let announcedField;
+
+      function linkError(el, shown) {
+        const eid = el.dataset.error;
+        if (!eid) return;
+        const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter((x) => x && x !== eid);
+        if (shown) ids.push(eid);
+        if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+        else el.removeAttribute("aria-describedby");
+      }
+
+      function spokenText(node) {
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+        copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => n.replaceWith(n.getAttribute("aria-label") + ": "));
+        return copy.textContent.replace(/\s+/g, " ").trim();
+      }
+
+      function announceError(el) {
+        const errNode = el.dataset.error ? document.getElementById(el.dataset.error) : null;
+        if (!errNode) return;
+        const label = el.labels && el.labels[0] ? spokenText(el.labels[0]) + ": " : "";
+        clearTimeout(announceTimer);
+        announcer.textContent = "";
+        announcedField = el;
+        announceTimer = setTimeout(() => {
+          announcer.textContent = label + spokenText(errNode);
+        }, 500);
+      }
+
+      function syncAria(el, shouldAnnounce) {
+        if (!el || !el.matches || !el.matches("input, select")) return;
+        const invalid = supportsUserInvalid
+          ? el.matches(":user-invalid")
+          : (dirtyFields.has(el) && !el.validity.valid);
+        if (!supportsUserInvalid && dirtyFields.has(el)) {
+          el.classList.toggle("user-invalid-fallback", !el.validity.valid);
+          el.classList.toggle("user-valid-fallback", el.validity.valid);
+        }
+        if (invalid) {
+          if (shouldAnnounce && !announced.has(el)) {
+            announceError(el);
+            announced.add(el);
+          }
+          el.setAttribute("aria-invalid", "true");
+          linkError(el, true);
+          flagged.add(el);
+        } else if (flagged.has(el) || el.getAttribute("aria-invalid") !== "true") {
+          el.setAttribute("aria-invalid", "false");
+          linkError(el, false);
+          flagged.delete(el);
+          announced.delete(el);
+          if (announcedField === el) {
+            clearTimeout(announceTimer);
+            announcer.textContent = "";
+          }
+        }
+      }
+
+      form.querySelectorAll("input, select").forEach((el) => el.setAttribute("aria-invalid", "false"));
+      form.addEventListener("blur", (e) => { dirtyFields.add(e.target); syncAria(e.target, true); }, true);
+      form.addEventListener("input", (e) => {
+        if (e.target.hasAttribute("aria-invalid")) syncAria(e.target, false);
+        if (form.checkValidity()) render(calculate(readPayload()));
+      });
+      form.addEventListener("change", (e) => {
+        dirtyFields.add(e.target);
+        syncAria(e.target, true);
+        if (form.checkValidity()) render(calculate(readPayload()));
+      }, true);
+      form.addEventListener("invalid", (e) => {
+        dirtyFields.add(e.target);
+        announced.add(e.target);
+        syncAria(e.target, false);
+      }, true);
+
+      function readPayload() {
+        const fd = new FormData(form);
+        return {
+          retainerUsd: Number(fd.get("retainerUsd")),
+          targetCpaUsd: Number(fd.get("targetCpaUsd")),
+          callsCount: Number(fd.get("callsCount")),
+          directionsCount: Number(fd.get("directionsCount")),
+          formLeadsCount: Number(fd.get("formLeadsCount")),
+          avgJobValueUsd: Number(fd.get("avgJobValueUsd")),
+          supportHoursUsed: Number(fd.get("supportHoursUsed")),
+          reviewResponseHours: Number(fd.get("reviewResponseHours")),
+          dailyColdVolume: Number(fd.get("dailyColdVolume")),
+          sendsPerMailbox: Number(fd.get("sendsPerMailbox")),
+          spfLookups: Number(fd.get("spfLookups")),
+          postmasterSpamPct: Number(fd.get("postmasterSpamPct")),
+          dmarcStage: String(fd.get("dmarcStage")),
+          domainRole: String(fd.get("domainRole")),
+          planBimiVmc: document.getElementById("planBimiVmc").checked
+        };
+      }
+
+      let latest = null;
+      function applyTone(el, tone) {
+        el.classList.remove("warn", "alert");
+        if (tone === "warn") el.classList.add("warn");
+        if (tone === "alert") el.classList.add("alert");
+      }
+
+      function render(res) {
+        latest = res;
+        applyTone(resultCard, res.overallTone);
+        applyTone(qbrPill, res.qbrTone);
+        applyTone(mailPill, res.mailTone);
+        qbrPill.textContent = res.qbrBadge;
+        mailPill.textContent = res.mailBadge;
+        verdictTitle.textContent = res.emergencyPause
+          ? "Action Required: Pause Outbound or Fix Guardrails"
+          : (res.churnRisk ? "QBR Rescue Needed: CPA or Lead Flow Alert" : "Healthy Retainer & Safe Multi-Mailbox Scale");
+        verdictCopy.textContent =
+          "Retainer: $" + res.retainerUsd + "/mo (" + res.totalLeads + " leads) | Outbound Pool: " +
+          res.mailboxesNeeded + " mailboxes across " + res.domainsNeeded + " secondary domains.";
+        kpiCpa.textContent = res.effectiveCpaUsd === null ? "N/A (0 leads)" : "$" + res.effectiveCpaUsd.toFixed(2);
+        kpiRoi.textContent = res.roiMultiple + "x" + (res.changeOrderFeeUsd > 0 ? " (+$" + res.changeOrderFeeUsd.toFixed(0) + " CO)" : "");
+        kpiMailboxes.textContent = res.mailboxesNeeded + " Mbx / " + res.domainsNeeded + " Dom";
+        kpiInfraCost.textContent = "$" + res.cloudflareZohoAnnualUsd.toFixed(2) + "/yr";
+
+        findingsList.textContent = "";
+        for (const item of res.findings) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          findingsList.appendChild(li);
+        }
+        briefPreview.textContent = res.briefText;
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          const firstBad = form.querySelector(":invalid");
+          if (firstBad) {
+            dirtyFields.add(firstBad);
+            syncAria(firstBad, true);
+            firstBad.focus();
+          }
+          return;
+        }
+        render(calculate(readPayload()));
+        statusNotice.textContent = "Updated QBR scorecard and multi-mailbox scale plan.";
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          for (const [k, v] of Object.entries(p)) {
+            const el = document.getElementById(k);
+            if (!el) continue;
+            if (el.type === "checkbox") el.checked = Boolean(v);
+            else el.value = String(v);
+          }
+          render(calculate(readPayload()));
+          statusNotice.textContent = "Loaded preset: " + btn.textContent;
+        });
+      });
+
+      document.getElementById("copyBriefBtn").addEventListener("click", async () => {
+        if (!latest) render(calculate(readPayload()));
+        try {
+          await navigator.clipboard.writeText(latest.briefText);
+          statusNotice.textContent = "Copied QBR and Multi-Mailbox Scale Brief to clipboard.";
+        } catch (err) {
+          statusNotice.textContent = "Clipboard unavailable; select and copy from the spec box.";
+        }
+      });
+
+      document.getElementById("downloadBtn").addEventListener("click", () => {
+        if (!latest) render(calculate(readPayload()));
+        const blob = new Blob([latest.briefText + "\n"], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "retainer_qbr_and_mailbox_scale_plan.txt";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        statusNotice.textContent = "Downloaded retainer_qbr_and_mailbox_scale_plan.txt.";
+      });
+
+      const mc = navigator.modelContext || document.modelContext;
+      const badge = document.getElementById("webmcpBadge");
+      if (mc && typeof mc.registerTool === "function") {
+        try {
+          mc.registerTool({
+            name: "planLocalRetainerAndMailboxScale",
+            description: "Calculate local retainer QBR effective CPA, ROI, churn risk, and <=2h/mo SLA Change Order fees alongside safe multi-mailbox cold email scale (20-30/mailbox, <=3/domain, SPF <=10, Postmaster <0.10%, and BIMI brand-domain-only rules).",
+            inputSchema: {
+              type: "object",
+              properties: {
+                retainerUsd: { type: "number" },
+                targetCpaUsd: { type: "number" },
+                callsCount: { type: "number" },
+                directionsCount: { type: "number" },
+                formLeadsCount: { type: "number" },
+                avgJobValueUsd: { type: "number" },
+                supportHoursUsed: { type: "number" },
+                reviewResponseHours: { type: "number" },
+                dailyColdVolume: { type: "number" },
+                sendsPerMailbox: { type: "number" },
+                spfLookups: { type: "number" },
+                postmasterSpamPct: { type: "number" },
+                dmarcStage: { type: "string", enum: ["missing", "none", "quarantine", "reject"] },
+                domainRole: { type: "string", enum: ["secondary_cold", "primary_brand"] },
+                planBimiVmc: { type: "boolean" }
+              },
+              required: ["retainerUsd", "dailyColdVolume"]
+            },
+            execute: async (args) => calculate(args)
+          });
+          badge.textContent = "WebMCP tool registered (planLocalRetainerAndMailboxScale).";
+        } catch (err) {
+          badge.textContent = "WebMCP preview ready.";
+        }
+      } else {
+        badge.textContent = "Client-side vanilla JS (WebMCP-ready).";
+      }
+
+      render(calculate(readPayload()));
+    })();
+  </script>
+</body>
+</html>
