@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agency Liability, EU AI Act Art. 50 &amp; Day +14 Referral Planner | Lee Sinho Studio</title>
+  <meta name="description" content="Free zero-login tool to cap AI agency contract liability (3-12 months), enforce HITL and EU AI Act Article 50 (effective 2026-08-02), generate Day +14 zero-CAC 10%-25% referral kits, compare Polar.sh vs x402 Base USDC vs Stripe ACP for Vietnam solo devs, and split 3-Track AI Search Indexing.">
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/ai-liability-eu-act-referral-planner/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Agency Liability, EU AI Act Art. 50 & Day +14 Zero-CAC Referral Planner",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/ai-liability-eu-act-referral-planner/",
+        "dateModified": "2026-12-11",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Lee Sinho Studio",
+          "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+          "sameAs": [
+            "https://payhip.com/LeeSinhoStudio",
+            "https://github.com/leesinho52-spec"
+          ],
+          "knowsAbout": [
+            "AI Agency Liability Cap 3 to 12 Months Paid Fees",
+            "LLM Hallucination and Third-Party API Outage Carve-Out",
+            "Mandatory Human-in-the-Loop HITL Workflow Gates",
+            "EU AI Act Article 50 Transparency Developer vs Deployer Split",
+            "Day +14 Micro-Case-Study and Zero-CAC 10% to 25% Referral Engine",
+            "3-Track AI Search Indexing IndexNow Google Search Console Brave Submit-URL",
+            "Polar.sh Usage Meters vs Coinbase x402 Base USDC vs Stripe ACP",
+            "WebMCP registerTool Browser Agents"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What must an AI automation agency include in contracts before EU AI Act Article 50 takes effect on August 2, 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Agencies should include four clauses: a 3 to 12 month paid-fee liability cap excluding consequential damages, an LLM hallucination and third-party API outage carve-out, a mandatory Human-in-the-Loop (HITL) approval gate for sensitive actions, and an explicit EU AI Act Article 50 split naming the agency as Developer/Integrator and the client as Deployer responsible for user-facing notices (up to EUR 15M or 3% turnover penalties)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does submitting IndexNow alone leave Google and Claude without fresh URLs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IndexNow feeds Bing, ChatGPT Search, and Copilot natively, but neither Google Search nor Brave Search (which powers Claude Web Search) consumes IndexNow. Publishers should run three tracks in parallel: IndexNow for Bing/ChatGPT, Google Search Console XML Sitemap for Google/AIO, and search.brave.com/submit-url for Brave/Claude while keeping noindex client demos excluded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can a solo developer in Vietnam monetize AI APIs and agents without a US LLC in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Combine Polar.sh Usage Meters as rail #1 for subscriptions and digital licenses (5% plus $0.50 Starter MoR paying Vietnam banks via Stripe Connect Express and handling EU/UK/AU/CA VAT/GST) with Coinbase x402 Base USDC as rail #2 for agent micro-calls (1,000 free CDP facilitator tx/month then $0.001/tx into self-custody USDC). Stripe ACP remains gated for Vietnam individuals without a US LLC."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111a2e;
+      --panel-2: #0f172a;
+      --border: #243454;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.75rem; margin-block-end: 1.25rem; padding-block-end: 0.75rem; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; color: var(--accent); text-decoration: none; font-size: 1.05rem; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.92rem; }
+    .navlinks a { color: var(--muted); text-decoration: none; }
+    .navlinks a:hover, .navlinks a:focus-visible { color: var(--text); text-decoration: underline; }
+    .ftc-box {
+      background: #142238; border: 1px solid #2b446e; border-left: 4px solid var(--warn);
+      border-radius: 10px; padding: 0.9rem 1rem; margin-block-end: 1.25rem; font-size: 0.9rem; color: #e2e8f0;
+    }
+    .ftc-box a { color: #7dd3fc; font-weight: 600; }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; margin: 0 0 0.6rem; }
+    .lead { color: var(--muted); margin: 0 0 1.4rem; max-width: 84ch; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; align-items: start; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; margin-block-end: 1.25rem; }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1.18rem; color: var(--accent-2); }
+    .card h3 { margin: 1rem 0 0.45rem; font-size: 1rem; color: #e2e8f0; }
+    fieldset { border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin: 0 0 1rem; }
+    legend { padding: 0 0.5rem; font-weight: 700; color: var(--text); font-size: 0.94rem; }
+    .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.85rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; margin-block-end: 0.85rem; }
+    label { font-weight: 600; font-size: 0.9rem; color: #e2e8f0; }
+    .hint { display: block; font-size: 0.82rem; color: #94a3b8; margin-block-end: 0.15rem; }
+    input[type="text"], input[type="number"], select, textarea {
+      font: inherit; font-size: max(1rem, 1em); min-height: 46px; padding: 0.6rem 0.75rem;
+      border-radius: 10px; border: 2px solid #475569; background: var(--panel-2); color: var(--text); width: 100%;
+    }
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.55rem; margin-block: 0.4rem 0.6rem; }
+    .check-item {
+      display: flex; align-items: center; gap: 0.5rem; background: var(--panel-2);
+      border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.7rem; font-size: 0.88rem; cursor: pointer;
+    }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, .table-wrapper:focus-visible {
+      outline: 3px solid var(--accent-2); outline-offset: 2px;
+    }
+    :is(:user-invalid, .user-invalid-fallback) { border-color: var(--danger); background: #2b141a; }
+    :is(:user-valid, .user-valid-fallback) { border-color: #10b981; }
+    .error-msg { display: none; color: #fca5a5; font-size: 0.84rem; font-weight: 600; margin-block-start: 0.2rem; }
+    :is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block-start: 0.85rem; }
+    button.btn, a.btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.62rem 1rem;
+      border-radius: 10px; font-weight: 700; font-size: 0.9rem; border: 1px solid transparent; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: #1e293b; color: var(--text); border-color: #334155; }
+    .btn-secondary:hover { border-color: var(--accent-2); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem; }
+    .kpi .k-label { font-size: 0.78rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .k-val { font-size: 1.32rem; font-weight: 800; color: var(--accent-2); margin-top: 0.2rem; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.78rem;
+      border-radius: 999px; font-weight: 800; font-size: 0.85rem; margin-block-end: 0.85rem;
+    }
+    .pill-pass { background: #064e3b; color: #a7f3d0; border: 1px solid #10b981; }
+    .pill-block { background: #450a0a; color: #fecaca; border: 1px solid #f87171; }
+    .pill-warn { background: #451a03; color: #fde68a; border: 1px solid #f59e0b; }
+    pre.output-box {
+      background: #070d1a; border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem;
+      overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: 0.84rem; color: #e2e8f0; margin: 0.5rem 0;
+    }
+    .table-wrapper {
+      overflow: auto; max-inline-size: 100%; max-block-size: min(460px, 75vh);
+      container-type: inline-size; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-2);
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.88rem; }
+    caption { text-align: left; padding: 0.75rem 0.9rem; font-weight: 700; color: var(--accent-2); background: #0f172a; border-bottom: 1px solid var(--border); }
+    thead { position: sticky; inset-block-start: 0; z-index: 2; }
+    thead th { background: #16223a; color: #7dd3fc; text-align: left; padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    tbody th, tbody td { padding: 0.7rem 0.85rem; border-bottom: 1px solid #1e2d4a; vertical-align: top; text-align: left; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #111a2e; color: #f8fafc; font-weight: 700; z-index: 1; }
+    @container (width < 640px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin-block-end: 1rem; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+      tbody th { position: sticky; inset-block-start: 0; z-index: 2; background: #16223a; border-bottom: 1px solid var(--border); }
+      td::before { font-weight: 700; color: #7dd3fc; display: inline-block; margin-inline-end: 0.4rem; }
+      .rails-table td:nth-child(2)::before { content: "Fee & Structure: "; }
+      .rails-table td:nth-child(3)::before { content: "Vietnam Solo Payout: "; }
+      .rails-table td:nth-child(4)::before { content: "Estimated Monthly Net: "; }
+      .rails-table td:nth-child(5)::before { content: "Best Role: "; }
+      .index-table td:nth-child(2)::before { content: "Uses IndexNow?: "; }
+      .index-table td:nth-child(3)::before { content: "Verified Submission Path: "; }
+    }
+    .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.85rem; margin-top: 0.75rem; }
+    .rec-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem; }
+    .rec-card strong { color: #a7f3d0; display: block; margin-bottom: 0.25rem; }
+    .rec-card p { margin: 0 0 0.65rem; font-size: 0.84rem; color: var(--muted); }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
+      width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+      border: 0 !important; white-space: nowrap !important;
+    }
+    footer { margin-top: 2rem; color: #94a3b8; font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+    footer a { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../">Lee Sinho Studio | Free Micro-Tool #15</a>
+      <nav class="navlinks" aria-label="Studio navigation">
+        <a href="../">All Tools</a>
+        <a href="../ai-deals/">AI Deals (87 Tools)</a>
+        <a href="../setup-service/">B2B MCP Setup</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../pricing.md">pricing.md</a>
+      </nav>
+    </header>
+
+    <div class="ftc-box" role="note" aria-label="Affiliate disclosure">
+      <strong>FTC 16 CFR Part 255 Disclosure:</strong> This calculator is 100% free with zero signup walls. Some contextual tool links below (such as <a href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="sponsored noopener noreferrer">Systeme.io Free Funnel</a>, ZeroBounce, NitroPack, DigitalOcean, GMass, or WPX) are affiliate or partner links; we may earn a commission at no extra cost to you. Not formal legal advice; confirm final clauses with qualified counsel.
+    </div>
+
+    <h1>AI Agency Liability, EU AI Act Art. 50 &amp; Day +14 Zero-CAC Referral Planner</h1>
+    <p class="lead">Audit your AI automation SOW against the 2026 4-clause liability shield and EU AI Act Article 50 (effective August 2, 2026), generate a zero-link Day +14 referral engine (10% Introducer / 20%-25% Co-Sell), compare Polar.sh vs Coinbase x402 Base USDC vs Stripe ACP for Vietnam solo devs, and split 3-Track AI Search Indexing cleanly.</p>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading">1. Configure Contract, Referral &amp; Agentic Rails</h2>
+        <form id="planner-form" novalidate>
+          <fieldset>
+            <legend>AI Agency Contract &amp; EU AI Act Art. 50 Shield</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="clientName">Client or Project Name</label>
+                <span id="clientName-hint" class="hint">Used inside your generated SOW addendum.</span>
+                <input type="text" id="clientName" name="clientName" required minlength="2" value="EuroTrade HVAC GmbH" aria-describedby="clientName-hint" data-error="clientName-err">
+                <div id="clientName-err" class="error-msg"><span role="img" aria-label="Error">!</span> Enter a client name (at least 2 characters).</div>
+              </div>
+              <div class="field">
+                <label for="monthlyFee">Monthly Retainer (USD)</label>
+                <span id="monthlyFee-hint" class="hint">Range: $200 to $50,000 USD.</span>
+                <input type="number" id="monthlyFee" name="monthlyFee" required min="200" max="50000" step="50" value="2500" aria-describedby="monthlyFee-hint" data-error="monthlyFee-err">
+                <div id="monthlyFee-err" class="error-msg"><span role="img" aria-label="Error">!</span> Enter a monthly fee between 200 and 50000 USD.</div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="capMonths">Liability Cap (Months of Fees)</label>
+                <span id="capMonths-hint" class="hint">Standard agency cap: 3 to 12 months.</span>
+                <input type="number" id="capMonths" name="capMonths" required min="1" max="36" step="1" value="6" aria-describedby="capMonths-hint" data-error="capMonths-err">
+                <div id="capMonths-err" class="error-msg"><span role="img" aria-label="Error">!</span> Enter a cap between 1 and 36 months.</div>
+              </div>
+              <div class="field">
+                <label for="actionType">Workflow Action Risk Level</label>
+                <span id="actionType-hint" class="hint">Sensitive actions require active HITL review.</span>
+                <select id="actionType" name="actionType" aria-describedby="actionType-hint">
+                  <option value="pricing_quote">Pricing Quote / Proposal (Sensitive)</option>
+                  <option value="mass_email">Bulk Outbound Email (Sensitive)</option>
+                  <option value="contract_signing">Contract / SOW Release (Sensitive)</option>
+                  <option value="financial_advice">Financial / Legal / Medical Guidance (Sensitive)</option>
+                  <option value="crm_sync">Internal CRM Tagging &amp; Sync (Standard)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="check-grid">
+              <label class="check-item"><input type="checkbox" id="hallucinationCarveout" checked> LLM Hallucination Carve-Out</label>
+              <label class="check-item"><input type="checkbox" id="consequentialExcluded" checked> Exclude Consequential Damages</label>
+              <label class="check-item"><input type="checkbox" id="hitlEnabled" checked> HITL Human Approval Enabled</label>
+              <label class="check-item"><input type="checkbox" id="servesEu" checked> Serves EU End-Users (Art. 50)</label>
+              <label class="check-item"><input type="checkbox" id="euRoleSplit" checked> SOW Role: Dev vs Deployer</label>
+              <label class="check-item"><input type="checkbox" id="euDisclosure" checked> Art. 50(1)/(2) Notice &amp; Metadata</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Day +14 Zero-CAC Referral &amp; Agentic Monetization</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="daysLive">Days Since Go-Live</label>
+                <span id="daysLive-hint" class="hint">Optimal trigger: Day +14 or later.</span>
+                <input type="number" id="daysLive" name="daysLive" required min="0" max="365" value="14" aria-describedby="daysLive-hint" data-error="daysLive-err">
+                <div id="daysLive-err" class="error-msg"><span role="img" aria-label="Error">!</span> Enter days between 0 and 365.</div>
+              </div>
+              <div class="field">
+                <label for="referralTier">Referral Reward Tier</label>
+                <span id="referralTier-hint" class="hint">10% Introducer vs 20%-25% Co-Sell.</span>
+                <select id="referralTier" name="referralTier" aria-describedby="referralTier-hint">
+                  <option value="INTRODUCER">Introducer Warm Intro (10%)</option>
+                  <option value="CO_SELL_PARTNER">Co-Sell Agency Partner (20%)</option>
+                  <option value="CO_SELL_EXCLUSIVE">Co-Sell Exclusive Bundle (25%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="referredUsd">Referred Project Value (USD)</label>
+                <span id="referredUsd-hint" class="hint">Example: $1,500 USD implementation.</span>
+                <input type="number" id="referredUsd" name="referredUsd" required min="100" max="100000" step="50" value="1500" aria-describedby="referredUsd-hint" data-error="referredUsd-err">
+                <div id="referredUsd-err" class="error-msg"><span role="img" aria-label="Error">!</span> Enter a project value between 100 and 100000 USD.</div>
+              </div>
+              <div class="field">
+                <label for="monthlyCalls">Monthly Agent Micro-Calls (x402)</label>
+                <span id="monthlyCalls-hint" class="hint">First 1,000 CDP tx/month are $0 fee.</span>
+                <input type="number" id="monthlyCalls" name="monthlyCalls" required min="0" max="500000" step="100" value="2500" aria-describedby="monthlyCalls-hint" data-error="monthlyCalls-err">
+                <div id="monthlyCalls-err" class="error-msg"><span role="img" aria-label="Error">!</span> Enter call volume between 0 and 500000.</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="measuredWin">Verified 14-Day Measured Result (No Invented Numbers)</label>
+              <span id="measuredWin-hint" class="hint">Concrete metric logged from client workspace.</span>
+              <input type="text" id="measuredWin" name="measuredWin" required minlength="6" value="cut lead callback time from 4h to 45s and captured 14 quote requests" aria-describedby="measuredWin-hint" data-error="measuredWin-err">
+              <div id="measuredWin-err" class="error-msg"><span role="img" aria-label="Error">!</span> Enter a brief verified result (at least 6 characters).</div>
+            </div>
+          </fieldset>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Run Audit &amp; Generate Pack</button>
+            <button type="button" id="copySowBtn" class="btn btn-secondary">Copy 4-Clause SOW Addendum</button>
+            <button type="button" id="copyShareBtn" class="btn btn-secondary">Copy 0-Link Referral Share</button>
+          </div>
+          <p id="copyFeedback" role="status" aria-live="polite" style="color:var(--accent);font-weight:700;min-height:1.4rem;margin:0.5rem 0 0;"></p>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="results-heading">
+        <h2 id="results-heading">2. Live Contract Verdict &amp; Referral Output</h2>
+        <div id="verdictPill" class="status-pill pill-pass">PASS: READY FOR HUMAN SIGN-OFF</div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-label">Max Liability Cap</div>
+            <div class="k-val" id="kpiCap">$15,000</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">EU Art. 50 Risk</div>
+            <div class="k-val" id="kpiEu">SHIELDED</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Referral Reward</div>
+            <div class="k-val" id="kpiRef">$150 (10%)</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">x402 Net USDC</div>
+            <div class="k-val" id="kpiX402">$23.50</div>
+          </div>
+        </div>
+
+        <div id="blockerList" style="margin-block-end:0.85rem;"></div>
+
+        <h3>Copy-Ready 4-Clause AI Agency SOW Addendum</h3>
+        <pre id="sowOutput" class="output-box"></pre>
+
+        <h3>Day +14 Zero-Link 1-Click Client Share Note (25%-40%+ Warm Close Rate)</h3>
+        <pre id="shareOutput" class="output-box"></pre>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="rails-heading">
+      <h2 id="rails-heading">3. Agentic Monetization Rails for Vietnam Solo Developers (2026)</h2>
+      <div tabindex="0" role="region" aria-labelledby="rails-caption" class="table-wrapper">
+        <table class="rails-table">
+          <caption id="rails-caption">Live Comparison: Polar.sh Usage Meters vs Coinbase x402 Base USDC vs Stripe ACP</caption>
+          <thead>
+            <tr>
+              <th scope="col">Payment Rail</th>
+              <th scope="col">Fee &amp; Structure</th>
+              <th scope="col">Vietnam Solo Payout</th>
+              <th scope="col">Estimated Monthly Net</th>
+              <th scope="col">Best Role</th>
+            </tr>
+          </thead>
+          <tbody id="railsTbody">
+            <tr>
+              <th scope="row">Polar.sh Usage Meters (MoR)</th>
+              <td>Starter 5% + $0.50 (+1.5% intl card); handles global VAT/GST</td>
+              <td>LIVE via Stripe Connect Express to VN Bank (no US LLC required)</td>
+              <td id="cellPolarNet">$906.30 (20 x $49 Pro)</td>
+              <td>#1 Rail for SaaS, License Keys &amp; Metered MCP Subscriptions</td>
+            </tr>
+            <tr>
+              <th scope="row">Coinbase x402 (Base USDC)</th>
+              <td>1,000 free CDP tx/mo, then $0.001/tx; Base gas under $0.01</td>
+              <td>LIVE globally via self-custody USDC wallet (~2s finality)</td>
+              <td id="cellX402Net">$23.50 net on 2,500 calls ($0.01/call)</td>
+              <td>#2 Rail for A2A/API micro-payments ($0.001-$0.10/call)</td>
+            </tr>
+            <tr>
+              <th scope="row">Stripe ACP (Agentic Commerce)</th>
+              <td>~2.9% + $0.30 card fee; merchant owns global tax compliance</td>
+              <td>GATED for Vietnam individuals without US/SG corporate entity</td>
+              <td>Defer until US LLC active</td>
+              <td>Future ChatGPT native checkout expansion</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="index-heading">
+      <h2 id="index-heading">4. 3-Track 2026 AI Search Indexing Matrix (ChatGPT + Google + Claude)</h2>
+      <div tabindex="0" role="region" aria-labelledby="index-caption" class="table-wrapper">
+        <table class="index-table">
+          <caption id="index-caption">Do Not Rely on IndexNow Alone: Separate Discovery Tracks for 3 AI Search Engines</caption>
+          <thead>
+            <tr>
+              <th scope="col">AI Search Engine</th>
+              <th scope="col">Uses IndexNow?</th>
+              <th scope="col">Verified Submission Path (Money Pages Only; Exclude noindex Demos)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Bing + ChatGPT Search + Copilot</th>
+              <td>YES (Native)</td>
+              <td>POST clean canonical money-page URLs to https://api.indexnow.org/indexnow with verified host key file.</td>
+            </tr>
+            <tr>
+              <th scope="row">Google Search + AI Overviews</th>
+              <td>NO</td>
+              <td>Submit via Google Search Console + XML Sitemap only (Google Indexing API is restricted to JobPosting and BroadcastEvent).</td>
+            </tr>
+            <tr>
+              <th scope="row">Brave Search + Claude Web Search</th>
+              <td>NO</td>
+              <td>Submit fresh canonical URLs at https://search.brave.com/submit-url (no account login required).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="stack-heading">
+      <h2 id="stack-heading">5. Contextual Next-Step Stack (Based on Your Audit Results)</h2>
+      <p class="lead" style="margin-bottom:0.6rem;">Recommended companion tools to execute your 5-day referral funnel, clean cold outreach domains, and host remote x402/MCP endpoints cleanly:</p>
+      <div class="rec-grid">
+        <div class="rec-card">
+          <strong>Systeme.io (Free Funnel + 60% Partner)</strong>
+          <p>Run a 5-day automated lead-magnet email drip from micro-tools to digital store offers for $0/month up to 2,000 contacts.</p>
+          <a class="btn btn-primary" href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="sponsored noopener noreferrer">Start Free on Systeme.io</a>
+        </div>
+        <div class="rec-card">
+          <strong>Product #18: n8n Workflows #25 &amp; #26 ($49)</strong>
+          <p>Import the verified n8n EU AI Act Art. 50 Liability Guard + Day +14 Referral &amp; 3-Track Indexing bundle with UTF-8 SHA-256 hashes.</p>
+          <a class="btn btn-secondary" href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">View Kit on Payhip</a>
+        </div>
+        <div class="rec-card">
+          <strong>ZeroBounce + GMass (Deliverability Stack)</strong>
+          <p>Validate B2B MX lists before sending and keep bounce rates under 1.5% across custom secondary domains.</p>
+          <a class="btn btn-secondary" href="../ai-deals/">Compare in AI Deals Hub</a>
+        </div>
+        <div class="rec-card">
+          <strong>DigitalOcean + NitroPack (MCP &amp; CWV)</strong>
+          <p>Self-host n8n Queue Mode and x402/A2A gateways on predictable cloud VMs while accelerating client WordPress CWV.</p>
+          <a class="btn btn-secondary" href="../setup-service/">Book B2B MCP Setup</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built by <a href="../">Lee Sinho Studio</a> (Micro-Tool #15 | WebMCP Enabled | Zero Login Required | Auto-Send: 0%). Discovery files: <a href="../llms.txt">llms.txt</a> | <a href="../pricing.md">pricing.md</a> | <a href="../.well-known/agent-card.json">A2A agent-card.json</a>.
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    const SENSITIVE_ACTIONS = new Set(["pricing_quote", "mass_email", "contract_signing", "financial_advice"]);
+
+    // Modern Web Guidance: sync aria-invalid and dynamic aria-describedby with :user-invalid + single polite live region
+    const announcer = document.createElement("div");
+    announcer.setAttribute("aria-live", "polite");
+    announcer.classList.add("visually-hidden");
+    document.body.append(announcer);
+    let announceTimer;
+    let announcedField;
+
+    const linkError = (el, shown) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+      else el.removeAttribute("aria-describedby");
+    };
+
+    const announceError = (el) => {
+      const err = document.getElementById(el.dataset.error);
+      if (!err) return;
+      const lbl = el.labels && el.labels[0] ? el.labels[0].textContent.trim() + ": " : "";
+      clearTimeout(announceTimer);
+      announcer.textContent = "";
+      announcedField = el;
+      announceTimer = setTimeout(() => { announcer.textContent = lbl + err.textContent.trim(); }, 450);
+    };
+
+    const flagged = new WeakSet();
+    const announced = new WeakSet();
+    const supportsUserInvalid = typeof CSS !== "undefined" && CSS.supports && CSS.supports("selector(:user-invalid)");
+
+    const syncAria = (el, shouldAnnounce) => {
+      if (!el || !el.matches || !el.matches("input, select, textarea")) return;
+      const invalid = supportsUserInvalid ? el.matches(":user-invalid") : !el.validity.valid;
+      if (!supportsUserInvalid) {
+        el.classList.toggle("user-invalid-fallback", invalid);
+        el.classList.toggle("user-valid-fallback", !invalid);
+      }
+      if (invalid) {
+        if (shouldAnnounce && !announced.has(el)) {
+          announceError(el);
+          announced.add(el);
+        }
+        el.setAttribute("aria-invalid", "true");
+        linkError(el, true);
+        flagged.add(el);
+      } else if (flagged.has(el) || el.getAttribute("aria-invalid") !== "true") {
+        el.setAttribute("aria-invalid", "false");
+        linkError(el, false);
+        flagged.delete(el);
+        announced.delete(el);
+        if (announcedField === el) {
+          clearTimeout(announceTimer);
+          announcer.textContent = "";
+        }
+      }
+    };
+
+    document.querySelectorAll("#planner-form input, #planner-form select, #planner-form textarea").forEach((el) => {
+      el.setAttribute("aria-invalid", "false");
+    });
+    document.addEventListener("blur", (e) => syncAria(e.target, true), true);
+    document.addEventListener("change", (e) => { syncAria(e.target, true); renderAudit(); }, true);
+    document.addEventListener("input", (e) => {
+      if (e.target.hasAttribute && e.target.hasAttribute("aria-invalid")) syncAria(e.target, false);
+      renderAudit();
+    });
+
+    function computeAudit(inp) {
+      const clientName = String(inp.clientName || "Client Co").trim();
+      const monthlyFee = Math.max(0, Number(inp.monthlyFee) || 0);
+      const capMonths = Math.max(0, Number(inp.capMonths) || 0);
+      const actionType = String(inp.actionType || "pricing_quote");
+      const hallucinationCarveout = Boolean(inp.hallucinationCarveout);
+      const consequentialExcluded = Boolean(inp.consequentialExcluded);
+      const hitlEnabled = Boolean(inp.hitlEnabled);
+      const servesEu = Boolean(inp.servesEu);
+      const euRoleSplit = Boolean(inp.euRoleSplit);
+      const euDisclosure = Boolean(inp.euDisclosure);
+      const daysLive = Math.max(0, Number(inp.daysLive) || 0);
+      const referralTier = String(inp.referralTier || "INTRODUCER");
+      const referredUsd = Math.max(0, Number(inp.referredUsd) || 0);
+      const monthlyCalls = Math.max(0, Number(inp.monthlyCalls) || 0);
+      const measuredWin = String(inp.measuredWin || "cut response time from 4h to 45s").trim();
+
+      const blockers = [];
+      const warnings = [];
+      if (capMonths < 3 || capMonths > 12) {
+        blockers.push("Liability cap (" + capMonths + "m) is outside the recommended 3 to 12 month paid-fee band.");
+      }
+      if (!hallucinationCarveout) {
+        blockers.push("Missing LLM probabilistic hallucination and third-party API outage carve-out.");
+      }
+      if (!consequentialExcluded) {
+        blockers.push("Missing exclusion of indirect, consequential, and lost-profit damages.");
+      }
+      if (SENSITIVE_ACTIONS.has(actionType) && !hitlEnabled) {
+        blockers.push("Sensitive workflow action (" + actionType + ") requires active Human-in-the-Loop approval.");
+      }
+      if (servesEu) {
+        if (!euRoleSplit) blockers.push("EU AI Act Art. 50 requires explicit Agency=Developer/Integrator vs Client=Deployer SOW split.");
+        if (!euDisclosure) blockers.push("EU AI Act Art. 50(1)/(2) effective 2026-08-02 requires user-facing AI disclosure and synthetic metadata.");
+      }
+      if (daysLive < 14) {
+        warnings.push("Wait until Day +14 after Go-Live so your 3-line Micro-Case-Study cites verified results.");
+      }
+
+      const capUsd = Math.round(monthlyFee * capMonths);
+      const pct = referralTier === "CO_SELL_EXCLUSIVE" ? 25 : (referralTier === "CO_SELL_PARTNER" ? 20 : 10);
+      const refReward = Math.round(referredUsd * (pct / 100) * 100) / 100;
+
+      const x402Gross = monthlyCalls * 0.01;
+      const x402Fee = Math.max(0, monthlyCalls - 1000) * 0.001;
+      const x402Net = Math.round((x402Gross - x402Fee) * 100) / 100;
+
+      const sowText = [
+        "AI AGENCY LIABILITY & EU AI ACT ART. 50 SOW ADDENDUM (" + clientName + ")",
+        "1. Liability Cap: Aggregate agency liability is capped at " + capMonths + " months of fees paid ($" + capUsd.toLocaleString("en-US") + " USD max). Consequential and lost-profit damages are excluded.",
+        "2. Probabilistic AI & Outage Carve-Out: LLM outputs are probabilistic and provided as-is; agency warrants deterministic integration logic only and disclaims third-party API drift or outages.",
+        "3. Mandatory HITL Gate: Sensitive actions (" + actionType + ") require Client human review before external release; disabling HITL shifts operational responsibility to Client.",
+        "4. EU AI Act Art. 50 Role Split (Effective 2026-08-02): Agency acts as Developer/Integrator delivering notice and metadata hooks; Client acts as Deployer maintaining user-facing disclosures in EU markets."
+      ].join("\n");
+
+      const shareText = [
+        "Day +" + Math.max(14, daysLive) + " Zero-Link 1-Click Share Note (" + pct + "% Referral = $" + refReward + " USD | $0 CAC):",
+        "Quick note: we brought in Lee Sinho to wire our automation workflow and in two weeks it " + measuredWin + ". He works flat-scope with clear human-approval guardrails and zero fluff. Happy to introduce you two if you want the same setup."
+      ].join("\n");
+
+      return {
+        safeToDeploy: blockers.length === 0,
+        blockers,
+        warnings,
+        capUsd,
+        servesEu,
+        pct,
+        refReward,
+        x402Net,
+        x402Fee,
+        sowText,
+        shareText,
+      };
+    }
+
+    function readFormInputs() {
+      return {
+        clientName: document.getElementById("clientName").value,
+        monthlyFee: document.getElementById("monthlyFee").value,
+        capMonths: document.getElementById("capMonths").value,
+        actionType: document.getElementById("actionType").value,
+        hallucinationCarveout: document.getElementById("hallucinationCarveout").checked,
+        consequentialExcluded: document.getElementById("consequentialExcluded").checked,
+        hitlEnabled: document.getElementById("hitlEnabled").checked,
+        servesEu: document.getElementById("servesEu").checked,
+        euRoleSplit: document.getElementById("euRoleSplit").checked,
+        euDisclosure: document.getElementById("euDisclosure").checked,
+        daysLive: document.getElementById("daysLive").value,
+        referralTier: document.getElementById("referralTier").value,
+        referredUsd: document.getElementById("referredUsd").value,
+        monthlyCalls: document.getElementById("monthlyCalls").value,
+        measuredWin: document.getElementById("measuredWin").value,
+      };
+    }
+
+    function renderAudit() {
+      const res = computeAudit(readFormInputs());
+      const pill = document.getElementById("verdictPill");
+      if (res.safeToDeploy) {
+        pill.className = "status-pill pill-pass";
+        pill.textContent = "PASS: CONTRACT SHIELDED & READY FOR HUMAN SIGN-OFF";
+      } else {
+        pill.className = "status-pill pill-block";
+        pill.textContent = "BLOCKED: " + res.blockers.length + " CONTRACT OR EU ART. 50 GAP(S)";
+      }
+      document.getElementById("kpiCap").textContent = "$" + res.capUsd.toLocaleString("en-US");
+      document.getElementById("kpiEu").textContent = res.servesEu ? (res.safeToDeploy ? "SHIELDED" : "EXPOSED") : "NON-EU";
+      document.getElementById("kpiRef").textContent = "$" + res.refReward + " (" + res.pct + "%)";
+      document.getElementById("kpiX402").textContent = "$" + res.x402Net.toFixed(2);
+      document.getElementById("cellX402Net").textContent = "$" + res.x402Net.toFixed(2) + " net (CDP fee $" + res.x402Fee.toFixed(2) + ")";
+
+      const bl = document.getElementById("blockerList");
+      bl.textContent = "";
+      res.blockers.forEach((b) => {
+        const div = document.createElement("div");
+        div.style.cssText = "background:#450a0a;border:1px solid #f87171;color:#fecaca;padding:0.55rem 0.75rem;border-radius:8px;margin-bottom:0.4rem;font-size:0.86rem;";
+        div.textContent = "BLOCKER: " + b;
+        bl.append(div);
+      });
+      res.warnings.forEach((w) => {
+        const div = document.createElement("div");
+        div.style.cssText = "background:#451a03;border:1px solid #f59e0b;color:#fde68a;padding:0.55rem 0.75rem;border-radius:8px;margin-bottom:0.4rem;font-size:0.86rem;";
+        div.textContent = "TIMING NOTE: " + w;
+        bl.append(div);
+      });
+
+      document.getElementById("sowOutput").textContent = res.sowText;
+      document.getElementById("shareOutput").textContent = res.shareText;
+      return res;
+    }
+
+    document.getElementById("planner-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      if (!form.checkValidity()) {
+        const firstInvalid = form.querySelector(":invalid");
+        form.querySelectorAll("input, select, textarea").forEach((el) => syncAria(el, false));
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+      renderAudit();
+      document.getElementById("copyFeedback").textContent = "Audit updated cleanly with zero external network calls.";
+    });
+
+    function copyText(text, label) {
+      const fb = document.getElementById("copyFeedback");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => { fb.textContent = "Copied " + label + " to clipboard."; });
+      } else {
+        fb.textContent = label + " ready to copy above.";
+      }
+    }
+
+    document.getElementById("copySowBtn").addEventListener("click", () => {
+      copyText(document.getElementById("sowOutput").textContent, "4-Clause SOW Addendum");
+    });
+    document.getElementById("copyShareBtn").addEventListener("click", () => {
+      copyText(document.getElementById("shareOutput").textContent, "Day +14 Zero-Link Referral Note");
+    });
+
+    // Progressive WebMCP (Chrome 149+ navigator.modelContext || document.modelContext)
+    const modelCtx = (typeof navigator !== "undefined" && navigator.modelContext) || (typeof document !== "undefined" && document.modelContext);
+    if (modelCtx && typeof modelCtx.registerTool === "function") {
+      try {
+        modelCtx.registerTool({
+          name: "auditEuAiActLiabilityAndReferral",
+          description: "Audits AI agency SOW liability cap (3-12m), HITL gate, EU AI Act Art. 50 Developer/Deployer split, Day +14 zero-CAC 10%-25% referral payout, and Vietnam x402 Base USDC net economics.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              clientName: { type: "string" },
+              monthlyFee: { type: "number" },
+              capMonths: { type: "number" },
+              actionType: { type: "string" },
+              hallucinationCarveout: { type: "boolean" },
+              consequentialExcluded: { type: "boolean" },
+              hitlEnabled: { type: "boolean" },
+              servesEu: { type: "boolean" },
+              euRoleSplit: { type: "boolean" },
+              euDisclosure: { type: "boolean" },
+              daysLive: { type: "number" },
+              referralTier: { type: "string" },
+              referredUsd: { type: "number" },
+              monthlyCalls: { type: "number" }
+            }
+          },
+          execute: async (args) => computeAudit(Object.assign(readFormInputs(), args || {}))
+        });
+      } catch (err) {
+        void err;
+      }
+    }
+
+    renderAudit();
+  })();
+  </script>
+</body>
+</html>
