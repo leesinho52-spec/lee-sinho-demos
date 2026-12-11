@@ -1,0 +1,119 @@
+{
+  "wave": 23,
+  "generated_at_utc": "2026-12-10T23:50:20Z",
+  "total_demos": 10,
+  "robots": "noindex, nofollow",
+  "auto_send_percent": 0,
+  "demos": [
+    {
+      "id": "194",
+      "name": "Sears Heating and Cooling",
+      "market": "US",
+      "city": "Columbus, OH",
+      "filename": "194_sears_heating_and_cooling_columbus_oh.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave23/194_sears_heating_and_cooling_columbus_oh.html",
+      "noindex": true,
+      "to_email": "paul@searsheatingcooling.com",
+      "mx_count": 5
+    },
+    {
+      "id": "195",
+      "name": "Legacy Heating and Cooling",
+      "market": "US",
+      "city": "Columbus, OH",
+      "filename": "195_legacy_heating_and_cooling_columbus_oh.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave23/195_legacy_heating_and_cooling_columbus_oh.html",
+      "noindex": true,
+      "to_email": "info@legacyohio.com",
+      "mx_count": 1
+    },
+    {
+      "id": "196",
+      "name": "R & T Yoder HVAC, Inc - Columbus",
+      "market": "US",
+      "city": "Columbus, OH",
+      "filename": "196_r_t_yoder_hvac_inc_columbus_columbus_oh.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave23/196_r_t_yoder_hvac_inc_columbus_columbus_oh.html",
+      "noindex": true,
+      "to_email": "office@rtyoder.com",
+      "mx_count": 1
+    },
+    {
+      "id": "197",
+      "name": "EcoSwitch Electrical Ltd",
+      "market": "UK",
+      "city": "Sheffield",
+      "filename": "197_ecoswitch_electrical_ltd_sheffield.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave23/197_ecoswitch_electrical_ltd_sheffield.html",
+      "noindex": true,
+      "to_email": "hello@ecoswitch-electrical.co.uk",
+      "mx_count": 1
+    },
+    {
+      "id": "198",
+      "name": "Complete Home Energy Solutions Ltd (Liverpool Heating)",
+      "market": "UK",
+      "city": "Liverpool",
+      "filename": "198_complete_home_energy_solutions_ltd_liverpo_liverpool.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave23/198_complete_home_energy_solutions_ltd_liverpo_liverpool.html",
+      "noindex": true,
+      "to_email": "info@liverpoolheating.co.uk",
+      "mx_count": 5
+    },
+    {
+      "id": "199",
+      "name": "LJW Heating and Plumbing Services Ltd",
+      "market": "UK",
+      "city": "Liverpool",
+      "filename": "199_ljw_heating_and_plumbing_services_ltd_liverpool.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave23/199_ljw_heating_and_plumbing_services_ltd_liverpool.html",
+      "noindex": true,
+      "to_email": "info@ljwheating.co.uk",
+      "mx_count": 1
+    },
+    {
+      "id": "200",
+      "name": "True Connection Electrical",
+      "market": "AU",
+      "city": "Ngunnawal, ACT",
+      "filename": "200_true_connection_electrical_ngunnawal_act.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave23/200_true_connection_electrical_ngunnawal_act.html",
+      "noindex": true,
+      "to_email": "admin@trueconnectionelectrical.com.au",
+      "mx_count": 5
+    },
+    {
+      "id": "201",
+      "name": "Transform Electrical Services Canberra",
+      "market": "AU",
+      "city": "Chisholm, ACT",
+      "filename": "201_transform_electrical_services_canberra_chisholm_act.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave23/201_transform_electrical_services_canberra_chisholm_act.html",
+      "noindex": true,
+      "to_email": "info@transformelectricalservices.com",
+      "mx_count": 2
+    },
+    {
+      "id": "202",
+      "name": "Saving Plumbing Scarborough ON",
+      "market": "CA",
+      "city": "Scarborough, ON",
+      "filename": "202_saving_plumbing_scarborough_on_scarborough_on.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave23/202_saving_plumbing_scarborough_on_scarborough_on.html",
+      "noindex": true,
+      "to_email": "info@savingplumbing.ca",
+      "mx_count": 1
+    },
+    {
+      "id": "203",
+      "name": "Toronto Plumbing and Sewer",
+      "market": "CA",
+      "city": "Scarborough, ON",
+      "filename": "203_toronto_plumbing_and_sewer_scarborough_on.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave23/203_toronto_plumbing_and_sewer_scarborough_on.html",
+      "noindex": true,
+      "to_email": "info@torontoplumbingandsewer.ca",
+      "mx_count": 3
+    }
+  ]
+}
