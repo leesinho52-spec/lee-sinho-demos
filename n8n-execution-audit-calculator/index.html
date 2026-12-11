@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paid Discovery Audit &amp; n8n Cloud vs Self-Hosted Execution Calculator | Lee Sinho Studio</title>
+  <meta name="description" content="Free zero-login calculator to model n8n recursive AI agent execution burn, compare n8n Cloud vs Self-Hosted VPS costs, and price Paid Discovery Audits ($750 to $3,000) with 14-day build credit and Scope-Guard terms.">
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/n8n-execution-audit-calculator/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Paid Discovery Audit and n8n Cloud vs Self-Hosted Execution Math Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web Browser", "url": "https://leesinho52-spec.github.io/lee-sinho-demos/n8n-execution-audit-calculator/", "dateModified": "2026-12-11", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Lee Sinho", "url": "https://leesinho52-spec.github.io/lee-sinho-demos/", "sameAs": ["https://github.com/leesinho52-spec", "https://payhip.com/LeeSinhoStudio"], "knowsAbout": ["n8n Self-Hosted Queue Mode", "Paid Discovery Audit Pricing", "AI Automation Agency Retainers", "BYOK Pass-Through Billing", "WebMCP Browser Tool Registration", "Docker Compose VPS Sizing"]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do recursive AI agents exhaust n8n Cloud execution quotas so quickly?", "acceptedAnswer": {"@type": "Answer", "text": "n8n Cloud Starter includes roughly 2,500 executions per month and Pro includes 10,000 executions per month. When AI agents trigger sub-workflows, tool-call retries, or polling webhooks across multiple clients, effective executions multiply rapidly. Deploying n8n Self-Hosted on a client-owned VPS eliminates per-execution overage risk and caps retry loops."}}, {"@type": "Question", "name": "How should an AI automation agency price a Paid Discovery Audit?", "acceptedAnswer": {"@type": "Answer", "text": "Agencies in 2026 typically charge a fixed $750 to $3,000 Paid Discovery and Architecture Audit instead of writing free blueprints. Crediting 100 percent of the audit fee toward the full $3,000 to $15,000 build if the client signs within 14 days filters out tire-kickers while making the audit a low-friction yes for serious buyers."}}, {"@type": "Question", "name": "When should you move n8n from a single VPS container to Redis Queue Mode?", "acceptedAnswer": {"@type": "Answer", "text": "A single 2 vCPU / 4 GB RAM VPS handles most solo and SMB workloads cleanly up to roughly 25,000 to 40,000 executions per month. Above 40,000 executions per month or whenever bursty webhooks and AI agent sub-workflows run concurrently, move to Postgres plus Redis Queue Mode with dedicated worker containers on a 4 vCPU / 8 GB RAM host."}}]}]}</script>
+  <style>
+    :root {
+      --bg: #0a101d;
+      --card: #121c2f;
+      --surface: #192742;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #34d399;
+      --accent-2: #38bdf8;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --border: #2a3c5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 60px; }
+    .disclosure {
+      background: #0f2933;
+      border: 1px solid #10b981;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      color: #d1fae5;
+    }
+    .disclosure a { color: #6ee7b7; font-weight: 600; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; font-size: 0.9rem; }
+    .topnav a { color: var(--accent-2); text-decoration: none; }
+    .topnav a:hover { text-decoration: underline; }
+    h1 { font-size: clamp(1.65rem, 3vw, 2.35rem); margin: 0 0 8px; line-height: 1.2; }
+    .lead { color: var(--muted); max-width: 82ch; margin: 0 0 18px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .preset-btn {
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-block-end: 12px; }
+    label { font-weight: 600; font-size: 0.9rem; }
+    .hint { font-size: 0.8rem; color: var(--muted); }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 0 0 14px;
+    }
+    legend { padding: 0 6px; font-weight: 700; font-size: 0.88rem; color: var(--accent); }
+    input[type="number"], input[type="text"], select {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0d1627;
+      color: var(--text);
+      width: 100%;
+    }
+    :is(input, select):focus-visible, button:focus-visible, .table-wrapper:focus-visible {
+      outline: 3px solid var(--accent-2);
+      outline-offset: 2px;
+    }
+    :is(input, select):is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--err);
+      background: #2b1318;
+    }
+    :is(input, select):is(:user-valid, .user-valid-fallback) {
+      border-color: var(--accent);
+    }
+    .error-msg { display: none; color: #fca5a5; font-size: 0.82rem; }
+    :is(input, select):is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .btn {
+      font: inherit;
+      font-weight: 700;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .verdict-card { border-left: 5px solid var(--accent); }
+    .verdict-card.warn { border-left-color: var(--warn); }
+    .verdict-card.alert { border-left-color: var(--err); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+    .kpi { background: var(--surface); border-radius: 10px; padding: 12px; border: 1px solid var(--border); }
+    .kpi b { display: block; font-size: 1.25rem; color: #ffffff; }
+    .kpi span { font-size: 0.78rem; color: var(--muted); }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #064e3b;
+      color: #a7f3d0;
+      margin-bottom: 8px;
+    }
+    .pill.warn { background: #78350f; color: #fde68a; }
+    .pill.alert { background: #7f1d1d; color: #fecaca; }
+    .spec-box {
+      background: #0b1322;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      color: #cbd5e1;
+      max-height: 220px;
+      overflow: auto;
+      margin-top: 12px;
+    }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      margin-top: 24px;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
+    caption { text-align: left; font-weight: 700; padding: 12px 14px; color: var(--accent); }
+    thead { position: sticky; inset-block-start: 0; background: #0d1627; z-index: 1; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    tbody th { position: sticky; inset-inline-start: 0; background: var(--card); font-weight: 700; }
+    @container (width < 640px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { border-bottom: 2px solid var(--border); padding: 8px 12px; }
+      tbody th { position: sticky; inset-block-start: 0; z-index: 2; background: #162238; padding: 6px 8px; border-radius: 6px; margin-bottom: 6px; }
+      td { border: 0; padding: 4px 0; }
+      table {
+        --c2: "Monthly Executions";
+        --c3: "Typical Cost / Mo";
+        --c4: "Agent Retry Risk";
+        --c5: "Best Agency Fit";
+      }
+      td:nth-child(2)::before { content: var(--c2) ": "; font-weight: 700; color: var(--accent-2); }
+      td:nth-child(3)::before { content: var(--c3) ": "; font-weight: 700; color: var(--accent-2); }
+      td:nth-child(4)::before { content: var(--c4) ": "; font-weight: 700; color: var(--accent-2); }
+      td:nth-child(5)::before { content: var(--c5) ": "; font-weight: 700; color: var(--accent-2); }
+    }
+    .cta-box {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #0f2537, #102a27);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .cta-box a { color: #6ee7b7; font-weight: 700; }
+    .meta-bar { margin-top: 16px; font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="disclosure" role="note">
+      <strong>FTC Disclosure:</strong> This calculator is 100% free and runs locally in your browser with zero account required. Some partner links below (such as <a href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" rel="sponsored noopener noreferrer" target="_blank">Systeme.io</a>) are affiliate links and may earn Lee Sinho Studio a commission at no extra cost to you.
+    </div>
+
+    <nav class="topnav" aria-label="Studio navigation">
+      <a href="../index.html">Studio Hub</a>
+      <a href="../ai-deals/index.html">AI Deals Hub</a>
+      <a href="../ai-roi-calculator/index.html">AI ROI Calc</a>
+      <a href="../mcp-n8n-blueprint-estimator/index.html">MCP Blueprint Calc</a>
+      <a href="../proposal-fee-calculator/index.html">Fee &amp; SOW Calc</a>
+      <a href="../cold-email-compliance-checker/index.html">Cold Email Legal QA</a>
+      <a href="../setup-service/index.html">B2B n8n + MCP Setup</a>
+    </nav>
+
+    <header>
+      <h1>Paid Discovery Audit &amp; n8n Execution Math Calculator</h1>
+      <p class="lead">Model how recursive AI agent loops burn through n8n Cloud Starter (2,500 runs) and Pro (10,000 runs), calculate client-owned Self-Hosted VPS savings, and generate a Scope-Guard Paid Discovery Audit ($750 to $3,000 credited 100% toward build within 14 days).</p>
+    </header>
+
+    <div class="preset-row" role="group" aria-label="Agency workload presets">
+      <button type="button" class="preset-btn" data-preset="local_mctb">Preset: Local Service CRM + MCTB</button>
+      <button type="button" class="preset-btn" data-preset="recursive_agent">Preset: Recursive AI Research Agent</button>
+      <button type="button" class="preset-btn" data-preset="voice_hub">Preset: AI Voice + Booking Hub</button>
+      <button type="button" class="preset-btn" data-preset="enterprise_stack">Preset: Enterprise 10-Workflow Stack</button>
+    </div>
+
+    <main class="grid">
+      <section class="card" aria-labelledby="inputsHeading">
+        <h2 id="inputsHeading" style="margin-top:0;font-size:1.15rem;">1. Workload &amp; Agency Audit Inputs</h2>
+        <form id="auditForm" novalidate>
+          <fieldset>
+            <legend>n8n Execution &amp; Agent Loop Profile</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="workflows">Active Workflows</label>
+                <span id="workflows-hint" class="hint">1 to 50 production workflows</span>
+                <input type="number" id="workflows" name="workflows" min="1" max="50" step="1" value="4" required aria-describedby="workflows-hint" data-error="workflows-err">
+                <div id="workflows-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter between 1 and 50 workflows.</div>
+              </div>
+              <div class="field">
+                <label for="triggersPerDay">Triggers / Day (per workflow)</label>
+                <span id="triggers-hint" class="hint">Webhooks, schedules, or inbox events</span>
+                <input type="number" id="triggersPerDay" name="triggersPerDay" min="1" max="5000" step="1" value="65" required aria-describedby="triggers-hint" data-error="triggers-err">
+                <div id="triggers-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter 1 to 5,000 triggers per day.</div>
+              </div>
+              <div class="field">
+                <label for="retryMultiplier">Sub-Workflow / Agent Loop Multiplier</label>
+                <span id="retry-hint" class="hint">1x linear, 3x to 8x for recursive AI agents</span>
+                <input type="number" id="retryMultiplier" name="retryMultiplier" min="1" max="20" step="0.5" value="3.5" required aria-describedby="retry-hint" data-error="retry-err">
+                <div id="retry-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter a multiplier between 1 and 20.</div>
+              </div>
+              <div class="field">
+                <label for="avgNodes">Avg Nodes per Execution</label>
+                <span id="nodes-hint" class="hint">Used for memory and Queue Mode sizing</span>
+                <input type="number" id="avgNodes" name="avgNodes" min="3" max="150" step="1" value="18" required aria-describedby="nodes-hint" data-error="nodes-err">
+                <div id="nodes-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter 3 to 150 nodes.</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Client Economics &amp; Paid Discovery Tier</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="hoursSaved">Team Hours Saved / Month</label>
+                <span id="hours-hint" class="hint">Manual admin/ops hours eliminated</span>
+                <input type="number" id="hoursSaved" name="hoursSaved" min="5" max="1000" step="1" value="85" required aria-describedby="hours-hint" data-error="hours-err">
+                <div id="hours-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter 5 to 1,000 hours per month.</div>
+              </div>
+              <div class="field">
+                <label for="hourlyRate">Blended Team Hourly Rate (USD)</label>
+                <span id="rate-hint" class="hint">Typical US/UK/AU SMB ops: $35 to $95/hr</span>
+                <input type="number" id="hourlyRate" name="hourlyRate" min="15" max="300" step="1" value="55" required aria-describedby="rate-hint" data-error="rate-err">
+                <div id="rate-err" class="error-msg"><span role="img" aria-label="Error">Error:</span> Enter an hourly rate from $15 to $300.</div>
+              </div>
+              <div class="field">
+                <label for="clientTier">Scope Complexity Tier</label>
+                <select id="clientTier" name="clientTier" required>
+                  <option value="focused">SMB Focused Build ($3K to $6K)</option>
+                  <option value="growth" selected>Growth Multi-System + AI Agents ($6K to $10K)</option>
+                  <option value="enterprise">Production Voice / Multi-Department ($10K to $15K)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="currency">Display Currency</label>
+                <select id="currency" name="currency" required>
+                  <option value="USD" selected>USD ($)</option>
+                  <option value="EUR">EUR (EUR)</option>
+                  <option value="GBP">GBP (GBP)</option>
+                  <option value="AUD">AUD (A$)</option>
+                  <option value="CAD">CAD (C$)</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Calculate Execution &amp; Audit SOW</button>
+            <button type="button" id="copySowBtn" class="btn btn-secondary">Copy Paid Discovery SOW</button>
+            <button type="button" id="downloadBtn" class="btn btn-secondary">Download .TXT Spec</button>
+          </div>
+          <p id="statusNotice" class="hint" style="margin-top:8px;" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="resultCard" class="card verdict-card" aria-labelledby="verdictTitle">
+        <span id="riskPill" class="pill">SELF-HOST RECOMMENDED</span>
+        <h2 id="verdictTitle" style="margin:0 0 6px;font-size:1.25rem;">Execution &amp; Audit Summary</h2>
+        <p id="verdictCopy" class="hint" style="margin:0 0 12px;"></p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <b id="kpiExecs">0</b>
+            <span>Effective Executions / Month</span>
+          </div>
+          <div class="kpi">
+            <b id="kpiHostSavings">$0/yr</b>
+            <span>Est. Annual Cloud vs VPS Savings</span>
+          </div>
+          <div class="kpi">
+            <b id="kpiAuditFee">$1,500</b>
+            <span>Paid Discovery Audit (100% 14d Credit)</span>
+          </div>
+          <div class="kpi">
+            <b id="kpiRetainer">$900/mo</b>
+            <span>Recommended Monthly Retainer (BYOK)</span>
+          </div>
+        </div>
+
+        <ul id="findingsList" style="padding-left:18px;margin:10px 0;font-size:0.9rem;"></ul>
+
+        <label for="sowPreview" style="display:block;margin-top:12px;">Auto-Generated Paid Discovery SOW &amp; VPS Spec</label>
+        <pre id="sowPreview" class="spec-box" tabindex="0"></pre>
+      </section>
+    </main>
+
+    <div tabindex="0" role="region" aria-labelledby="compareCaption" class="table-wrapper">
+      <table>
+        <caption id="compareCaption">2026 n8n Hosting Benchmark: Cloud Quotas vs Client-Owned Self-Hosted VPS</caption>
+        <thead>
+          <tr>
+            <th scope="col">Hosting Mode</th>
+            <th scope="col">Monthly Executions</th>
+            <th scope="col">Typical Cost / Mo</th>
+            <th scope="col">Agent Retry Risk</th>
+            <th scope="col">Best Agency Fit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">n8n Cloud Starter</th>
+            <td>2,500 executions</td>
+            <td>~$26 / mo (EUR 24)</td>
+            <td>High: 1 noisy loop burns cap in days</td>
+            <td>Simple linear webhook prototypes only</td>
+          </tr>
+          <tr>
+            <th scope="row">n8n Cloud Pro</th>
+            <td>10,000 executions</td>
+            <td>~$65 to $155 / mo</td>
+            <td>Medium: sub-workflows count fast</td>
+            <td>Low-volume SMB teams wanting zero DevOps</td>
+          </tr>
+          <tr>
+            <th scope="row">Self-Hosted Single VPS (2 vCPU / 4 GB)</th>
+            <td>Unlimited (25K to 40K smooth)</td>
+            <td>$6 to $12 / mo (client VPS)</td>
+            <td>Low: cap retries &lt;= 2 in workflow</td>
+            <td>Most SMB local service + CRM automation</td>
+          </tr>
+          <tr>
+            <th scope="row">Self-Hosted Queue Mode (Postgres + Redis)</th>
+            <td>Unlimited (100K+ concurrent)</td>
+            <td>$18 to $35 / mo (client VPS)</td>
+            <td>Controlled: isolated worker pool</td>
+            <td>Recursive AI agents, voice webhooks, multi-dept</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="cta-box">
+      <h2 style="margin:0 0 8px;font-size:1.15rem;">Want the Ready-to-Import n8n Workflows + Paid Discovery SOW Kit?</h2>
+      <p style="margin:0 0 10px;color:#cbd5e1;">Grab <strong>Product #13 (Paid Discovery Audit &amp; n8n Self-Hosted Guard Kit)</strong> with 2 Creator Hub workflows, Docker Compose Queue Mode checklist, and 4-Clause Scope-Guard templates on <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Lee Sinho Studio Payhip</a>, or build your agency capture funnel free with <a href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" rel="sponsored noopener noreferrer" target="_blank">Systeme.io</a>.</p>
+    </aside>
+
+    <footer class="meta-bar">
+      <span>Built by Lee Sinho Studio (Zero-Gate Client-Side Tool, 0% Auto-Send)</span>
+      <span id="webmcpBadge">Checking WebMCP support...</span>
+    </footer>
+  </div>
+
+  <div id="srAnnouncer" class="visually-hidden" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const FX = {
+        USD: { rate: 1.0, sym: "$" },
+        EUR: { rate: 0.92, sym: "EUR " },
+        GBP: { rate: 0.79, sym: "GBP " },
+        AUD: { rate: 1.54, sym: "A$" },
+        CAD: { rate: 1.39, sym: "C$" }
+      };
+
+      const TIERS = {
+        focused: { auditUsd: 750, buildLow: 3000, buildHigh: 6000, retainerPct: 0.15, label: "Focused Paid Discovery" },
+        growth: { auditUsd: 1500, buildLow: 6000, buildHigh: 10000, retainerPct: 0.15, label: "Multi-System Architecture Audit" },
+        enterprise: { auditUsd: 3000, buildLow: 10000, buildHigh: 15000, retainerPct: 0.18, label: "Enterprise Production Audit" }
+      };
+
+      const PRESETS = {
+        local_mctb: { workflows: 3, triggersPerDay: 25, retryMultiplier: 1.5, avgNodes: 12, hoursSaved: 45, hourlyRate: 45, clientTier: "focused" },
+        recursive_agent: { workflows: 5, triggersPerDay: 90, retryMultiplier: 5.5, avgNodes: 24, hoursSaved: 120, hourlyRate: 65, clientTier: "growth" },
+        voice_hub: { workflows: 6, triggersPerDay: 140, retryMultiplier: 3.0, avgNodes: 20, hoursSaved: 150, hourlyRate: 55, clientTier: "enterprise" },
+        enterprise_stack: { workflows: 12, triggersPerDay: 220, retryMultiplier: 4.0, avgNodes: 30, hoursSaved: 260, hourlyRate: 75, clientTier: "enterprise" }
+      };
+
+      function fmt(usdAmount, currencyCode) {
+        const fx = FX[currencyCode] || FX.USD;
+        const val = Math.round(usdAmount * fx.rate);
+        return fx.sym + val.toLocaleString("en-US");
+      }
+
+      function calculate(input) {
+        const workflows = Math.max(1, Number(input.workflows) || 1);
+        const triggersPerDay = Math.max(1, Number(input.triggersPerDay) || 1);
+        const retryMultiplier = Math.max(1, Number(input.retryMultiplier) || 1);
+        const avgNodes = Math.max(3, Number(input.avgNodes) || 10);
+        const hoursSaved = Math.max(5, Number(input.hoursSaved) || 20);
+        const hourlyRate = Math.max(15, Number(input.hourlyRate) || 40);
+        const tierKey = TIERS[input.clientTier] ? input.clientTier : "growth";
+        const currency = FX[input.currency] ? input.currency : "USD";
+        const tier = TIERS[tierKey];
+
+        const baseMonthlyExecs = Math.round(workflows * triggersPerDay * 30);
+        const effectiveExecs = Math.round(baseMonthlyExecs * retryMultiplier);
+        const monthlyLaborValueUsd = Math.round(hoursSaved * hourlyRate);
+
+        let cloudPlan = "n8n Cloud Starter";
+        let cloudMonthlyUsd = 26;
+        if (effectiveExecs > 40000) {
+          cloudPlan = "n8n Cloud Business / Custom";
+          cloudMonthlyUsd = 320 + Math.ceil((effectiveExecs - 40000) / 20000) * 90;
+        } else if (effectiveExecs > 10000) {
+          cloudPlan = "n8n Cloud Pro (Higher Tier)";
+          cloudMonthlyUsd = 155;
+        } else if (effectiveExecs > 2500) {
+          cloudPlan = "n8n Cloud Pro (10K)";
+          cloudMonthlyUsd = 65;
+        }
+
+        let vpsSpec = "Single VPS (2 vCPU / 4 GB RAM + Postgres)";
+        let vpsMonthlyUsd = 8;
+        let riskLevel = "ok";
+        let verdict = "SELF-HOST SINGLE VPS RECOMMENDED";
+
+        if (effectiveExecs > 35000 || (retryMultiplier >= 4 && effectiveExecs > 12000)) {
+          vpsSpec = "Queue Mode VPS (4 vCPU / 8 GB RAM + Postgres + Redis + 2 Workers)";
+          vpsMonthlyUsd = 24;
+          riskLevel = "alert";
+          verdict = "QUEUE MODE SELF-HOST REQUIRED (CLOUD QUOTA TRAP)";
+        } else if (effectiveExecs > 2500) {
+          riskLevel = "warn";
+          verdict = "SELF-HOST VPS BEATS CLOUD QUOTA";
+        } else {
+          verdict = "LOW VOLUME: CLOUD STARTER OR $8 VPS BOTH VIABLE";
+        }
+
+        const annualSavingsUsd = Math.max(0, (cloudMonthlyUsd - vpsMonthlyUsd) * 12);
+        const buildMidUsd = Math.round((tier.buildLow + tier.buildHigh) / 2);
+        const retainerByBuild = Math.round(buildMidUsd * tier.retainerPct);
+        const retainerByDev = Math.round(monthlyLaborValueUsd * 0.10);
+        const recommendedRetainerUsd = Math.max(500, Math.min(4500, Math.round((retainerByBuild + retainerByDev) / 2 / 50) * 50));
+
+        const findings = [
+          "Base triggers: " + baseMonthlyExecs.toLocaleString("en-US") + "/mo -> Effective executions with " + retryMultiplier + "x loop/sub-workflow factor: " + effectiveExecs.toLocaleString("en-US") + "/mo.",
+          "Equivalent managed tier: " + cloudPlan + " (~" + fmt(cloudMonthlyUsd, currency) + "/mo) vs client-owned " + vpsSpec + " (~" + fmt(vpsMonthlyUsd, currency) + "/mo).",
+          "Direct Economic Value (DEV): " + hoursSaved + " hrs/mo x $" + hourlyRate + "/hr = " + fmt(monthlyLaborValueUsd, currency) + "/mo labor recovered.",
+          "Guardrail: Cap AI agent retries at <= 2 loops per run and bill LLM/Twilio/VPS on client-owned accounts (100% BYOK Pass-Through)."
+        ];
+
+        const sowText = [
+          "PAID DISCOVERY & ARCHITECTURE AUDIT SOW (SCOPE-GUARD STANDARD)",
+          "Tier: " + tier.label + " | Fixed Audit Fee: " + fmt(tier.auditUsd, currency) + " (100% credited toward Build if signed within 14 days)",
+          "Target Build Anchor: " + fmt(tier.buildLow, currency) + " to " + fmt(tier.buildHigh, currency) + " | Optional Retainer: " + fmt(recommendedRetainerUsd, currency) + "/mo",
+          "Workload Sizing: " + workflows + " workflows | " + effectiveExecs.toLocaleString("en-US") + " est. executions/mo (" + avgNodes + " avg nodes)",
+          "Hosting Architecture: " + vpsSpec + " (Est. " + fmt(annualSavingsUsd, currency) + "/yr saved vs " + cloudPlan + ")",
+          "Commercial Terms: 50% deposit via Contra (0% freelancer fee) or Payoneer/Invoice, 2 revision rounds included, written Change Order for extra scope, 25% kill fee if paused mid-build, 100% BYOK Pass-Through for LLM/VPS/Telecom APIs."
+        ].join("\n");
+
+        return {
+          currency,
+          effectiveExecs,
+          cloudPlan,
+          cloudMonthlyUsd,
+          vpsSpec,
+          vpsMonthlyUsd,
+          annualSavingsUsd,
+          auditUsd: tier.auditUsd,
+          buildLow: tier.buildLow,
+          buildHigh: tier.buildHigh,
+          recommendedRetainerUsd,
+          riskLevel,
+          verdict,
+          findings,
+          sowText
+        };
+      }
+
+      const form = document.getElementById("auditForm");
+      const resultCard = document.getElementById("resultCard");
+      const riskPill = document.getElementById("riskPill");
+      const verdictTitle = document.getElementById("verdictTitle");
+      const verdictCopy = document.getElementById("verdictCopy");
+      const kpiExecs = document.getElementById("kpiExecs");
+      const kpiHostSavings = document.getElementById("kpiHostSavings");
+      const kpiAuditFee = document.getElementById("kpiAuditFee");
+      const kpiRetainer = document.getElementById("kpiRetainer");
+      const findingsList = document.getElementById("findingsList");
+      const sowPreview = document.getElementById("sowPreview");
+      const statusNotice = document.getElementById("statusNotice");
+      const announcer = document.getElementById("srAnnouncer");
+
+      let announceTimer;
+      const supportsUserInvalid = typeof CSS !== "undefined" && CSS.supports && CSS.supports("selector(:user-invalid)");
+      const dirtyFields = new WeakSet();
+
+      function linkError(el, shown) {
+        const eid = el.dataset.error;
+        if (!eid) return;
+        const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter((x) => x && x !== eid);
+        if (shown) ids.push(eid);
+        if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+        else el.removeAttribute("aria-describedby");
+      }
+
+      function syncAria(el, announce) {
+        if (!el || !el.matches || !el.matches("input, select")) return;
+        const invalid = supportsUserInvalid ? el.matches(":user-invalid") : (dirtyFields.has(el) && !el.validity.valid);
+        if (!supportsUserInvalid && dirtyFields.has(el)) {
+          el.classList.toggle("user-invalid-fallback", !el.validity.valid);
+          el.classList.toggle("user-valid-fallback", el.validity.valid);
+        }
+        el.setAttribute("aria-invalid", invalid ? "true" : "false");
+        linkError(el, invalid);
+        if (invalid && announce && el.dataset.error) {
+          const errNode = document.getElementById(el.dataset.error);
+          if (errNode) {
+            clearTimeout(announceTimer);
+            announcer.textContent = "";
+            announceTimer = setTimeout(() => { announcer.textContent = errNode.textContent.trim(); }, 500);
+          }
+        }
+      }
+
+      form.querySelectorAll("input, select").forEach((el) => el.setAttribute("aria-invalid", "false"));
+      form.addEventListener("blur", (e) => { dirtyFields.add(e.target); syncAria(e.target, true); }, true);
+      form.addEventListener("input", (e) => {
+        if (e.target.hasAttribute("aria-invalid")) syncAria(e.target, false);
+        if (form.checkValidity()) render(calculate(readPayload()));
+      });
+      form.addEventListener("change", (e) => {
+        dirtyFields.add(e.target);
+        syncAria(e.target, true);
+        if (form.checkValidity()) render(calculate(readPayload()));
+      }, true);
+      form.addEventListener("invalid", (e) => { dirtyFields.add(e.target); syncAria(e.target, false); }, true);
+
+      function readPayload() {
+        const fd = new FormData(form);
+        return {
+          workflows: Number(fd.get("workflows")),
+          triggersPerDay: Number(fd.get("triggersPerDay")),
+          retryMultiplier: Number(fd.get("retryMultiplier")),
+          avgNodes: Number(fd.get("avgNodes")),
+          hoursSaved: Number(fd.get("hoursSaved")),
+          hourlyRate: Number(fd.get("hourlyRate")),
+          clientTier: String(fd.get("clientTier")),
+          currency: String(fd.get("currency"))
+        };
+      }
+
+      let latest = null;
+      function render(res) {
+        latest = res;
+        resultCard.classList.remove("warn", "alert");
+        riskPill.classList.remove("warn", "alert");
+        if (res.riskLevel === "warn") { resultCard.classList.add("warn"); riskPill.classList.add("warn"); }
+        if (res.riskLevel === "alert") { resultCard.classList.add("alert"); riskPill.classList.add("alert"); }
+        riskPill.textContent = res.verdict;
+        verdictTitle.textContent = res.vpsSpec;
+        verdictCopy.textContent = "Recommended build anchor: " + fmt(res.buildLow, res.currency) + " to " + fmt(res.buildHigh, res.currency) + " with 100% Paid Discovery credit inside 14 days.";
+        kpiExecs.textContent = res.effectiveExecs.toLocaleString("en-US");
+        kpiHostSavings.textContent = fmt(res.annualSavingsUsd, res.currency) + "/yr";
+        kpiAuditFee.textContent = fmt(res.auditUsd, res.currency);
+        kpiRetainer.textContent = fmt(res.recommendedRetainerUsd, res.currency) + "/mo";
+        findingsList.textContent = "";
+        for (const f of res.findings) {
+          const li = document.createElement("li");
+          li.textContent = f;
+          findingsList.appendChild(li);
+        }
+        sowPreview.textContent = res.sowText;
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          const firstBad = form.querySelector(":invalid");
+          if (firstBad) { dirtyFields.add(firstBad); syncAria(firstBad, true); firstBad.focus(); }
+          return;
+        }
+        render(calculate(readPayload()));
+        statusNotice.textContent = "Updated execution model and Paid Discovery SOW.";
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          for (const [k, v] of Object.entries(p)) {
+            const el = document.getElementById(k);
+            if (el) el.value = String(v);
+          }
+          render(calculate(readPayload()));
+          statusNotice.textContent = "Loaded preset: " + btn.textContent;
+        });
+      });
+
+      document.getElementById("copySowBtn").addEventListener("click", async () => {
+        if (!latest) render(calculate(readPayload()));
+        try {
+          await navigator.clipboard.writeText(latest.sowText);
+          statusNotice.textContent = "Copied Paid Discovery SOW snippet to clipboard.";
+        } catch (err) {
+          statusNotice.textContent = "Clipboard unavailable; select and copy from the SOW preview box.";
+        }
+      });
+
+      document.getElementById("downloadBtn").addEventListener("click", () => {
+        if (!latest) render(calculate(readPayload()));
+        const blob = new Blob([latest.sowText + "\n"], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "paid_discovery_n8n_vps_sow.txt";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        statusNotice.textContent = "Downloaded paid_discovery_n8n_vps_sow.txt.";
+      });
+
+      const mc = navigator.modelContext || document.modelContext;
+      const badge = document.getElementById("webmcpBadge");
+      if (mc && typeof mc.registerTool === "function") {
+        try {
+          mc.registerTool({
+            name: "estimateN8nExecutionAndAudit",
+            description: "Calculate monthly n8n executions with AI agent retry multipliers, compare n8n Cloud vs Self-Hosted VPS costs, and generate a Paid Discovery Audit SOW ($750-$3,000 with 14-day build credit).",
+            inputSchema: {
+              type: "object",
+              properties: {
+                workflows: { type: "number" },
+                triggersPerDay: { type: "number" },
+                retryMultiplier: { type: "number" },
+                avgNodes: { type: "number" },
+                hoursSaved: { type: "number" },
+                hourlyRate: { type: "number" },
+                clientTier: { type: "string", enum: ["focused", "growth", "enterprise"] },
+                currency: { type: "string", enum: ["USD", "EUR", "GBP", "AUD", "CAD"] }
+              },
+              required: ["workflows", "triggersPerDay"]
+            },
+            execute: async (args) => calculate(args)
+          });
+          badge.textContent = "WebMCP tool registered (estimateN8nExecutionAndAudit).";
+        } catch (e) {
+          badge.textContent = "WebMCP preview ready.";
+        }
+      } else {
+        badge.textContent = "Client-side vanilla JS (WebMCP-ready).";
+      }
+
+      render(calculate(readPayload()));
+    })();
+  </script>
+</body>
+</html>
