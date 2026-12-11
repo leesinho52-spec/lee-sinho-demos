@@ -1,0 +1,119 @@
+{
+  "wave": 24,
+  "generated_at_utc": "2026-12-11T03:15:48Z",
+  "total_demos": 10,
+  "robots": "noindex, nofollow",
+  "auto_send_percent": 0,
+  "demos": [
+    {
+      "id": "204",
+      "name": "Upper Arlington Heating & Air",
+      "market": "US",
+      "city": "Columbus, OH",
+      "filename": "204_upper_arlington_heating_air_columbus_oh.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave24/204_upper_arlington_heating_air_columbus_oh.html",
+      "noindex": true,
+      "to_email": "inbound@upperarlingtonair.com",
+      "mx_count": 1
+    },
+    {
+      "id": "205",
+      "name": "Collier Roofing Co Inc",
+      "market": "US",
+      "city": "Nashville, TN",
+      "filename": "205_collier_roofing_co_inc_nashville_tn.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave24/205_collier_roofing_co_inc_nashville_tn.html",
+      "noindex": true,
+      "to_email": "heather@collierroofing.com",
+      "mx_count": 1
+    },
+    {
+      "id": "206",
+      "name": "Bassett Services: Heating, Cooling, Plumbing, & Electrical",
+      "market": "US",
+      "city": "Columbus, OH",
+      "filename": "206_bassett_services_heating_cooling_plumbing_columbus_oh.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave24/206_bassett_services_heating_cooling_plumbing_columbus_oh.html",
+      "noindex": true,
+      "to_email": "info@bassettservices.com",
+      "mx_count": 1
+    },
+    {
+      "id": "207",
+      "name": "GM Heating Ltd.",
+      "market": "UK",
+      "city": "Leeds",
+      "filename": "207_gm_heating_ltd_leeds.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave24/207_gm_heating_ltd_leeds.html",
+      "noindex": true,
+      "to_email": "info@gmheating.com",
+      "mx_count": 1
+    },
+    {
+      "id": "208",
+      "name": "Romelec Electrical Limited",
+      "market": "UK",
+      "city": "Manchester",
+      "filename": "208_romelec_electrical_limited_manchester.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave24/208_romelec_electrical_limited_manchester.html",
+      "noindex": true,
+      "to_email": "info@romelec.co.uk",
+      "mx_count": 3
+    },
+    {
+      "id": "209",
+      "name": "Afterglow Plumbing & Heating Limited",
+      "market": "UK",
+      "city": "Birmingham",
+      "filename": "209_afterglow_plumbing_heating_limited_birmingham.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave24/209_afterglow_plumbing_heating_limited_birmingham.html",
+      "noindex": true,
+      "to_email": "info@afterglowbirmingham.co.uk",
+      "mx_count": 5
+    },
+    {
+      "id": "210",
+      "name": "Gold Coast Plumbing Experts",
+      "market": "AU",
+      "city": "Southport, QLD",
+      "filename": "210_gold_coast_plumbing_experts_southport_qld.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave24/210_gold_coast_plumbing_experts_southport_qld.html",
+      "noindex": true,
+      "to_email": "info@goldcoastplumbingexperts.com.au",
+      "mx_count": 4
+    },
+    {
+      "id": "211",
+      "name": "Coastal Plumbing Professionals",
+      "market": "AU",
+      "city": "Burleigh Heads, QLD",
+      "filename": "211_coastal_plumbing_professionals_burleigh_heads_qld.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave24/211_coastal_plumbing_professionals_burleigh_heads_qld.html",
+      "noindex": true,
+      "to_email": "admin@coastalplumbingprofessionals.com",
+      "mx_count": 1
+    },
+    {
+      "id": "212",
+      "name": "Beaches Bluffs Leslieville Plumbing & Drains",
+      "market": "CA",
+      "city": "Scarborough, ON",
+      "filename": "212_beaches_bluffs_leslieville_plumbing_drains_scarborough_on.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave24/212_beaches_bluffs_leslieville_plumbing_drains_scarborough_on.html",
+      "noindex": true,
+      "to_email": "info@bblplumbingservices.ca",
+      "mx_count": 2
+    },
+    {
+      "id": "213",
+      "name": "Bradshaw Plumbing & Bathroom Renovations",
+      "market": "CA",
+      "city": "Scarborough, ON",
+      "filename": "213_bradshaw_plumbing_bathroom_renovations_scarborough_on.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave24/213_bradshaw_plumbing_bathroom_renovations_scarborough_on.html",
+      "noindex": true,
+      "to_email": "sarthak@bradshawplumbing.com",
+      "mx_count": 2
+    }
+  ]
+}
