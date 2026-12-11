@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local GBP 5-Point Conversion Audit &amp; Revenue Uplift Calculator | Lee Sinho Studio</title>
+  <meta name="description" content="Free client-side Google Business Profile 5-Point Conversion Audit, local revenue uplift model (USD/GBP/AUD/CAD), Contra vs Fiverr fee calculator, and 1-click LocalBusiness JSON-LD NAP generator." />
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/gbp-conversion-audit/" />
+  <link rel="alternate" type="text/plain" title="LLM Context Guide" href="https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Structured Pricing" href="https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Local GBP 5-Point Conversion Audit &amp; Revenue Uplift Calculator" />
+  <meta property="og:description" content="Score any local trade Google Business Profile (0-100), calculate monthly call/revenue uplift, and export a 3-tier $499-$1,499 proposal plus valid LocalBusiness JSON-LD schema." />
+  <meta property="og:url" content="https://leesinho52-spec.github.io/lee-sinho-demos/gbp-conversion-audit/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/#org",
+        "name": "Lee Sinho Studio",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+        "email": "leesinho52@gmail.com",
+        "logo": "https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png",
+        "sameAs": [
+          "https://github.com/leesinho52-spec",
+          "https://payhip.com/LeeSinhoStudio",
+          "https://superteam.fun/earn/t/kinetixcraft"
+        ],
+        "knowsAbout": [
+          "Google Business Profile Conversion Optimization",
+          "LocalBusiness JSON-LD Schema",
+          "n8n Workflow Automation",
+          "Model Context Protocol (MCP)",
+          "B2B Freelance Pricing and Scope Guardrails"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/gbp-conversion-audit/#app",
+        "name": "Local GBP 5-Point Conversion Audit & Revenue Uplift Calculator",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/gbp-conversion-audit/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "author": { "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/#org" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0.00",
+          "priceCurrency": "USD"
+        },
+        "description": "Zero-login browser scorecard evaluating Google Business Profile Relevance, Distance, and Prominence gaps, monthly local revenue uplift, Contra vs Fiverr platform fees, and 1-click LocalBusiness JSON-LD generation."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://leesinho52-spec.github.io/lee-sinho-demos/gbp-conversion-audit/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the 5 Google Business Profile conversion points scored in this tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The scorecard evaluates: (1) exact Primary plus up to 9 Secondary Categories without name keyword stuffing, (2) direct Cal.com or quote booking URL with UTM tracking, (3) granular Services menu with local intent descriptions, (4) steady review velocity with under-48h owner replies, and (5) HTTPS GBP link, fresh real photos, and 100% Name-Address-Phone parity in LocalBusiness JSON-LD."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why bundle a GBP 5-Point Conversion Fix with a local trade website?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Static local websites often compete at $250 to $350, whereas pairing a mobile quote site with concrete Google Business Profile conversion fixes, Cal.com UTM booking, and NAP schema alignment supports $499 to $1,499 fixed-scope bundles plus optional $199 to $449/month Care Plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does closing on Contra save compared to Upwork or Fiverr?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Contra charges 0% freelancer commission on service contracts, keeping $799 of a $799 Website + GBP bundle, compared to $719.10 after a 10% Upwork fee or $639.20 after Fiverr's flat 20% fee."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #d8e0ea;
+      --navy: #0b1629;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #ccfbf1;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+      --amber-ink: #78350f;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-dark); }
+    :where(a, button, input, select, textarea, summary):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    .ftc-bar {
+      background: var(--amber-bg);
+      border-bottom: 2px solid var(--amber-border);
+      color: var(--amber-ink);
+      padding: 10px 0;
+      font-size: 0.85rem;
+    }
+    .ftc-badge {
+      display: inline-block;
+      background: #92400e;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-right: 8px;
+      text-transform: uppercase;
+    }
+    header.top {
+      background: linear-gradient(135deg, #0b1629 0%, #133146 100%);
+      color: #f8fafc;
+      padding: 34px 0 38px;
+    }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: #ffffff; text-decoration: underline; }
+    .pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+    .hero-p { margin: 0; max-width: 70ch; color: #dbeafe; font-size: 1rem; }
+    main { padding: 28px 0 54px; }
+    section { margin-bottom: 30px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .preset-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 999px;
+      min-height: 44px;
+      padding: 8px 16px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn.active, .preset-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .layout-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h2 { font-size: 1.25rem; margin: 0 0 10px; }
+    h3 { font-size: 1.02rem; margin: 0 0 8px; }
+    .muted { color: var(--muted); font-size: 0.9rem; margin: 0 0 14px; }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 0 0 16px;
+    }
+    legend {
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0 6px;
+      color: var(--navy);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 0.86rem; font-weight: 600; color: var(--ink); }
+    .field input, .field select {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--surface-alt);
+    }
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .check-row label {
+      font-size: 0.89rem;
+      cursor: pointer;
+    }
+    .score-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .score-num { font-size: 2.2rem; font-weight: 800; color: #34d399; line-height: 1; }
+    .score-bar-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .score-bar-fill { height: 100%; background: #10b981; width: 40%; transition: width 0.2s ease; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-box strong { display: block; font-size: 1.25rem; color: var(--ink); }
+    .kpi-box span { font-size: 0.8rem; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-sec { background: #ffffff; color: var(--ink); border-color: #94a3b8; }
+    .btn-sec:hover { background: var(--surface-alt); }
+    textarea.out-box {
+      width: 100%;
+      min-height: 210px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      resize: vertical;
+    }
+    .status-line {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      min-height: 22px;
+      margin-top: 6px;
+    }
+    /* Modern Web Guidance Responsive Table with @container */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table.bench {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.9rem;
+      --label-1: "GBP Pillar / Offer";
+      --label-2: "Official Signal";
+      --label-3: "Agency Bundle Price";
+      --label-4: "Contra Net (0%) vs Fiverr (20%)";
+    }
+    table.bench caption {
+      text-align: left;
+      font-weight: 700;
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    table.bench thead { position: sticky; inset-block-start: 0; z-index: 1; }
+    table.bench th, table.bench td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.bench thead th {
+      background: var(--navy);
+      color: #f8fafc;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    table.bench tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      font-weight: 700;
+    }
+    @container (width < 600px) {
+      table.bench, table.bench thead, table.bench tbody, table.bench tr, table.bench th, table.bench td {
+        display: block;
+      }
+      table.bench thead { display: none; }
+      table.bench tr {
+        margin: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      table.bench tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--surface-alt);
+        border-bottom: 1px solid var(--border);
+      }
+      table.bench td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; }
+      table.bench td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; }
+      table.bench td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; }
+    }
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .partner-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0 36px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="ftc-bar">
+    <div class="wrap">
+      <span class="ftc-badge">FTC 16 CFR Part 255 Disclosure</span>
+      Disclosure: Some recommended stack links below (such as <a href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="sponsored noopener noreferrer">Systeme.io</a>, Cal.com, Framer, and Kinsta) are affiliate or partner links marked with <code>rel="sponsored"</code>. Lee Sinho Studio may earn a commission at no extra cost to you. This calculator runs 100% locally in your browser with zero login or tracking.
+    </div>
+  </div>
+
+  <header class="top">
+    <div class="wrap">
+      <nav class="nav-row" aria-label="Studio Navigation">
+        <strong>Lee Sinho Studio</strong>
+        <div class="nav-links">
+          <a href="../">All Demos</a>
+          <a href="../missed-call-calculator/">Missed-Call Calc</a>
+          <a href="../proposal-fee-calculator/">Fee &amp; SOW Calc</a>
+          <a href="../mcp-n8n-blueprint-estimator/">MCP Blueprint</a>
+          <a href="../ai-deals/">AI Deals Hub</a>
+          <a href="../setup-service/">Setup Service</a>
+        </div>
+      </nav>
+      <div class="pill">Free Zero-Gate Browser Tool | Updated 2026-12-11</div>
+      <h1>Local GBP 5-Point Conversion Audit &amp; Revenue Uplift Calculator</h1>
+      <p class="hero-p">Quick Answer: Local service businesses lose booked calls when their Google Business Profile lacks exact categories, a Cal.com UTM booking link, granular service items, fast review replies, and website NAP JSON-LD parity. Score any trade profile in 20 seconds and export a $499 to $1,499 proposal plus valid LocalBusiness schema.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-label="Trade Presets">
+      <div class="presets" id="presetBar">
+        <button type="button" class="preset-btn active" data-preset="us_plumber">US Plumber ($380 avg job)</button>
+        <button type="button" class="preset-btn" data-preset="uk_electrician">UK Electrician (£290 avg job)</button>
+        <button type="button" class="preset-btn" data-preset="au_dental">AU Dental Clinic (A$420 avg visit)</button>
+        <button type="button" class="preset-btn" data-preset="ca_hvac">CA HVAC Tech (C$460 avg job)</button>
+      </div>
+
+      <div class="layout-grid">
+        <form class="card" id="auditForm" aria-labelledby="formHeading">
+          <h2 id="formHeading">1. Business Details &amp; 5-Point GBP Check</h2>
+          <p class="muted">Based on Google Business Profile official local ranking pillars: Relevance, Distance, and Prominence.</p>
+
+          <fieldset>
+            <legend>Business Profile &amp; Traffic</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="bizName">Business Name</label>
+                <input id="bizName" name="bizName" type="text" value="Summit Flow Plumbing" required />
+              </div>
+              <div class="field">
+                <label for="bizCity">City / Service Area</label>
+                <input id="bizCity" name="bizCity" type="text" value="Denver, CO" required />
+              </div>
+              <div class="field">
+                <label for="bizCategory">Primary Trade Category</label>
+                <input id="bizCategory" name="bizCategory" type="text" value="Plumber" required />
+              </div>
+              <div class="field">
+                <label for="bizPhone">Direct Phone</label>
+                <input id="bizPhone" name="bizPhone" type="tel" autocomplete="tel" value="+1 303-555-0194" />
+              </div>
+              <div class="field">
+                <label for="bizAddress">Street Address</label>
+                <input id="bizAddress" name="bizAddress" type="text" value="1420 Blake St, Denver, CO 80202" />
+              </div>
+              <div class="field">
+                <label for="bizUrl">Website URL</label>
+                <input id="bizUrl" name="bizUrl" type="url" autocorrect="off" autocapitalize="none" spellcheck="false" value="https://summitflowplumbing.example/" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="currency">Currency</label>
+                <select id="currency" name="currency">
+                  <option value="USD">USD ($)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="AUD">AUD (A$)</option>
+                  <option value="CAD">CAD (C$)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="avgTicket">Average Job Value</label>
+                <input id="avgTicket" name="avgTicket" type="text" inputmode="numeric" value="380" />
+              </div>
+              <div class="field">
+                <label for="monthlyViews">Monthly GBP Views / Searches</label>
+                <input id="monthlyViews" name="monthlyViews" type="text" inputmode="numeric" value="1600" />
+              </div>
+              <div class="field">
+                <label for="bundlePrice">Proposed Bundle Fee</label>
+                <input id="bundlePrice" name="bundlePrice" type="text" inputmode="numeric" value="799" />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>5-Point GBP Conversion Scorecard (20 pts each)</legend>
+            <div class="check-row">
+              <input type="checkbox" id="chkCat" name="chkCat" checked />
+              <label for="chkCat"><strong>1. Exact Primary + Secondary Categories:</strong> Precise primary trade category + up to 9 real secondary categories (zero name keyword stuffing).</label>
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="chkBook" name="chkBook" />
+              <label for="chkBook"><strong>2. Direct Booking URL + UTM:</strong> Active Cal.com or quote booking link with UTM parameters set inside GBP Bookings and hero CTA.</label>
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="chkSvc" name="chkSvc" />
+              <label for="chkSvc"><strong>3. Granular Services Menu:</strong> Individual high-intent jobs listed separately with concise local descriptions.</label>
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="chkRev" name="chkRev" checked />
+              <label for="chkRev"><strong>4. Review Velocity &amp; &lt;48h Owner Replies:</strong> Consistent weekly reviews and prompt owner responses boosting Prominence.</label>
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="chkNap" name="chkNap" />
+              <label for="chkNap"><strong>5. HTTPS Link, Fresh Photos &amp; 100% NAP JSON-LD:</strong> Direct HTTPS GBP URL, recent crew photos, and matching LocalBusiness schema.</label>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="card" aria-live="polite">
+          <h2>2. Live Audit Score, Uplift &amp; 1-Click Exports</h2>
+          <div class="score-banner">
+            <div>
+              <div style="font-size:0.84rem;color:#cbd5e1;">GBP 5-Point Conversion Score</div>
+              <div class="score-num" id="scoreNum">40 / 100</div>
+              <div id="scoreTier" style="font-size:0.86rem;color:#fde68a;margin-top:4px;">High-Urgency Conversion Gap (3 fixes needed)</div>
+            </div>
+            <div style="min-width: 170px; flex: 1;">
+              <div style="font-size:0.82rem;color:#cbd5e1;">Readiness Meter</div>
+              <div class="score-bar-track"><div class="score-bar-fill" id="scoreBar"></div></div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <strong id="upliftRev">$2,926 / mo</strong>
+              <span id="upliftJobs">Est. +7.7 recovered local jobs/mo</span>
+            </div>
+            <div class="kpi-box">
+              <strong id="paybackDays">8 days</strong>
+              <span>Estimated bundle payback period</span>
+            </div>
+            <div class="kpi-box">
+              <strong id="contraNet">$799.00 net</strong>
+              <span>Contra (0% freelancer fee)</span>
+            </div>
+            <div class="kpi-box">
+              <strong id="feeSaved">+$159.80 kept</strong>
+              <span>Saved vs Fiverr 20% cut (+$79.90 vs Upwork 10%)</span>
+            </div>
+          </div>
+
+          <h3>Generated Asset Output</h3>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btnModeAudit">GBP Audit &amp; 3-Tier Proposal</button>
+            <button type="button" class="btn btn-sec" id="btnModeEmail">0-Link Cold Email 1</button>
+            <button type="button" class="btn btn-sec" id="btnModeSchema">LocalBusiness JSON-LD</button>
+          </div>
+          <textarea id="outputBox" class="out-box" readonly aria-label="Generated audit output"></textarea>
+          <div class="btn-row" style="margin-top: 10px;">
+            <button type="button" class="btn" id="btnCopy">Copy Output</button>
+            <button type="button" class="btn btn-sec" id="btnDownload">Download .txt Report</button>
+          </div>
+          <div id="statusMsg" class="status-line" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="benchCaption">
+      <div tabindex="0" role="region" aria-labelledby="benchCaption" class="table-wrapper">
+        <table class="bench">
+          <caption id="benchCaption">2026 Local GBP 5-Point Conversion Offer Ladder &amp; Platform Fee Math (Verified Official Rules)</caption>
+          <thead>
+            <tr>
+              <th>GBP Pillar / Offer Tier</th>
+              <th>Official Signal &amp; Technical Fix</th>
+              <th>Suggested Fixed Fee</th>
+              <th>Contra (0%) vs Fiverr (20%) Net</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Tier 1: Core GBP 5-Point Fix</th>
+              <td>Exact Primary + Secondary Categories, Cal.com UTM Booking URL, Granular Services Menu, HTTPS + NAP JSON-LD parity.</td>
+              <td>$499 USD flat</td>
+              <td>$499.00 vs $399.20 (+$99.80 kept)</td>
+            </tr>
+            <tr>
+              <th scope="row">Tier 2: Website + GBP Bundle</th>
+              <td>Sub-25 KB mobile quote site + full 5-Point GBP Fix + tap-to-call bar + 4-Clause Scope-Guard SOW.</td>
+              <td>$799 USD flat</td>
+              <td>$799.00 vs $639.20 (+$159.80 kept)</td>
+            </tr>
+            <tr>
+              <th scope="row">Tier 3: Full Local Conversion</th>
+              <td>Tier 2 + Twilio A2P 10DLC Missed-Call Text-Back (TCPA 8am-9pm quiet hours) + 5-Star Review Router (client-owned API).</td>
+              <td>$1,499 USD + $249/mo</td>
+              <td>$1,499.00 vs $1,199.20 (+$299.80 kept)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-label="Recommended Stack">
+      <h2>Recommended Solo-Agency Stack (Official Links)</h2>
+      <p class="muted">Disclosure: Outbound third-party software links carry <code>rel="sponsored"</code> and may earn Lee Sinho Studio a commission at no extra cost to you.</p>
+      <div class="partner-grid">
+        <article class="partner-card">
+          <div>
+            <h3>Cal.com Booking Links</h3>
+            <p class="muted">Drop a clean HTTPS scheduling URL with UTM tracking directly into Google Business Profile Bookings.</p>
+          </div>
+          <a class="btn btn-sec" href="https://cal.com/" target="_blank" rel="sponsored noopener noreferrer">Visit Cal.com</a>
+        </article>
+        <article class="partner-card">
+          <div>
+            <h3>Systeme.io ($0 Free Funnel)</h3>
+            <p class="muted">Free-tier lead capture, audit email sequences, and digital kit checkout for solo agencies.</p>
+          </div>
+          <a class="btn btn-sec" href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="sponsored noopener noreferrer">Start Free on Systeme.io</a>
+        </article>
+        <article class="partner-card">
+          <div>
+            <h3>Framer &amp; Kinsta Hosting</h3>
+            <p class="muted">Fast managed handoffs for local clients who prefer visual CMS edits or managed WordPress speed.</p>
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <a class="btn btn-sec" href="https://www.framer.com/" target="_blank" rel="sponsored noopener noreferrer">Framer</a>
+            <a class="btn btn-sec" href="https://kinsta.com/" target="_blank" rel="sponsored noopener noreferrer">Kinsta</a>
+          </div>
+        </article>
+        <article class="partner-card">
+          <div>
+            <h3>Kit #10: n8n GBP + Dispute Shield</h3>
+            <p class="muted">Automate this 5-point audit into Draft-only Gmail queues plus RFC 6234 SHA-256 digital delivery receipts.</p>
+          </div>
+          <a class="btn" href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">View Payhip Store</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Lee Sinho Studio | Local GBP 5-Point Conversion Audit &amp; Revenue Uplift Calculator | Last Updated: 2026-12-11 | Contact: <a href="mailto:leesinho52@gmail.com">leesinho52@gmail.com</a> | <a href="../llms.txt">llms.txt</a> | <a href="../pricing.md">pricing.md</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SYMS = { USD: "$", GBP: "£", AUD: "A$", CAD: "C$" };
+      const PRESETS = {
+        us_plumber: { bizName: "Summit Flow Plumbing", bizCity: "Denver, CO", bizCategory: "Plumber", bizPhone: "+1 303-555-0194", bizAddress: "1420 Blake St, Denver, CO 80202", bizUrl: "https://summitflowplumbing.example/", currency: "USD", avgTicket: 380, monthlyViews: 1600, bundlePrice: 799, checks: [true, false, false, true, false] },
+        uk_electrician: { bizName: "Northline Electrical Ltd", bizCity: "Manchester, UK", bizCategory: "Electrician", bizPhone: "+44 161 555 0142", bizAddress: "48 Deansgate, Manchester M3 2FF", bizUrl: "https://northlineelectrical.example/", currency: "GBP", avgTicket: 290, monthlyViews: 1350, bundlePrice: 599, checks: [true, false, true, false, false] },
+        au_dental: { bizName: "Harbour Smile Dental", bizCity: "Sydney, NSW", bizCategory: "Dentist", bizPhone: "+61 2 5550 1820", bizAddress: "88 King St, Sydney NSW 2000", bizUrl: "https://harboursmiledental.example/", currency: "AUD", avgTicket: 420, monthlyViews: 2100, bundlePrice: 990, checks: [true, false, false, true, false] },
+        ca_hvac: { bizName: "Maple Peak HVAC", bizCity: "Toronto, ON", bizCategory: "HVACBusiness", bizPhone: "+1 416-555-0177", bizAddress: "215 Spadina Ave, Toronto, ON M5T 2C7", bizUrl: "https://maplepeakhvac.example/", currency: "CAD", avgTicket: 460, monthlyViews: 1450, bundlePrice: 890, checks: [false, false, true, true, false] }
+      };
+
+      let activeMode = "audit";
+      const ids = ["bizName", "bizCity", "bizCategory", "bizPhone", "bizAddress", "bizUrl", "currency", "avgTicket", "monthlyViews", "bundlePrice"];
+      const chkIds = ["chkCat", "chkBook", "chkSvc", "chkRev", "chkNap"];
+      const chkLabels = [
+        "Primary + Secondary Categories precision",
+        "Direct Cal.com / quote booking URL with UTM",
+        "Granular Services menu with local intent",
+        "Review velocity and <48h owner replies",
+        "HTTPS GBP link, fresh photos, and 100% NAP JSON-LD"
+      ];
+
+      const el = (id) => document.getElementById(id);
+      const parseNum = (v, fb) => {
+        const n = Number(String(v || "").replace(/[^0-9.]/g, ""));
+        return Number.isFinite(n) && n > 0 ? n : fb;
+      };
+
+      function computeState() {
+        const cur = el("currency").value || "USD";
+        const sym = SYMS[cur] || "$";
+        const avgTicket = parseNum(el("avgTicket").value, 350);
+        const views = parseNum(el("monthlyViews").value, 1200);
+        const bundle = parseNum(el("bundlePrice").value, 799);
+        const flags = chkIds.map((id) => el(id).checked);
+        const score = flags.reduce((a, ok) => a + (ok ? 20 : 0), 0);
+        const gaps = chkLabels.filter((_, i) => !flags[i]);
+        const upliftJobs = Math.max(1, Math.round((views * ((100 - score) / 100) * 0.008) * 10) / 10);
+        const upliftRev = Math.round(upliftJobs * avgTicket);
+        const paybackDays = upliftRev > 0 ? Math.max(1, Math.round((bundle / upliftRev) * 30)) : 30;
+        const fiverrFee = Math.round(bundle * 0.20 * 100) / 100;
+        const upworkFee = Math.round(bundle * 0.10 * 100) / 100;
+
+        return {
+          bizName: el("bizName").value.trim() || "Local Service Business",
+          bizCity: el("bizCity").value.trim() || "Your City",
+          bizCategory: el("bizCategory").value.trim() || "LocalBusiness",
+          bizPhone: el("bizPhone").value.trim() || "+1 555-0100",
+          bizAddress: el("bizAddress").value.trim() || "100 Main St",
+          bizUrl: el("bizUrl").value.trim() || "https://example.com/",
+          cur, sym, avgTicket, views, bundle, score, gaps, upliftJobs, upliftRev, paybackDays, fiverrFee, upworkFee
+        };
+      }
+
+      function renderOutput(s) {
+        if (activeMode === "email") {
+          const topGaps = s.gaps.length ? s.gaps.slice(0, 2).join(" and ") : "mobile booking speed";
+          return (
+            "Subject: Quick GBP check for " + s.bizName + "\n\n" +
+            "Hi " + s.bizName + " team,\n\n" +
+            "I checked your Google Business Profile in " + s.bizCity + " and noticed " + s.gaps.length + " quick conversion gaps (" + topGaps + "). " +
+            "Fixing those typically helps capture an estimated " + s.sym + s.upliftRev.toLocaleString("en-US") + "/month in missed local calls.\n\n" +
+            "I put together a lightweight 1-page preview and 5-point checklist for " + s.bizName + ". Want me to send it over?\n\n" +
+            "Best,\nLee Sinho"
+          );
+        }
+        if (activeMode === "schema") {
+          const schemaObj = {
+            "@context": "https://schema.org",
+            "@type": s.bizCategory.replace(/[^A-Za-z]/g, "") || "LocalBusiness",
+            name: s.bizName,
+            url: s.bizUrl,
+            telephone: s.bizPhone,
+            areaServed: s.bizCity,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: s.bizAddress
+            }
+          };
+          return '<script type="application/ld+json">\n' + JSON.stringify(schemaObj, null, 2) + "\n</" + "script>";
+        }
+        const gapLines = s.gaps.length ? s.gaps.map((g, i) => "  " + (i + 1) + ". [FIX] " + g).join("\n") : "  All 5 core pillars pass! Focus on Care Plan review velocity.";
+        return (
+          "GBP 5-POINT CONVERSION AUDIT REPORT\n" +
+          "===================================\n" +
+          "Business: " + s.bizName + " (" + s.bizCity + ")\n" +
+          "Score: " + s.score + "/100 | Open Gaps: " + s.gaps.length + "\n" +
+          "Estimated Monthly Uplift: " + s.sym + s.upliftRev.toLocaleString("en-US") + " " + s.cur + " (~" + s.upliftJobs + " jobs/mo)\n" +
+          "Estimated Payback on " + s.sym + s.bundle + " Bundle: ~" + s.paybackDays + " days\n\n" +
+          "PRIORITY FIXES:\n" + gapLines + "\n\n" +
+          "3-TIER PROPOSAL ANCHOR (Contra 0% Fee | 4-Clause Scope-Guard):\n" +
+          "- Tier 1 Core GBP 5-Point Fix: " + s.sym + Math.round(s.bundle * 0.62) + " " + s.cur + "\n" +
+          "- Tier 2 Website + GBP 5-Point Bundle: " + s.sym + s.bundle + " " + s.cur + " (Most Popular)\n" +
+          "- Tier 3 Full Conversion + Missed-Call Text-Back: " + s.sym + Math.round(s.bundle * 1.85) + " " + s.cur + " (Client-Owned Twilio BYOK)\n\n" +
+          "Terms: 50% deposit to begin, 2 revision rounds included, extra scope via written Change Order, 25% kill fee on pause."
+        );
+      }
+
+      function updateUI() {
+        const s = computeState();
+        el("scoreNum").textContent = s.score + " / 100";
+        el("scoreBar").style.width = Math.max(8, s.score) + "%";
+        el("scoreBar").style.background = s.score >= 80 ? "#10b981" : (s.score >= 60 ? "#f59e0b" : "#ef4444");
+        el("scoreTier").textContent = s.score < 60
+          ? "High-Urgency Conversion Gap (" + s.gaps.length + " fixes needed)"
+          : (s.score < 100 ? "Solid Base, Quick Wins Available (" + s.gaps.length + " fixes)" : "Strong GBP Parity (Pitch Monthly Care Plan)");
+        el("upliftRev").textContent = s.sym + s.upliftRev.toLocaleString("en-US") + " / mo";
+        el("upliftJobs").textContent = "Est. +" + s.upliftJobs + " recovered local jobs/mo";
+        el("paybackDays").textContent = "~" + s.paybackDays + " days";
+        el("contraNet").textContent = s.sym + s.bundle.toFixed(2) + " net";
+        el("feeSaved").textContent = "+" + s.sym + s.fiverrFee.toFixed(2) + " kept vs Fiverr 20%";
+        el("outputBox").value = renderOutput(s);
+      }
+
+      function setMode(mode) {
+        activeMode = mode;
+        el("btnModeAudit").className = mode === "audit" ? "btn" : "btn btn-sec";
+        el("btnModeEmail").className = mode === "email" ? "btn" : "btn btn-sec";
+        el("btnModeSchema").className = mode === "schema" ? "btn" : "btn btn-sec";
+        updateUI();
+      }
+
+      el("presetBar").querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          el("presetBar").querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const p = PRESETS[btn.getAttribute("data-preset")];
+          if (!p) return;
+          ids.forEach((k) => { if (p[k] !== undefined) el(k).value = String(p[k]); });
+          chkIds.forEach((cid, i) => { el(cid).checked = Boolean(p.checks[i]); });
+          updateUI();
+        });
+      });
+
+      ids.forEach((id) => el(id).addEventListener("input", updateUI));
+      el("currency").addEventListener("change", updateUI);
+      chkIds.forEach((id) => el(id).addEventListener("change", updateUI));
+      el("btnModeAudit").addEventListener("click", () => setMode("audit"));
+      el("btnModeEmail").addEventListener("click", () => setMode("email"));
+      el("btnModeSchema").addEventListener("click", () => setMode("schema"));
+
+      el("btnCopy").addEventListener("click", () => {
+        const txt = el("outputBox").value;
+        navigator.clipboard.writeText(txt).then(() => {
+          el("statusMsg").textContent = "Copied to clipboard!";
+          setTimeout(() => { el("statusMsg").textContent = ""; }, 2000);
+        });
+      });
+
+      el("btnDownload").addEventListener("click", () => {
+        const s = computeState();
+        const blob = new Blob([el("outputBox").value], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "gbp-5point-audit-" + s.bizName.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".txt";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        el("statusMsg").textContent = "Downloaded .txt audit report.";
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
