@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Missed-Call Revenue Leak &amp; Care Plan ROI Calculator | Lee Sinho Studio</title>
+  <meta name="description" content="Free client-side Missed-Call Revenue Leak and Care Plan ROI calculator for plumbers, electricians, roofers, HVAC owners, and local web agencies. Estimate lost monthly revenue, recovery payback, and copy a client audit snippet." />
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/missed-call-calculator/" />
+  <link rel="alternate" type="text/plain" title="LLM Context Guide" href="https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Structured Pricing for AI Agents" href="https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lee Sinho Studio" />
+  <meta property="og:title" content="Missed-Call Revenue Leak &amp; Care Plan ROI Calculator" />
+  <meta property="og:description" content="Calculate how much local trades lose to unanswered calls on Google Maps, compare 3-tier Care Plan payback, and export a client-ready ROI summary." />
+  <meta property="og:url" content="https://leesinho52-spec.github.io/lee-sinho-demos/missed-call-calculator/" />
+  <meta property="og:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Missed-Call Revenue Leak &amp; Care Plan ROI Calculator | Lee Sinho Studio" />
+  <meta name="twitter:description" content="Zero-gate browser calculator showing annual missed-call revenue loss and 15-second SMS text-back ROI across USD, GBP, AUD, and CAD." />
+  <meta name="twitter:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Missed-Call Revenue Leak & Care Plan ROI Calculator",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/missed-call-calculator/",
+        "description": "Free zero-gate client-side calculator for home-service businesses and solo web agencies to model unanswered phone call revenue leaks, 15-second SMS text-back recovery, and 3-tier Care Plan ROI.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Runs 100% locally in your browser with zero server calls or email walls.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "Lee Sinho Studio",
+          "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+          "sameAs": [
+            "https://payhip.com/LeeSinhoStudio",
+            "https://github.com/leesinho52-spec"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many calls do local service businesses miss on average?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Small-business phone audits widely cited across home services (411 Locals benchmark) show roughly 62% of inbound calls go unanswered while technicians are on job sites, and most callers dial the next Google Maps listing instead of leaving voicemail."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Missed-Call Text-Back recovery ROI calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Monthly Missed-Call Revenue Leak equals Weekly Missed Calls times 4.33 weeks times Lead Close Rate times Average Job Ticket. Recovery Revenue multiplies that leak by the share of missed callers saved by an instant 15-second SMS text-back (conservative default 35%), minus your monthly Care Plan and Twilio pass-through SMS cost."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this tool require an email address or store my numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every calculation, comparison table, and copyable client audit snippet runs 100% client-side in your browser with zero tracking or email gates."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Lee Sinho Studio",
+            "item": "https://leesinho52-spec.github.io/lee-sinho-demos/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Missed-Call Revenue Leak Calculator",
+            "item": "https://leesinho52-spec.github.io/lee-sinho-demos/missed-call-calculator/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121c2e;
+      --surface-2: #19263d;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #2a3b58;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --radius: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top right, #172540 0%, var(--bg) 52%);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100dvh;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus {
+      position: fixed;
+      inset-block-start: 12px;
+      inset-inline-start: 12px;
+      z-index: 999;
+      background: var(--accent);
+      color: #0b1220;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    :where(a, button, input, select, summary, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 18, 32, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 50;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 14px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .brand span { color: var(--accent); }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--ink); }
+    main { padding-block: 32px 64px; }
+    .hero {
+      margin-block-end: 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-block-end: 12px;
+    }
+    h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 72ch;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card h2 {
+      font-size: 1.25rem;
+      margin: 0 0 14px;
+    }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px 16px;
+      margin: 0 0 18px;
+    }
+    legend {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      padding-inline: 6px;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+    }
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-block-start: 6px;
+    }
+    .radio-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .radio-opt input {
+      accent-color: var(--accent);
+      inline-size: 18px;
+      block-size: 18px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-block-end: 16px;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 560px) {
+      .field-row { grid-template-columns: 1fr; }
+    }
+    label {
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .hint {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    input[type="text"],
+    input[type="number"],
+    select {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0d1627;
+      color: var(--ink);
+      width: 100%;
+    }
+    input:user-invalid {
+      border-color: var(--danger);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-block-end: 18px;
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi {
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .kpi.leak {
+      border-color: rgba(248, 113, 113, 0.45);
+      background: var(--danger-soft);
+    }
+    .kpi.gain {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--emerald-soft);
+    }
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+      font-weight: 800;
+      margin-block: 4px 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .cta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-block: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1220;
+    }
+    .btn-primary:hover { background: #fbbf24; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .status-note {
+      min-height: 24px;
+      font-size: 0.88rem;
+      color: #6ee7b7;
+      font-weight: 600;
+      margin-block-start: 6px;
+    }
+    .snippet-box {
+      width: 100%;
+      min-height: 158px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0a101d;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .section-block {
+      margin-block-start: 28px;
+    }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      container-type: inline-size;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--surface);
+      font-variant-numeric: tabular-nums;
+    }
+    caption {
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      background: #172338;
+      color: #cbd5e1;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody th, tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(42, 59, 88, 0.65);
+      font-size: 0.92rem;
+    }
+    tbody th {
+      text-align: left;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr {
+        margin-block-end: 12px;
+        border-bottom: 2px solid var(--border);
+      }
+      tbody th {
+        background: var(--surface-2);
+      }
+      td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--muted);
+      }
+    }
+    .upsell-banner {
+      margin-block-start: 28px;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(16, 185, 129, 0.08));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .upsell-banner h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .upsell-banner p { margin: 0; color: #cbd5e1; max-width: 66ch; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: #93c5fd; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-block-start: 8px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#calc-title" class="skip-link visually-hidden">Skip to calculator</a>
+  <header>
+    <div class="wrap nav-bar">
+      <a class="brand" href="../">Lee Sinho <span>Studio</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="../">Portfolio Hub</a></li>
+          <li><a href="../ai-roi-calculator/">AI ROI Calculator</a></li>
+          <li><a href="../cold-email-qa/">Cold Email QA</a></li>
+          <li><a href="../ai-deals/">AI Deals</a></li>
+          <li><a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Payhip Store</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">100% Free Client-Side Tool | Zero Email Gate</div>
+      <h1 id="calc-title" tabindex="-1">Missed-Call Revenue Leak &amp; Care Plan ROI Calculator</h1>
+      <p class="lead">
+        Estimate how much revenue a local plumbing, electrical, roofing, or HVAC business loses from unanswered phone calls on Google Maps, calculate payback for a 15-second SMS Missed-Call Text-Back plan, and copy a plain-English proposal audit snippet in one click.
+      </p>
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading">1. Local Business Call &amp; Ticket Inputs</h2>
+        <form id="leak-form" aria-labelledby="inputs-heading" novalidate>
+          <fieldset>
+            <legend>Trade Preset (Click to Load Typical Benchmarks)</legend>
+            <div class="preset-row" id="preset-row">
+              <button type="button" class="preset-btn" data-preset="plumber" aria-pressed="true">Plumber</button>
+              <button type="button" class="preset-btn" data-preset="electrician" aria-pressed="false">Electrician</button>
+              <button type="button" class="preset-btn" data-preset="hvac" aria-pressed="false">HVAC</button>
+              <button type="button" class="preset-btn" data-preset="roofing" aria-pressed="false">Roofing</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Currency</legend>
+            <div class="radio-row" id="currency-row">
+              <label class="radio-opt"><input type="radio" name="currency" value="USD" checked /> USD ($)</label>
+              <label class="radio-opt"><input type="radio" name="currency" value="GBP" /> GBP (£)</label>
+              <label class="radio-opt"><input type="radio" name="currency" value="AUD" /> AUD (A$)</label>
+              <label class="radio-opt"><input type="radio" name="currency" value="CAD" /> CAD (C$)</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="biz-name">Business Name (Optional for Proposal Snippet)</label>
+            <span id="biz-hint" class="hint">Used locally to personalize your copyable audit summary.</span>
+            <input type="text" id="biz-name" name="biz_name" value="Local Service Team" aria-describedby="biz-hint" maxlength="80" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="missed-week">Missed Calls per Week</label>
+              <span id="missed-hint" class="hint">Calls going to voicemail or hanging up.</span>
+              <input type="number" id="missed-week" name="missed_week" min="1" max="500" step="1" value="8" inputmode="numeric" aria-describedby="missed-hint" required />
+            </div>
+            <div class="field">
+              <label for="avg-ticket">Average Job Ticket</label>
+              <span id="ticket-hint" class="hint">Typical invoice per booked call.</span>
+              <input type="number" id="avg-ticket" name="avg_ticket" min="25" max="50000" step="10" value="380" inputmode="numeric" aria-describedby="ticket-hint" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="close-rate">Inbound Lead Close Rate (%)</label>
+              <span id="close-hint" class="hint">Typical local trades range: 25% to 45%.</span>
+              <input type="number" id="close-rate" name="close_rate" min="5" max="95" step="1" value="35" inputmode="numeric" aria-describedby="close-hint" required />
+            </div>
+            <div class="field">
+              <label for="recovery-rate">15-Sec SMS Text-Back Save Rate (%)</label>
+              <span id="rec-hint" class="hint">Conservative benchmark: 35% to 50%.</span>
+              <input type="number" id="recovery-rate" name="recovery_rate" min="5" max="80" step="1" value="35" inputmode="numeric" aria-describedby="rec-hint" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="care-fee">Monthly Care + MCTB Retainer</label>
+              <span id="care-hint" class="hint">Agency monthly fee (e.g. 249).</span>
+              <input type="number" id="care-fee" name="care_fee" min="29" max="5000" step="10" value="249" inputmode="numeric" aria-describedby="care-hint" required />
+            </div>
+            <div class="field">
+              <label for="sms-cost">Pass-Through Twilio SMS Cost / Mo</label>
+              <span id="sms-hint" class="hint">Client carrier spend (typical 10 to 25).</span>
+              <input type="number" id="sms-cost" name="sms_cost" min="0" max="500" step="1" value="15" inputmode="numeric" aria-describedby="sms-hint" required />
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="results-heading">
+        <h2 id="results-heading">2. Live Revenue Leak &amp; Payback Breakdown</h2>
+        <div class="kpi-grid">
+          <div class="kpi leak">
+            <div class="kpi-label">Monthly Revenue Leak</div>
+            <div class="kpi-val" id="out-monthly-leak">$0</div>
+            <div class="kpi-sub" id="out-annual-leak">$0/yr lost to next listing</div>
+          </div>
+          <div class="kpi gain">
+            <div class="kpi-label">Recovered via Text-Back / Mo</div>
+            <div class="kpi-val" id="out-monthly-rec">$0</div>
+            <div class="kpi-sub" id="out-jobs-saved">0.0 extra jobs saved / month</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Net Monthly Client Profit</div>
+            <div class="kpi-val" id="out-net-gain">$0</div>
+            <div class="kpi-sub" id="out-roi-mult">0.0x return on Care Plan</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Break-Even Jobs Needed</div>
+            <div class="kpi-val" id="out-breakeven">0.0</div>
+            <div class="kpi-sub" id="out-sms-ratio">Pass-through SMS ratio: 0%</div>
+          </div>
+        </div>
+
+        <label for="proposal-snippet">Client-Ready Proposal &amp; Email Snippet</label>
+        <textarea id="proposal-snippet" class="snippet-box" readonly aria-label="Client-Ready Proposal and Email Snippet"></textarea>
+
+        <div class="cta-strip">
+          <button type="button" class="btn btn-primary" id="copy-snippet-btn">Copy Proposal Snippet</button>
+          <button type="button" class="btn btn-secondary" id="download-audit-btn">Download Audit (.txt)</button>
+        </div>
+        <div id="live-status" class="status-note" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <section class="section-block" aria-labelledby="tiers-heading">
+      <h2 id="tiers-heading" style="margin: 0 0 12px;">3. 3-Tier Care Plan Comparison (Dynamic Payback)</h2>
+      <div tabindex="0" role="region" aria-labelledby="tier-table-caption" class="table-wrapper">
+        <table>
+          <caption id="tier-table-caption">Care Plan tiers modeled against your current missed-call inputs</caption>
+          <thead>
+            <tr>
+              <th scope="col">Plan Tier</th>
+              <th scope="col">Monthly Fee</th>
+              <th scope="col">Included Automation</th>
+              <th scope="col">Est. Recovered / Mo</th>
+              <th scope="col">Net Client Gain / Mo</th>
+              <th scope="col">Payback Multiple</th>
+            </tr>
+          </thead>
+          <tbody id="tier-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="upsell-banner" aria-labelledby="kit-cta-heading">
+      <div>
+        <h2 id="kit-cta-heading">Want the Plug-and-Play n8n Workflows + 3-Tier Care Plan SLA?</h2>
+        <p>
+          Get Product #07 (Twilio Missed-Call Text-Back n8n JSON, Post-Job 5-Star Review Router, 3-Tier Proposal SLA, and 3-Step Upsell Emails) or pair your quote forms with Systeme.io's free funnel tier.
+        </p>
+      </div>
+      <div class="cta-strip" style="margin-block: 0;">
+        <a class="btn btn-primary" href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Browse Kits on Payhip</a>
+        <a class="btn btn-secondary" href="https://payhip.com/b/J43Sc" target="_blank" rel="noopener noreferrer">Book $79 Live Setup</a>
+        <a class="btn btn-secondary" href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="noopener noreferrer sponsored">Free Funnel Builder (Systeme.io*)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>Built by Lee Sinho Studio (100% browser-based, zero external tracking). *Partner link disclosure: Systeme.io links may earn a referral commission at zero extra cost to you.</div>
+      <div class="footer-links">
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../pricing.md">pricing.md</a>
+        <a href="../ai-roi-calculator/">AI ROI Calculator</a>
+        <a href="../cold-email-qa/">Cold Email QA</a>
+        <a href="../ai-cost-calculator/">BYOK AI Cost Calculator</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const CURRENCIES = {
+        USD: { symbol: '$', rate: 1 },
+        GBP: { symbol: '£', rate: 0.79 },
+        AUD: { symbol: 'A$', rate: 1.54 },
+        CAD: { symbol: 'C$', rate: 1.39 }
+      };
+
+      const PRESETS = {
+        plumber: { missed: 8, ticket: 380, close: 35, rec: 35, fee: 249, sms: 15 },
+        electrician: { missed: 7, ticket: 420, close: 35, rec: 38, fee: 249, sms: 15 },
+        hvac: { missed: 10, ticket: 650, close: 32, rec: 35, fee: 299, sms: 20 },
+        roofing: { missed: 6, ticket: 1850, close: 25, rec: 30, fee: 349, sms: 20 }
+      };
+
+      const elBiz = document.getElementById('biz-name');
+      const elMissed = document.getElementById('missed-week');
+      const elTicket = document.getElementById('avg-ticket');
+      const elClose = document.getElementById('close-rate');
+      const elRec = document.getElementById('recovery-rate');
+      const elFee = document.getElementById('care-fee');
+      const elSms = document.getElementById('sms-cost');
+      const elSnippet = document.getElementById('proposal-snippet');
+      const elStatus = document.getElementById('live-status');
+      const elTbody = document.getElementById('tier-tbody');
+
+      function getCurrency() {
+        const checked = document.querySelector('input[name="currency"]:checked');
+        const code = checked ? checked.value : 'USD';
+        return { code: code, symbol: (CURRENCIES[code] || CURRENCIES.USD).symbol };
+      }
+
+      function fmtMoney(amount, sym) {
+        const sign = amount < 0 ? '-' : '';
+        const absVal = Math.round(Math.abs(amount));
+        return sign + sym + absVal.toLocaleString('en-US');
+      }
+
+      function numVal(el, fallback) {
+        const n = parseFloat(el.value);
+        return Number.isFinite(n) && n >= 0 ? n : fallback;
+      }
+
+      function compute() {
+        const cur = getCurrency();
+        const biz = (elBiz.value || 'Local Service Team').trim();
+        const missedWeek = Math.max(0, numVal(elMissed, 8));
+        const ticket = Math.max(0, numVal(elTicket, 380));
+        const closePct = Math.min(100, Math.max(0, numVal(elClose, 35)));
+        const recPct = Math.min(100, Math.max(0, numVal(elRec, 35)));
+        const fee = Math.max(1, numVal(elFee, 249));
+        const smsCost = Math.max(0, numVal(elSms, 15));
+
+        const missedMonth = missedWeek * 4.33;
+        const lostJobsMonth = missedMonth * (closePct / 100);
+        const monthlyLeak = lostJobsMonth * ticket;
+        const annualLeak = monthlyLeak * 12;
+
+        const savedJobsMonth = lostJobsMonth * (recPct / 100);
+        const monthlyRecovered = savedJobsMonth * ticket;
+        const totalMonthlyCost = fee + smsCost;
+        const netGain = monthlyRecovered - totalMonthlyCost;
+        const roiMult = totalMonthlyCost > 0 ? (monthlyRecovered / totalMonthlyCost) : 0;
+        const breakevenJobs = ticket > 0 ? (totalMonthlyCost / ticket) : 0;
+        const smsRatio = fee > 0 ? (smsCost / fee) * 100 : 0;
+
+        document.getElementById('out-monthly-leak').textContent = fmtMoney(monthlyLeak, cur.symbol);
+        document.getElementById('out-annual-leak').textContent = fmtMoney(annualLeak, cur.symbol) + '/yr lost to competitors';
+        document.getElementById('out-monthly-rec').textContent = fmtMoney(monthlyRecovered, cur.symbol);
+        document.getElementById('out-jobs-saved').textContent = savedJobsMonth.toFixed(1) + ' recovered jobs / month';
+        document.getElementById('out-net-gain').textContent = fmtMoney(netGain, cur.symbol);
+        document.getElementById('out-roi-mult').textContent = roiMult.toFixed(1) + 'x gross return on plan';
+        document.getElementById('out-breakeven').textContent = breakevenJobs.toFixed(2) + ' jobs/mo';
+        document.getElementById('out-sms-ratio').textContent = 'Pass-through SMS ratio: ' + smsRatio.toFixed(1) + '%';
+
+        const snippet = [
+          'Missed-Call Revenue Audit for ' + biz,
+          '--------------------------------------------------',
+          'Inputs: ' + missedWeek + ' missed calls/wk | Avg ticket ' + fmtMoney(ticket, cur.symbol) + ' | Close rate ' + closePct + '%',
+          'Estimated Monthly Revenue Leak: ' + fmtMoney(monthlyLeak, cur.symbol) + ' (' + fmtMoney(annualLeak, cur.symbol) + '/year)',
+          '15-Second SMS Text-Back (' + recPct + '% save rate): ' + savedJobsMonth.toFixed(1) + ' saved jobs/mo = ' + fmtMoney(monthlyRecovered, cur.symbol) + '/mo',
+          'Care Plan + Pass-Through SMS Cost: ' + fmtMoney(totalMonthlyCost, cur.symbol) + '/mo (' + fmtMoney(fee, cur.symbol) + ' plan + ' + fmtMoney(smsCost, cur.symbol) + ' Twilio)',
+          'Projected Net Monthly Upside: ' + fmtMoney(netGain, cur.symbol) + '/mo (' + roiMult.toFixed(1) + 'x return; pays for itself in ' + breakevenJobs.toFixed(2) + ' jobs/mo)',
+          '',
+          'Generated by Lee Sinho Studio (https://leesinho52-spec.github.io/lee-sinho-demos/missed-call-calculator/)'
+        ].join('\n');
+        elSnippet.value = snippet;
+
+        const tiers = [
+          {
+            name: 'Tier 1: Basic Care',
+            price: Math.round(fee * 0.4),
+            scope: 'HTTPS backups, uptime monitoring, 30m monthly edits',
+            recFactor: 0.08
+          },
+          {
+            name: 'Tier 2: Care + Missed-Call Text-Back',
+            price: fee,
+            scope: 'Tier 1 + 15-sec Twilio SMS recovery + after-hours routing',
+            recFactor: recPct / 100
+          },
+          {
+            name: 'Tier 3: Growth + MCTB + Review Engine',
+            price: Math.round(fee * 1.8),
+            scope: 'Tier 2 + 5-star Google review router + quarterly CRO test',
+            recFactor: Math.min(0.75, (recPct / 100) * 1.25)
+          }
+        ];
+
+        elTbody.innerHTML = tiers.map(function (t) {
+          const estRec = monthlyLeak * t.recFactor;
+          const cost = t.price + (t.name.indexOf('Basic') !== -1 ? 0 : smsCost);
+          const net = estRec - cost;
+          const mult = cost > 0 ? (estRec / cost) : 0;
+          return (
+            '<tr>' +
+              '<th scope="row">' + t.name + '</th>' +
+              '<td data-label="Monthly Fee">' + fmtMoney(t.price, cur.symbol) + '/mo</td>' +
+              '<td data-label="Included Automation">' + t.scope + '</td>' +
+              '<td data-label="Est. Recovered / Mo">' + fmtMoney(estRec, cur.symbol) + '</td>' +
+              '<td data-label="Net Client Gain / Mo"><strong>' + fmtMoney(net, cur.symbol) + '</strong></td>' +
+              '<td data-label="Payback Multiple">' + mult.toFixed(1) + 'x</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.preset-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          const p = PRESETS[btn.getAttribute('data-preset')];
+          if (!p) return;
+          elMissed.value = String(p.missed);
+          elTicket.value = String(p.ticket);
+          elClose.value = String(p.close);
+          elRec.value = String(p.rec);
+          elFee.value = String(p.fee);
+          elSms.value = String(p.sms);
+          compute();
+          elStatus.textContent = 'Loaded ' + btn.textContent + ' benchmark preset.';
+        });
+      });
+
+      document.getElementById('leak-form').addEventListener('input', compute);
+      document.getElementById('leak-form').addEventListener('change', compute);
+      document.getElementById('leak-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        compute();
+      });
+
+      document.getElementById('copy-snippet-btn').addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(elSnippet.value).then(function () {
+            elStatus.textContent = 'Proposal snippet copied to clipboard.';
+          }).catch(function () {
+            elSnippet.select();
+            document.execCommand('copy');
+            elStatus.textContent = 'Proposal snippet copied to clipboard.';
+          });
+        } else {
+          elSnippet.select();
+          document.execCommand('copy');
+          elStatus.textContent = 'Proposal snippet copied to clipboard.';
+        }
+      });
+
+      document.getElementById('download-audit-btn').addEventListener('click', function () {
+        const blob = new Blob([elSnippet.value + '\n'], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'missed-call-revenue-audit.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        elStatus.textContent = 'Downloaded missed-call-revenue-audit.txt.';
+      });
+
+      compute();
+    })();
+  </script>
+</body>
+</html>
