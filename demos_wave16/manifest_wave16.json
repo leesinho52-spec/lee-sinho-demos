@@ -1,0 +1,119 @@
+{
+  "wave": 16,
+  "generated_at_utc": "2026-12-10T19:18:03Z",
+  "total_demos": 10,
+  "total_gross_usd": 3306.6,
+  "robots_policy": "noindex, nofollow",
+  "demos": [
+    {
+      "id": "124",
+      "business": "Comfort One Air Conditioning",
+      "market": "US",
+      "city": "Scottsdale, AZ",
+      "compliance_basis": "CAN-SPAM Opt-Out Compliant",
+      "gbp_5point_score": 80,
+      "fee_raw": "$350 USD",
+      "filename": "124_comfort_one_air_conditioning_state.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave16/124_comfort_one_air_conditioning_state.html"
+    },
+    {
+      "id": "125",
+      "business": "Palm Springs Dental Hialeah",
+      "market": "US",
+      "city": "Hialeah, FL",
+      "compliance_basis": "CAN-SPAM Opt-Out Compliant",
+      "gbp_5point_score": 50,
+      "fee_raw": "$350 USD",
+      "filename": "125_palm_springs_dental_hialeah_state_florida.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave16/125_palm_springs_dental_hialeah_state_florida.html"
+    },
+    {
+      "id": "126",
+      "business": "Dial One Mears Air Conditioning & Heating Inc",
+      "market": "US",
+      "city": "Phoenix, AZ",
+      "compliance_basis": "CAN-SPAM Opt-Out Compliant",
+      "gbp_5point_score": 65,
+      "fee_raw": "$350 USD",
+      "filename": "126_dial_one_mears_air_condition_state_arizona.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave16/126_dial_one_mears_air_condition_state_arizona.html"
+    },
+    {
+      "id": "127",
+      "business": "Delta Flow Limited",
+      "market": "UK",
+      "city": "Leeds",
+      "compliance_basis": "UK PECR Corporate Subscriber (Ltd/Limited)",
+      "gbp_5point_score": 80,
+      "fee_raw": "£280 GBP",
+      "filename": "127_delta_flow_limited_state.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave16/127_delta_flow_limited_state.html"
+    },
+    {
+      "id": "128",
+      "business": "LS1 Plumbing Ltd",
+      "market": "UK",
+      "city": "Leeds",
+      "compliance_basis": "UK PECR Corporate Subscriber (Ltd/Limited)",
+      "gbp_5point_score": 35,
+      "fee_raw": "£280 GBP",
+      "filename": "128_ls1_plumbing_ltd_state.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave16/128_ls1_plumbing_ltd_state.html"
+    },
+    {
+      "id": "129",
+      "business": "AH Electrical Services",
+      "market": "UK",
+      "city": "Manchester",
+      "compliance_basis": "UK PECR Corporate Subscriber (Ltd/Limited)",
+      "gbp_5point_score": 80,
+      "fee_raw": "£280 GBP",
+      "filename": "129_ah_electrical_services_state.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave16/129_ah_electrical_services_state.html"
+    },
+    {
+      "id": "130",
+      "business": "Kmelectric & Security",
+      "market": "AU",
+      "city": "Dulwich Hill, NSW",
+      "compliance_basis": "AU Spam Act 2003 Inferred B2B Consent",
+      "gbp_5point_score": 65,
+      "fee_raw": "A$450 AUD",
+      "filename": "130_kmelectric_security_state.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave16/130_kmelectric_security_state.html"
+    },
+    {
+      "id": "131",
+      "business": "Sydney Power Group",
+      "market": "AU",
+      "city": "Sydney, NSW",
+      "compliance_basis": "AU Spam Act 2003 Inferred B2B Consent",
+      "gbp_5point_score": 65,
+      "fee_raw": "A$450 AUD",
+      "filename": "131_sydney_power_group_state.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave16/131_sydney_power_group_state.html"
+    },
+    {
+      "id": "132",
+      "business": "Everest Drain & Plumbing",
+      "market": "CA",
+      "city": "Scarborough, ON",
+      "compliance_basis": "CA CASL Conspicuous Publication B2B",
+      "gbp_5point_score": 85,
+      "fee_raw": "C$420 CAD",
+      "filename": "132_everest_drain_plumbing_state_ontario.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave16/132_everest_drain_plumbing_state_ontario.html"
+    },
+    {
+      "id": "133",
+      "business": "Blue Men Plumbing",
+      "market": "CA",
+      "city": "Scarborough, ON",
+      "compliance_basis": "CA CASL Conspicuous Publication B2B",
+      "gbp_5point_score": 50,
+      "fee_raw": "C$420 CAD",
+      "filename": "133_blue_men_plumbing_state_ontario.html",
+      "live_url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave16/133_blue_men_plumbing_state_ontario.html"
+    }
+  ]
+}
