@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hybrid Retainer, ACH/CoF Cashflow & VN Affiliate Payout Optimizer | Lee Sinho Studio</title>
+  <meta name="description" content="Free zero-login planner to model Hybrid Agency Retainers, enforce mandatory ACH Backup Card-on-File and DSO under 30 days, compare Polar.sh Usage Meters vs Stripe Express VN, and rank Vietnam affiliate payout rails with Month-5 Impact GBP 25 rescue alerts.">
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/hybrid-retainer-cashflow-planner/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Hybrid Agency Retainer, ACH/CoF DSO Cashflow & VN Affiliate Payout Optimizer",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/hybrid-retainer-cashflow-planner/",
+        "dateModified": "2026-12-11",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Lee Sinho Studio",
+          "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+          "sameAs": [
+            "https://payhip.com/LeeSinhoStudio",
+            "https://github.com/leesinho52-spec"
+          ],
+          "knowsAbout": [
+            "Hybrid Agency Retainer and Performance Accelerator Pricing",
+            "ACH Bank Debit Mandatory Backup Card-on-File Clauses",
+            "Net-0 Advance Billing and DSO Under 30 Days",
+            "Polar.sh Usage Meters and Remote MCP Monetization",
+            "Vietnam Affiliate Payout Rails Dub USDC FirstPromoter Rewardful Impact",
+            "Impact GBP 25 Monthly Inactivity Fee Prevention",
+            "A2A Protocol v1.0.0 Agent Card Discovery",
+            "WebMCP registerTool Browser Agents"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why should solo agencies require a Backup Card-on-File whenever a client pays a retainer via ACH?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ACH bank debits offer lower fees on large retainers ($5,000+ per month, often capped around $5 on Stripe ACH), but settlement takes 3 to 5 business days and carries NSF return risk. Requiring a verified Backup Card-on-File in the SOW lets automated billing recover failed ACH debits cleanly and keeps Days Sales Outstanding (DSO) strictly under 30 days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can Vietnam affiliate publishers avoid Impact's GBP 25 monthly inactivity fee and excessive PayPal FX losses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prioritize Dub Partners USDC (0.5% fee, $10 minimum, settles in minutes) and FirstPromoter (0% platform fee via Crypto/Wise/PayPal) over commercial PayPal invoices (roughly 4.4% plus $0.30 plus 3.5% FX). On Impact, trigger an alert at Month 5 without payout so you either withdraw before Month 7 or close dormant accounts before the GBP 25 per month inactivity fee begins."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does Polar.sh Usage Meter billing beat direct Stripe billing for a solo developer in Vietnam?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Whenever you sell digital tools, license keys, or Remote MCP metered usage to global B2C buyers. Polar.sh Starter (5% plus $0.50 plus 1.5% international card, paying Vietnam via Stripe Connect Express) acts as Merchant of Record and handles destination VAT/GST across EU OSS, UK 20% VAT, Australia, and Canada automatically."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111a2e;
+      --panel-2: #0f172a;
+      --border: #243454;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.75rem; margin-block-end: 1.25rem; padding-block-end: 0.75rem; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; color: var(--accent); text-decoration: none; font-size: 1.05rem; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.92rem; }
+    .navlinks a { color: var(--muted); text-decoration: none; }
+    .navlinks a:hover, .navlinks a:focus-visible { color: var(--text); text-decoration: underline; }
+    .ftc-box {
+      background: #142238; border: 1px solid #2b446e; border-left: 4px solid var(--warn);
+      border-radius: 10px; padding: 0.9rem 1rem; margin-block-end: 1.25rem; font-size: 0.9rem; color: #e2e8f0;
+    }
+    .ftc-box a { color: #7dd3fc; font-weight: 600; }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; margin: 0 0 0.6rem; }
+    .lead { color: var(--muted); margin: 0 0 1.4rem; max-width: 82ch; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.25rem; align-items: start; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem;
+    }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1.2rem; color: var(--accent-2); }
+    .card h3 { margin: 1rem 0 0.45rem; font-size: 1rem; color: #e2e8f0; }
+    fieldset {
+      border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin: 0 0 1rem;
+    }
+    legend { padding: 0 0.5rem; font-weight: 700; color: var(--text); font-size: 0.95rem; }
+    .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; margin-block-end: 0.9rem; }
+    label { font-weight: 600; font-size: 0.92rem; color: #e2e8f0; }
+    .hint { display: block; font-size: 0.82rem; color: #94a3b8; margin-block-end: 0.15rem; }
+    input[type="text"], input[type="number"], select, textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 46px;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      border: 2px solid #475569;
+      background: var(--panel-2);
+      color: var(--text);
+      width: 100%;
+    }
+    input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, .table-wrapper:focus-visible {
+      outline: 3px solid var(--accent-2);
+      outline-offset: 2px;
+    }
+    :is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--danger);
+      background: #2b141a;
+    }
+    :is(:user-valid, .user-valid-fallback) {
+      border-color: #10b981;
+    }
+    .error-msg {
+      display: none;
+      color: #fca5a5;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-block-start: 0.2rem;
+    }
+    .error-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.1rem; height: 1.1rem; border-radius: 50%;
+      background: #dc2626; color: #fff; font-size: 0.75rem; font-weight: 800; margin-inline-end: 0.35rem;
+    }
+    :is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
+    .inline-choice { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; cursor: pointer; font-weight: 600; }
+    input[type="checkbox"] { accent-color: var(--accent); inline-size: 1.2rem; block-size: 1.2rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block-start: 0.75rem; }
+    button {
+      font: inherit; font-weight: 700; min-height: 46px; padding: 0.6rem 1rem;
+      border-radius: 10px; border: 1px solid transparent; cursor: pointer; font-size: 0.92rem;
+    }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-accent { background: #0284c7; color: #f8fafc; }
+    .btn-secondary { background: #1e293b; color: var(--text); border-color: #334155; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem; }
+    .kpi .k-lbl { font-size: 0.78rem; color: #94a3b8; }
+    .kpi .k-val { font-size: 1.28rem; font-weight: 800; color: var(--accent); margin-block-start: 0.2rem; }
+    .kpi .k-sub { font-size: 0.76rem; color: #cbd5e1; margin-block-start: 0.15rem; }
+    .status-stack { display: flex; flex-direction: column; gap: 0.5rem; margin-block-end: 0.9rem; }
+    .status-pill {
+      display: inline-block; padding: 0.35rem 0.8rem; border-radius: 999px; font-weight: 700; font-size: 0.86rem;
+      width: fit-content;
+    }
+    .pill-ok { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
+    .pill-warn { background: #451a03; color: #fcd34d; border: 1px solid #f59e0b; }
+    .pill-bad { background: #450a0a; color: #fca5a5; border: 1px solid #ef4444; }
+    .rescue-banner {
+      display: none; background: #450a0a; border: 1px solid #ef4444; border-left: 4px solid #f59e0b;
+      border-radius: 10px; padding: 0.75rem 0.9rem; font-size: 0.88rem; color: #fecaca;
+    }
+    .rescue-banner.active { display: block; }
+    pre.snippet {
+      white-space: pre-wrap; word-break: break-word; background: #070d1a; border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.9rem; font-size: 0.84rem; color: #e2e8f0; margin: 0.45rem 0 0.8rem;
+      max-height: 280px; overflow: auto;
+    }
+    details.json-box {
+      background: #0c1426; border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.85rem; margin-block-start: 0.75rem;
+    }
+    details.json-box summary { cursor: pointer; font-weight: 700; color: var(--accent-2); font-size: 0.9rem; }
+    .table-wrapper {
+      overflow: auto; max-inline-size: 100%; max-block-size: min(520px, 75vh);
+      container-type: inline-size; border: 1px solid var(--border); border-radius: 12px; margin-block-start: 1rem;
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.89rem; }
+    caption { text-align: left; font-weight: 700; padding: 0.85rem 1rem; background: #0f172a; color: var(--accent-2); }
+    thead { position: sticky; inset-block-start: 0; z-index: 2; background: #16223a; }
+    th, td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #111a2e; font-weight: 700; z-index: 1; }
+    table.payout-matrix {
+      --label-1: "Platform / Rail";
+      --label-2: "Optimal VN Method";
+      --label-3: "Fee & Cap Structure";
+      --label-4: "Speed & Min Payout";
+      --label-5: "2026 Guardrail";
+    }
+    @container (width < 600px) {
+      table.payout-matrix,
+      table.payout-matrix thead,
+      table.payout-matrix tbody,
+      table.payout-matrix tr,
+      table.payout-matrix th,
+      table.payout-matrix td {
+        display: block;
+      }
+      table.payout-matrix thead { display: none; }
+      table.payout-matrix tr {
+        margin-block-end: 1rem; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+      }
+      table.payout-matrix tbody th {
+        position: sticky; inset-block-start: 0; z-index: 2; background: #16223a;
+      }
+      table.payout-matrix td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: #94a3b8; }
+      table.payout-matrix td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: #94a3b8; }
+      table.payout-matrix td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: #94a3b8; }
+      table.payout-matrix td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 700; color: #94a3b8; }
+    }
+    .cta-note { font-size: 0.88rem; color: var(--muted); margin-block-start: 0.85rem; }
+    .cta-note a { color: #7dd3fc; font-weight: 600; }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
+      width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important;
+    }
+    footer { margin-block-start: 2rem; padding-block-start: 1rem; border-top: 1px solid var(--border); font-size: 0.86rem; color: #94a3b8; }
+    footer a { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../index.html">Lee Sinho Studio</a>
+      <nav class="navlinks" aria-label="Studio tools navigation">
+        <a href="../index.html">Hub</a>
+        <a href="../ai-deals/">AI Deals Hub</a>
+        <a href="../setup-service/">B2B Setup</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../pricing.md">pricing.md</a>
+      </nav>
+    </header>
+
+    <aside class="ftc-box" aria-label="Affiliate disclosure">
+      <strong>FTC 16 CFR Part 255 Disclosure:</strong> This calculator runs 100% locally in your browser with zero login and zero tracking. Partner links below (such as <a href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" rel="sponsored noopener noreferrer" target="_blank">Systeme.io (60% lifetime partner funnel)</a>) are affiliate links where Lee Sinho Studio may earn a commission at no extra cost to you. Financial and legal templates are educational; verify final SOW terms with counsel.
+    </aside>
+
+    <main>
+      <h1>Hybrid Agency Retainer, ACH/CoF DSO Cashflow & VN Affiliate Payout Optimizer</h1>
+      <p class="lead">Model a 60%-70% recurring Hybrid Retainer floor plus SQL/Booked-Call accelerators, enforce mandatory Backup Card-on-File for ACH billing and DSO under 30 days, compare Polar.sh Usage Meters against direct Stripe payouts, and rank Vietnam affiliate payout rails with Month-5 Impact GBP 25 inactivity rescue alerts. WebMCP-enabled.</p>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="form-heading">
+          <h2 id="form-heading">1. Configure Agency Billing, Polar Meter & Affiliate Inputs</h2>
+          <form id="cashflow-form" action="#results-panel" method="GET" aria-labelledby="form-heading" novalidate>
+            <fieldset>
+              <legend>Hybrid Retainer & Margin Floor</legend>
+              <div class="field">
+                <label for="pricing-model">Pricing Model <span aria-hidden="true">*</span></label>
+                <span id="pricing-model-hint" class="hint">Hybrid locks a delivery-covering base floor plus performance upside.</span>
+                <select id="pricing-model" name="pricing_model" aria-describedby="pricing-model-hint" required>
+                  <option value="HYBRID" selected>Hybrid (Base Retainer + Performance Accelerator)</option>
+                  <option value="FIXED_RETAINER">Fixed Monthly Retainer Only</option>
+                  <option value="PURE_PERFORMANCE">Pure Performance Only (High Cashflow Risk)</option>
+                </select>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="base-retainer">Base Retainer (USD/mo) <span aria-hidden="true">*</span></label>
+                  <span id="base-retainer-hint" class="hint">Range: $0 to $50,000 USD.</span>
+                  <input type="number" id="base-retainer" name="base_retainer_usd" value="3500" min="0" max="50000" step="50" inputmode="decimal" aria-describedby="base-retainer-hint" data-error="base-retainer-error" required>
+                  <span id="base-retainer-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter a monthly base retainer between 0 and 50,000 USD.</span>
+                </div>
+
+                <div class="field">
+                  <label for="delivery-cost">Direct Delivery Cost (USD/mo) <span aria-hidden="true">*</span></label>
+                  <span id="delivery-cost-hint" class="hint">Labor + tools not on client BYOK ($0 to $40,000).</span>
+                  <input type="number" id="delivery-cost" name="delivery_cost_usd" value="1400" min="0" max="40000" step="50" inputmode="decimal" aria-describedby="delivery-cost-hint" data-error="delivery-cost-error" required>
+                  <span id="delivery-cost-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter direct delivery cost between 0 and 40,000 USD.</span>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="qualified-units">Qualified SQLs / Booked Calls <span aria-hidden="true">*</span></label>
+                  <span id="qualified-units-hint" class="hint">Monthly verified units (0 to 500).</span>
+                  <input type="number" id="qualified-units" name="qualified_units" value="12" min="0" max="500" step="1" inputmode="numeric" aria-describedby="qualified-units-hint" data-error="qualified-units-error" required>
+                  <span id="qualified-units-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter qualified units between 0 and 500.</span>
+                </div>
+
+                <div class="field">
+                  <label for="bonus-unit">Bonus per SQL / Call (USD) <span aria-hidden="true">*</span></label>
+                  <span id="bonus-unit-hint" class="hint">Accelerator rate ($0 to $5,000).</span>
+                  <input type="number" id="bonus-unit" name="bonus_per_unit_usd" value="150" min="0" max="5000" step="10" inputmode="decimal" aria-describedby="bonus-unit-hint" data-error="bonus-unit-error" required>
+                  <span id="bonus-unit-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter bonus rate between 0 and 5,000 USD.</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>ACH / Backup Card-on-File & DSO Cashflow Guard</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="payment-rail">Primary Collection Rail <span aria-hidden="true">*</span></label>
+                  <span id="payment-rail-hint" class="hint">ACH suits $5,000+/mo retainers when paired with Backup CoF.</span>
+                  <select id="payment-rail" name="payment_rail" aria-describedby="payment-rail-hint" required>
+                    <option value="ACH" selected>ACH / Bank Debit (0.8% capped $5)</option>
+                    <option value="CARD_ON_FILE">Card-on-File (2.9% + $0.30, Smart Retries)</option>
+                    <option value="CONTRA_0PCT">Contra 0% Freelancer Fee (~$2 VND payout)</option>
+                    <option value="WIRE">International Wire ($25 flat est.)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="current-dso">Current DSO (Days) <span aria-hidden="true">*</span></label>
+                  <span id="current-dso-hint" class="hint">Agency guardrail: strictly under 30 days (0 to 120).</span>
+                  <input type="number" id="current-dso" name="current_dso_days" value="6" min="0" max="120" step="1" inputmode="numeric" aria-describedby="current-dso-hint" data-error="current-dso-error" required>
+                  <span id="current-dso-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter DSO days between 0 and 120.</span>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="days-overdue">Invoice Days Overdue <span aria-hidden="true">*</span></label>
+                  <span id="days-overdue-hint" class="hint">Day 7+ triggers 1.5% late fee; Day 14+ pauses work.</span>
+                  <input type="number" id="days-overdue" name="invoice_days_overdue" value="0" min="0" max="90" step="1" inputmode="numeric" aria-describedby="days-overdue-hint" data-error="days-overdue-error" required>
+                  <span id="days-overdue-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter overdue days between 0 and 90.</span>
+                </div>
+
+                <div class="field">
+                  <label for="cash-buffer">Cash Buffer (Months) <span aria-hidden="true">*</span></label>
+                  <span id="cash-buffer-hint" class="hint">Recommended floor: 2 to 3 months (0 to 24).</span>
+                  <input type="number" id="cash-buffer" name="cash_buffer_months" value="2.5" min="0" max="24" step="0.5" inputmode="decimal" aria-describedby="cash-buffer-hint" data-error="cash-buffer-error" required>
+                  <span id="cash-buffer-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter cash buffer between 0 and 24 months.</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="inline-choice" for="backup-cof">
+                  <input type="checkbox" id="backup-cof" name="backup_card_on_file" checked>
+                  Mandatory Backup Card-on-File (CoF) authorized on SOW for ACH recovery
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Polar.sh Usage Meter & VN Affiliate Payout Optimizer</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="polar-buyers">Polar.sh Active Buyers / Mo <span aria-hidden="true">*</span></label>
+                  <span id="polar-buyers-hint" class="hint">Remote MCP / SaaS subscribers (0 to 5,000).</span>
+                  <input type="number" id="polar-buyers" name="monthly_active_buyers" value="30" min="0" max="5000" step="1" inputmode="numeric" aria-describedby="polar-buyers-hint" data-error="polar-buyers-error" required>
+                  <span id="polar-buyers-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter active buyers between 0 and 5,000.</span>
+                </div>
+
+                <div class="field">
+                  <label for="polar-base">Polar Base Price (USD/mo) <span aria-hidden="true">*</span></label>
+                  <span id="polar-base-hint" class="hint">Per-buyer monthly fee ($5 to $999).</span>
+                  <input type="number" id="polar-base" name="base_subscription_usd" value="29" min="5" max="999" step="1" inputmode="decimal" aria-describedby="polar-base-hint" data-error="polar-base-error" required>
+                  <span id="polar-base-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter subscription price between 5 and 999 USD.</span>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="overage-units">Overage Units / Buyer <span aria-hidden="true">*</span></label>
+                  <span id="overage-units-hint" class="hint">Metered MCP calls above included quota ($12/1k).</span>
+                  <input type="number" id="overage-units" name="overage_units_per_buyer" value="800" min="0" max="100000" step="100" inputmode="numeric" aria-describedby="overage-units-hint" data-error="overage-units-error" required>
+                  <span id="overage-units-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter overage units between 0 and 100,000.</span>
+                </div>
+
+                <div class="field">
+                  <label for="aff-payout">Affiliate Payout Amount (USD) <span aria-hidden="true">*</span></label>
+                  <span id="aff-payout-hint" class="hint">Amount to compare Dub vs FP vs Rewardful vs Impact.</span>
+                  <input type="number" id="aff-payout" name="pending_payout_usd" value="350" min="10" max="50000" step="10" inputmode="decimal" aria-describedby="aff-payout-hint" data-error="aff-payout-error" required>
+                  <span id="aff-payout-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter payout amount between 10 and 50,000 USD.</span>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="impact-months">Impact Months Without Payout <span aria-hidden="true">*</span></label>
+                  <span id="impact-months-hint" class="hint">Month 5+ triggers GBP 25/mo rescue alert (0 to 24).</span>
+                  <input type="number" id="impact-months" name="impact_months_since_last_payout" value="5" min="0" max="24" step="1" inputmode="numeric" aria-describedby="impact-months-hint" data-error="impact-months-error" required>
+                  <span id="impact-months-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter months inactive between 0 and 24.</span>
+                </div>
+
+                <div class="field">
+                  <label for="impact-balance">Impact Unpaid Balance (USD) <span aria-hidden="true">*</span></label>
+                  <span id="impact-balance-hint" class="hint">Current Impact balance ($0 to $20,000).</span>
+                  <input type="number" id="impact-balance" name="impact_balance_usd" value="85" min="0" max="20000" step="5" inputmode="decimal" aria-describedby="impact-balance-hint" data-error="impact-balance-error" required>
+                  <span id="impact-balance-error" class="error-msg"><span class="error-badge" role="img" aria-label="Error">!</span>Enter Impact balance between 0 and 20,000 USD.</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="btn-row">
+              <button type="submit" class="btn-primary">Run Cashflow & Payout Plan</button>
+              <button type="button" id="copy-sow-btn" class="btn-accent">Copy SOW Hybrid & ACH-CoF Clauses</button>
+              <button type="button" id="export-json-btn" class="btn-secondary">Export JSON Plan</button>
+              <button type="reset" class="btn-secondary">Reset Defaults</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="results-panel" class="card" aria-labelledby="results-heading">
+          <h2 id="results-heading">2. Live Cashflow Guardrails, Polar MoR & VN Rail Verdict</h2>
+          <div class="status-stack">
+            <div id="status-pill" class="status-pill pill-ok" role="status" aria-live="polite">PASS: Hybrid Auto-Billing Ready</div>
+            <div id="impact-rescue-banner" class="rescue-banner" role="alert"></div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="k-lbl">Monthly Hybrid Total</div>
+              <div id="kpi-total" class="k-val">$5,300</div>
+              <div id="kpi-net-rail" class="k-sub">Net after rail: $5,295</div>
+            </div>
+            <div class="kpi">
+              <div class="k-lbl">Gross Margin</div>
+              <div id="kpi-margin" class="k-val">73.6%</div>
+              <div id="kpi-margin-band" class="k-sub">Target: 30%-50%+</div>
+            </div>
+            <div class="kpi">
+              <div class="k-lbl">Recurring Share</div>
+              <div id="kpi-recurring" class="k-val">66.0%</div>
+              <div id="kpi-recurring-band" class="k-sub">Target: 60%-70%</div>
+            </div>
+            <div class="kpi">
+              <div class="k-lbl">DSO & Late Fee</div>
+              <div id="kpi-dso" class="k-val">6d / $0</div>
+              <div id="kpi-dunning" class="k-sub">Net-0 Current</div>
+            </div>
+            <div class="kpi">
+              <div class="k-lbl">Polar.sh Net VN / Mo</div>
+              <div id="kpi-polar" class="k-val">$1,054.15</div>
+              <div id="kpi-polar-tier" class="k-sub">POLAR_STARTER_MOR</div>
+            </div>
+            <div class="kpi">
+              <div class="k-lbl">#1 VN Affiliate Rail</div>
+              <div id="kpi-aff" class="k-val">Dub USDC</div>
+              <div id="kpi-aff-save" class="k-sub">0.5% fee / Minutes</div>
+            </div>
+          </div>
+
+          <h3>Ready-to-Paste SOW Hybrid Retainer & ACH Mandatory CoF Clauses</h3>
+          <pre id="sow-output" class="snippet"></pre>
+
+          <h3>Polar.sh Usage Meter vs Stripe Direct & VN Affiliate Rail Comparison</h3>
+          <pre id="rails-output" class="snippet"></pre>
+
+          <details class="json-box">
+            <summary>Inspect Machine-Readable JSON Plan (WebMCP Output)</summary>
+            <pre id="json-preview" class="snippet"></pre>
+          </details>
+
+          <p class="cta-note">
+            Want the 2 Node.js verified n8n workflows (#23 & #24), SOW JSON pack, and 2026 VN Affiliate Playbook? Visit <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Lee Sinho Studio Payhip Store</a> or build your automated client onboarding funnel with <a href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" rel="sponsored noopener noreferrer" target="_blank">Systeme.io (Free Tier)</a>.
+          </p>
+        </section>
+      </div>
+
+      <section class="card" style="margin-block-start:1.25rem;" aria-labelledby="matrix-caption">
+        <h2>3. 2026 Vietnam Affiliate Payout & Polar.sh MoR Rail Comparison Matrix</h2>
+        <div tabindex="0" role="region" aria-labelledby="matrix-caption" class="table-wrapper">
+          <table class="payout-matrix">
+            <caption id="matrix-caption">Ranked Cross-Border Payout Rails for Vietnam Solo Agencies & Affiliates (2026)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Platform / Rail</th>
+                <th scope="col">Optimal VN Method</th>
+                <th scope="col">Fee & Cap Structure</th>
+                <th scope="col">Speed & Min Payout</th>
+                <th scope="col">2026 Guardrail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">#1 Dub Partners (Dub.co, Firecrawl, Fillout, beehiiv)</th>
+                <td>USDC Stablecoin</td>
+                <td>0.5% transaction fee</td>
+                <td>Minutes / $10 min</td>
+                <td>Avoid international bank EFT (up to 15 business days + hidden FX)</td>
+              </tr>
+              <tr>
+                <th scope="row">#2 FirstPromoter (ContentStudio, Scalenut, Senja)</th>
+                <td>Crypto / Wise / PayPal</td>
+                <td>0% platform fee (merchant rail ~0%-2%)</td>
+                <td>Instant to 3 days / ~$50 min</td>
+                <td>Confirm merchant covers PayPal Mass Payout or enable Wise/Crypto</td>
+              </tr>
+              <tr>
+                <th scope="row">#3 Rewardful (Taplio, Podia, Typefully, Klap)</th>
+                <td>Wise / PayPal Mass Payout</td>
+                <td>0% core fee (merchant pays 3% Managed Payouts)</td>
+                <td>Monthly batch / ~$50 min</td>
+                <td>Never withdraw via PayPal Commercial (~4.4% + $0.30 + ~3.5% FX)</td>
+              </tr>
+              <tr>
+                <th scope="row">#4 Impact (HubSpot, Semrush, Shopify, Envato)</th>
+                <td>PayPal / Local EFT</td>
+                <td>2% capped at $20 (PayPal)</td>
+                <td>3-5 business days / $10-$50 min</td>
+                <td>URGENT: GBP 25/mo inactivity fee starts Month 7 after 6 inactive months</td>
+              </tr>
+              <tr>
+                <th scope="row">Polar.sh MoR (Usage Meters / Remote MCP)</th>
+                <td>Stripe Connect Express VN</td>
+                <td>Starter: 5% + $0.50 + 1.5% intl card (Pro: $29/mo + 4% + $0.40)</td>
+                <td>Express payout / Global B2C MoR</td>
+                <td>100% global B2C VAT/GST shield; beats direct Stripe for retail EU/UK sales</td>
+              </tr>
+              <tr>
+                <th scope="row">Agency ACH + Backup CoF (Stripe Billing)</th>
+                <td>ACH Bank Debit + Backup Card</td>
+                <td>~0.8% capped at $5 (ACH) vs 2.9% + $0.30 (Card)</td>
+                <td>3-5 business days ACH / Instant CoF</td>
+                <td>BLOCK ACH unless Backup Card-on-File is signed in SOW; enforce DSO &lt; 30d</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built by Lee Sinho Studio (2026-12-11) | Zero-Gate Client-Side Utility | <a href="../index.html">Back to Launchpad</a> | <a href="../llms.txt">llms.txt</a> | <a href="../pricing.md">pricing.md</a></p>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // Modern Web Guidance: Accessible Error Announcement synchronized with :user-invalid
+    const linkError = (el, shown) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute("aria-describedby") || "")
+        .split(/\s+/)
+        .filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+      else el.removeAttribute("aria-describedby");
+    };
+
+    const announcer = document.createElement("div");
+    announcer.setAttribute("aria-live", "polite");
+    announcer.classList.add("visually-hidden");
+    document.body.append(announcer);
+    let announceTimer;
+    let announcedField;
+
+    const spokenText = (node) => {
+      const copy = node.cloneNode(true);
+      copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+      copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => {
+        n.replaceWith(n.getAttribute("aria-label") + ": ");
+      });
+      return copy.textContent.replace(/\s+/g, " ").trim();
+    };
+
+    const announceError = (el) => {
+      const err = document.getElementById(el.dataset.error);
+      if (!err) return;
+      const lbl = el.labels && el.labels[0] ? spokenText(el.labels[0]) + ": " : "";
+      clearTimeout(announceTimer);
+      announcer.textContent = "";
+      announcedField = el;
+      announceTimer = setTimeout(() => {
+        announcer.textContent = lbl + spokenText(err);
+      }, 500);
+    };
+
+    const flagged = new WeakSet();
+    const announced = new WeakSet();
+    const supportsUserInvalid = typeof CSS !== "undefined" && CSS.supports && CSS.supports("selector(:user-invalid)");
+
+    const syncAria = (el, shouldAnnounce = false) => {
+      if (!el || !el.matches || !el.matches("input, select, textarea")) return;
+      const invalid = supportsUserInvalid
+        ? el.matches(":user-invalid")
+        : el.classList.contains("user-invalid-fallback");
+      if (invalid) {
+        if (shouldAnnounce && !announced.has(el)) {
+          announceError(el);
+          announced.add(el);
+        }
+        el.setAttribute("aria-invalid", "true");
+        linkError(el, true);
+        flagged.add(el);
+      } else if (flagged.has(el) || el.getAttribute("aria-invalid") !== "true") {
+        el.setAttribute("aria-invalid", "false");
+        linkError(el, false);
+        flagged.delete(el);
+        announced.delete(el);
+        if (announcedField === el) {
+          clearTimeout(announceTimer);
+          announcer.textContent = "";
+        }
+      }
+    };
+
+    const form = document.getElementById("cashflow-form");
+    form.querySelectorAll("input, select, textarea").forEach((el) => syncAria(el));
+
+    if (!supportsUserInvalid) {
+      const dirty = new WeakMap();
+      const updateFallback = (input) => {
+        if (!input.validity) return;
+        const ok = input.validity.valid;
+        input.classList.toggle("user-invalid-fallback", !ok);
+        input.classList.toggle("user-valid-fallback", ok);
+        syncAria(input, !ok);
+      };
+      form.addEventListener("blur", (e) => {
+        const s = dirty.get(e.target) || { touched: false, blurred: false };
+        s.blurred = true;
+        dirty.set(e.target, s);
+        if (s.touched) updateFallback(e.target);
+      }, true);
+      form.addEventListener("input", (e) => {
+        const s = dirty.get(e.target) || { touched: false, blurred: false };
+        s.touched = true;
+        dirty.set(e.target, s);
+        if (s.blurred) updateFallback(e.target);
+      });
+      form.addEventListener("invalid", (e) => {
+        dirty.set(e.target, { touched: true, blurred: true });
+        updateFallback(e.target);
+      }, true);
+    } else {
+      form.addEventListener("blur", (e) => syncAria(e.target, true), true);
+      form.addEventListener("input", (e) => {
+        if (e.target.hasAttribute("aria-invalid")) syncAria(e.target);
+      });
+      form.addEventListener("change", (e) => syncAria(e.target, true), true);
+      form.addEventListener("invalid", (e) => {
+        announced.add(e.target);
+        syncAria(e.target);
+      }, true);
+    }
+
+    function computePlan(params) {
+      const pricingModel = String(params.pricing_model || "HYBRID").toUpperCase();
+      const baseRaw = Math.max(0, Number(params.base_retainer_usd ?? 3500));
+      const effectiveBase = pricingModel === "PURE_PERFORMANCE" ? 0 : baseRaw;
+      const deliveryCost = Math.max(0, Number(params.delivery_cost_usd ?? 1400));
+      const qualifiedUnits = Math.max(0, Number(params.qualified_units ?? 12));
+      const bonusPerUnit = Math.max(0, Number(params.bonus_per_unit_usd ?? 150));
+      const performanceBonus = pricingModel === "FIXED_RETAINER" ? 0 : Number((qualifiedUnits * bonusPerUnit).toFixed(2));
+      const totalInvoice = Number((effectiveBase + performanceBonus).toFixed(2));
+
+      const grossProfit = Number((totalInvoice - deliveryCost).toFixed(2));
+      const grossMarginPct = totalInvoice > 0 ? Number(((grossProfit / totalInvoice) * 100).toFixed(1)) : 0;
+      const recurringRatioPct = totalInvoice > 0 ? Number(((effectiveBase / totalInvoice) * 100).toFixed(1)) : 0;
+      const baseCoversDelivery = effectiveBase >= deliveryCost;
+
+      const paymentRail = String(params.payment_rail || "ACH").toUpperCase();
+      const backupCof = Boolean(params.backup_card_on_file);
+      const currentDso = Math.max(0, Number(params.current_dso_days ?? 6));
+      const daysOverdue = Math.max(0, Number(params.invoice_days_overdue ?? 0));
+      const cashBuffer = Math.max(0, Number(params.cash_buffer_months ?? 2.5));
+
+      const lateFeeTriggered = daysOverdue >= 7;
+      const lateFeeUsd = lateFeeTriggered ? Number((totalInvoice * 0.015).toFixed(2)) : 0;
+      const grandTotal = Number((totalInvoice + lateFeeUsd).toFixed(2));
+
+      let railFeeUsd = 0;
+      if (paymentRail === "ACH") railFeeUsd = Number(Math.min(5, grandTotal * 0.008).toFixed(2));
+      else if (paymentRail === "CARD_ON_FILE") railFeeUsd = Number((grandTotal * 0.029 + 0.30).toFixed(2));
+      else if (paymentRail === "CONTRA_0PCT") railFeeUsd = grandTotal > 0 ? 2 : 0;
+      else railFeeUsd = grandTotal > 0 ? 25 : 0;
+      const netCollectedUsd = Number(Math.max(0, grandTotal - railFeeUsd).toFixed(2));
+
+      const blockers = [];
+      const warnings = [];
+      let achStatus = "PASS_DIRECT_RAIL";
+
+      if (pricingModel === "PURE_PERFORMANCE") {
+        blockers.push("BLOCK: Pure performance shifts funnel risk onto your fixed costs. Add a cost-covering Base Retainer.");
+      }
+      if (paymentRail === "ACH" && !backupCof) {
+        achStatus = "BLOCK_REQUIRE_COF";
+        blockers.push("BLOCK: ACH without Mandatory Backup Card-on-File. Collect Backup CoF in SOW before enabling ACH.");
+      } else if (paymentRail === "ACH") {
+        achStatus = "PASS_ACH_WITH_BACKUP_COF";
+      } else if (paymentRail === "CARD_ON_FILE") {
+        achStatus = "PASS_CARD_ON_FILE_INSTANT";
+      }
+      if (grossMarginPct < 30) {
+        blockers.push("BLOCK: Gross margin (" + grossMarginPct + "%) is below 30%. Reprice floor or shift APIs to client BYOK.");
+      }
+      if (pricingModel === "HYBRID" && !baseCoversDelivery) {
+        blockers.push("HOLD: Base Retainer ($" + effectiveBase + ") is below direct delivery cost ($" + deliveryCost + ").");
+      }
+      if (currentDso >= 30) {
+        blockers.push("HOLD: DSO (" + currentDso + "d) reached 30+ days. Enforce Net-0 advance billing & Backup CoF recovery.");
+      }
+      if (recurringRatioPct < 60) {
+        warnings.push("WARN: Recurring share (" + recurringRatioPct + "%) is under the 60%-70% stability target.");
+      }
+      if (cashBuffer < 2 && pricingModel !== "FIXED_RETAINER") {
+        warnings.push("WARN: Cash buffer (" + cashBuffer + " mo) is below the 2-3 month safety target.");
+      }
+
+      let dunningStage = "Net-0 Current";
+      if (daysOverdue >= 14) dunningStage = "Day 14+: Pause Work & Charge Backup CoF";
+      else if (daysOverdue >= 7) dunningStage = "Day 7+: 1.5% Late Fee Applied";
+      else if (daysOverdue >= 1) dunningStage = "Grace Reminder (Days 1-6)";
+
+      let statusText = "PASS: Hybrid Auto-Billing Ready";
+      let pillClass = "pill-ok";
+      if (blockers.length > 0) {
+        statusText = blockers[0].startsWith("BLOCK") ? "BLOCKED: Resolve Cashflow / ACH CoF Guardrail" : "HOLD: Fix Margin or DSO Before Billing";
+        pillClass = blockers[0].startsWith("BLOCK") ? "pill-bad" : "pill-warn";
+      } else if (warnings.length > 0 || lateFeeTriggered) {
+        statusText = lateFeeTriggered ? "ACTION: Day-7+ Late Fee Triggered ($" + lateFeeUsd + ")" : "PASS WITH WARNINGS: Check Recurring Ratio / Buffer";
+        pillClass = "pill-warn";
+      }
+
+      // Polar.sh Usage Meter & Remote MCP math
+      const buyers = Math.max(0, Number(params.monthly_active_buyers ?? 30));
+      const polarBase = Math.max(0, Number(params.base_subscription_usd ?? 29));
+      const overageUnits = Math.max(0, Number(params.overage_units_per_buyer ?? 800));
+      const overageUsdPerBuyer = Number(((overageUnits / 1000) * 12).toFixed(2));
+      const grossPerBuyer = Number((polarBase + overageUsdPerBuyer).toFixed(2));
+      const polarGrossMrr = Number((grossPerBuyer * buyers).toFixed(2));
+      const expressVnPayout = polarGrossMrr > 0 ? Number((polarGrossMrr * 0.01 + 2).toFixed(2)) : 0;
+      const polarStarterFee = Number(((grossPerBuyer * 0.065 + 0.50) * buyers).toFixed(2));
+      const polarStarterNet = Number(Math.max(0, polarGrossMrr - polarStarterFee - expressVnPayout).toFixed(2));
+      const polarProFee = polarGrossMrr > 0 ? Number((29 + (grossPerBuyer * 0.055 + 0.40) * buyers).toFixed(2)) : 0;
+      const polarProNet = Number(Math.max(0, polarGrossMrr - polarProFee - expressVnPayout).toFixed(2));
+      const stripeDirectFee = Number(((grossPerBuyer * 0.044 + 0.30) * buyers).toFixed(2));
+      const stripeDirectNet = Number(Math.max(0, polarGrossMrr - stripeDirectFee - expressVnPayout).toFixed(2));
+      const recommendedPolarTier = polarProNet > polarStarterNet ? "POLAR_PRO_MOR" : "POLAR_STARTER_MOR";
+      const polarBestNet = Math.max(polarStarterNet, polarProNet);
+
+      // VN Affiliate Payout Rail Optimizer + Impact Month-5 Rescue
+      const affAmt = Math.max(10, Number(params.pending_payout_usd ?? 350));
+      const impactMonths = Math.max(0, Number(params.impact_months_since_last_payout ?? 5));
+      const impactBal = Math.max(0, Number(params.impact_balance_usd ?? 85));
+
+      const dubFee = Number((affAmt * 0.005).toFixed(2));
+      const fpFee = 0;
+      const rewardfulWiseEst = Number((affAmt * 0.01).toFixed(2));
+      const impactFee = Number(Math.min(20, affAmt * 0.02).toFixed(2));
+      const paypalCommTrap = Number((affAmt * 0.044 + 0.30 + affAmt * 0.035).toFixed(2));
+      const savingsVsPaypal = Number(Math.max(0, paypalCommTrap - dubFee).toFixed(2));
+
+      const impactRescue = impactMonths >= 5;
+      const impactAlertCode = impactRescue ? "IMPACT_GBP25_INACTIVITY_RESCUE" : "IMPACT_ACCOUNT_SAFE";
+      const monthsLeft = Math.max(0, 7 - impactMonths);
+      const impactAdvice = impactRescue
+        ? (impactBal >= 10
+          ? "URGENT IMPACT_GBP25_INACTIVITY_RESCUE (" + impactMonths + " months inactive, " + monthsLeft + " mo before Month-7 GBP 25/mo fee): Withdraw $" + impactBal + " immediately via PayPal/EFT to reset the 6-month clock."
+          : "URGENT IMPACT_GBP25_INACTIVITY_RESCUE (" + impactMonths + " months inactive): Balance ($" + impactBal + ") is under $10 threshold. Concentrate 1-2 active offers this month or close the dormant Impact account before Month 7.")
+        : "Impact inactivity status SAFE (" + impactMonths + "/6 months). Next checkpoint at Month 5.";
+
+      const sowClauses = [
+        "1. HYBRID RETAINER & PERFORMANCE ACCELERATOR:",
+        "Client pays a monthly Base Retainer of $" + effectiveBase.toLocaleString("en-US") + " USD due Net-0 in advance plus $" + bonusPerUnit + " USD per verified SQL/Booked Call (projected " + qualifiedUnits + " units = $" + performanceBonus.toLocaleString("en-US") + " USD metered item at cycle close).",
+        "",
+        "2. ACH BANK DEBIT & MANDATORY BACKUP CARD-ON-FILE (CoF):",
+        "Payment rail: " + paymentRail + " (" + achStatus + "). Where ACH settlement is selected, Client must authorize a verified Backup Credit/Debit Card-on-File prior to kickoff. Returned (NSF) or unpaid ACH invoices automatically fall back to Backup CoF via Smart Retries.",
+        "",
+        "3. NET-0 ADVANCE BILLING, DSO < 30 DAYS & DAY-7 LATE FEE:",
+        "Invoices unpaid 7 calendar days past due accrue a 1.5% monthly late fee ($" + lateFeeUsd + " current). Accounts 14 days overdue pause delivery automatically so agency DSO stays strictly under 30 days. Third-party LLM/API costs run on Client BYOK pass-through."
+      ].join("\n");
+
+      const railsSummary = [
+        "POLAR.SH USAGE METER & REMOTE MCP (" + buyers + " buyers x $" + grossPerBuyer.toFixed(2) + "/mo = $" + polarGrossMrr.toLocaleString("en-US") + " Gross MRR):",
+        "- Polar.sh Starter MoR (5% + $0.50 + 1.5% intl + Stripe Express VN): Net $" + polarStarterNet.toLocaleString("en-US") + "/mo [100% Global B2C VAT/GST Shield]",
+        "- Polar.sh Pro MoR ($29/mo + 4% + $0.40 + 1.5% intl + Express VN): Net $" + polarProNet.toLocaleString("en-US") + "/mo [Recommended: " + recommendedPolarTier + "]",
+        "- Stripe Direct VN (2.9% + $0.30 + 1.5% intl): Est. $" + stripeDirectNet.toLocaleString("en-US") + "/mo [UNSAFE FOR GLOBAL B2C: NO VAT/GST MoR SHIELD]",
+        "",
+        "VN AFFILIATE PAYOUT RANKING (for $" + affAmt.toLocaleString("en-US") + " payout):",
+        "1. Dub Partners (USDC): Fee $" + dubFee.toFixed(2) + " (0.5%, min $10, Minutes) -> Net $" + (affAmt - dubFee).toFixed(2) + " [Saves $" + savingsVsPaypal.toFixed(2) + " vs PayPal Commercial]",
+        "2. FirstPromoter (Crypto/Wise/PayPal): Platform Fee $0.00 -> Net $" + affAmt.toFixed(2) + " (merchant rail 0%-2%)",
+        "3. Rewardful (Wise/PayPal Mass): Est. Wise FX $" + rewardfulWiseEst.toFixed(2) + " -> Net $" + (affAmt - rewardfulWiseEst).toFixed(2) + " (avoid $" + paypalCommTrap.toFixed(2) + " PayPal Commercial trap)",
+        "4. Impact (PayPal/EFT): Fee $" + impactFee.toFixed(2) + " (2% cap $20) -> Net $" + (affAmt - impactFee).toFixed(2) + " | " + impactAlertCode
+      ].join("\n");
+
+      return {
+        generated_date: "2026-12-11",
+        status_text: statusText,
+        pill_class: pillClass,
+        safe_to_bill: blockers.length === 0,
+        pricing_model: pricingModel,
+        base_retainer_usd: effectiveBase,
+        performance_bonus_usd: performanceBonus,
+        total_invoice_usd: totalInvoice,
+        late_fee_triggered: lateFeeTriggered,
+        late_fee_usd: lateFeeUsd,
+        grand_total_due_usd: grandTotal,
+        payment_rail: paymentRail,
+        backup_card_on_file: backupCof,
+        ach_cof_status: achStatus,
+        estimated_rail_fee_usd: railFeeUsd,
+        net_collected_usd: netCollectedUsd,
+        gross_margin_pct: grossMarginPct,
+        recurring_ratio_pct: recurringRatioPct,
+        current_dso_days: currentDso,
+        dunning_stage: dunningStage,
+        blockers,
+        warnings,
+        polar_meter: {
+          gross_mrr_usd: polarGrossMrr,
+          starter_net_vn_usd: polarStarterNet,
+          pro_net_vn_usd: polarProNet,
+          stripe_direct_net_usd: stripeDirectNet,
+          recommended_tier: recommendedPolarTier,
+          best_net_vn_usd: polarBestNet
+        },
+        vn_affiliate_payout: {
+          pending_payout_usd: affAmt,
+          top_rail: "Dub Partners (USDC 0.5%)",
+          dub_usdc_fee_usd: dubFee,
+          firstpromoter_platform_fee_usd: fpFee,
+          rewardful_wise_est_usd: rewardfulWiseEst,
+          impact_fee_usd: impactFee,
+          savings_vs_paypal_commercial_usd: savingsVsPaypal,
+          impact_rescue_alert: impactRescue,
+          impact_alert_code: impactAlertCode,
+          impact_advice: impactAdvice
+        },
+        sow_clauses_text: sowClauses,
+        rails_summary_text: railsSummary
+      };
+    }
+
+    function readFormParams() {
+      const fd = new FormData(form);
+      return {
+        pricing_model: fd.get("pricing_model") || "HYBRID",
+        base_retainer_usd: Number(fd.get("base_retainer_usd") || 0),
+        delivery_cost_usd: Number(fd.get("delivery_cost_usd") || 0),
+        qualified_units: Number(fd.get("qualified_units") || 0),
+        bonus_per_unit_usd: Number(fd.get("bonus_per_unit_usd") || 0),
+        payment_rail: fd.get("payment_rail") || "ACH",
+        backup_card_on_file: document.getElementById("backup-cof").checked,
+        current_dso_days: Number(fd.get("current_dso_days") || 0),
+        invoice_days_overdue: Number(fd.get("invoice_days_overdue") || 0),
+        cash_buffer_months: Number(fd.get("cash_buffer_months") || 0),
+        monthly_active_buyers: Number(fd.get("monthly_active_buyers") || 0),
+        base_subscription_usd: Number(fd.get("base_subscription_usd") || 29),
+        overage_units_per_buyer: Number(fd.get("overage_units_per_buyer") || 0),
+        pending_payout_usd: Number(fd.get("pending_payout_usd") || 350),
+        impact_months_since_last_payout: Number(fd.get("impact_months_since_last_payout") || 0),
+        impact_balance_usd: Number(fd.get("impact_balance_usd") || 0)
+      };
+    }
+
+    let latestPlan = null;
+
+    function render(res) {
+      latestPlan = res;
+      const pill = document.getElementById("status-pill");
+      pill.textContent = res.status_text;
+      pill.className = "status-pill " + res.pill_class;
+
+      const banner = document.getElementById("impact-rescue-banner");
+      if (res.vn_affiliate_payout.impact_rescue_alert) {
+        banner.textContent = res.vn_affiliate_payout.impact_advice;
+        banner.classList.add("active");
+      } else {
+        banner.textContent = "";
+        banner.classList.remove("active");
+      }
+
+      document.getElementById("kpi-total").textContent = "$" + res.total_invoice_usd.toLocaleString("en-US");
+      document.getElementById("kpi-net-rail").textContent = "Net after " + res.payment_rail + ": $" + res.net_collected_usd.toLocaleString("en-US");
+      document.getElementById("kpi-margin").textContent = res.gross_margin_pct + "%";
+      document.getElementById("kpi-margin-band").textContent = res.gross_margin_pct >= 50 ? "Strong (50%+)" : (res.gross_margin_pct >= 30 ? "Healthy (30%-50%)" : "Below 30% floor");
+      document.getElementById("kpi-recurring").textContent = res.recurring_ratio_pct + "%";
+      document.getElementById("kpi-recurring-band").textContent = res.recurring_ratio_pct >= 60 ? "Stable (>=60% floor)" : "Volatile (<60%)";
+      document.getElementById("kpi-dso").textContent = res.current_dso_days + "d / $" + res.late_fee_usd;
+      document.getElementById("kpi-dunning").textContent = res.dunning_stage;
+      document.getElementById("kpi-polar").textContent = "$" + res.polar_meter.best_net_vn_usd.toLocaleString("en-US");
+      document.getElementById("kpi-polar-tier").textContent = res.polar_meter.recommended_tier;
+      document.getElementById("kpi-aff").textContent = "Dub USDC";
+      document.getElementById("kpi-aff-save").textContent = "Saves $" + res.vn_affiliate_payout.savings_vs_paypal_commercial_usd + " vs PayPal";
+
+      const guardText = (res.blockers.length || res.warnings.length)
+        ? "GUARDRAILS:\n" + res.blockers.concat(res.warnings).map((x) => "- " + x).join("\n") + "\n\n"
+        : "";
+      document.getElementById("sow-output").textContent = guardText + res.sow_clauses_text;
+      document.getElementById("rails-output").textContent = res.rails_summary_text;
+      document.getElementById("json-preview").textContent = JSON.stringify(res, null, 2);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.querySelectorAll("input, select, textarea").forEach((el) => {
+          if (!el.validity.valid) {
+            if (!supportsUserInvalid) {
+              el.classList.add("user-invalid-fallback");
+              el.classList.remove("user-valid-fallback");
+            }
+            syncAria(el, false);
+          }
+        });
+        const firstBad = form.querySelector(":invalid");
+        if (firstBad) firstBad.focus();
+        return;
+      }
+      render(computePlan(readFormParams()));
+      announcer.textContent = "Updated Hybrid Retainer, ACH/CoF Cashflow, Polar.sh Meter, and VN Affiliate Payout plan.";
+    });
+
+    form.addEventListener("reset", () => {
+      setTimeout(() => {
+        form.querySelectorAll("input, select, textarea").forEach((el) => {
+          el.classList.remove("user-invalid-fallback", "user-valid-fallback");
+          syncAria(el);
+        });
+        render(computePlan(readFormParams()));
+      }, 0);
+    });
+
+    document.getElementById("copy-sow-btn").addEventListener("click", async () => {
+      const text = document.getElementById("sow-output").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        announcer.textContent = "Copied SOW Hybrid Retainer and ACH Backup CoF clauses to clipboard.";
+      } catch (_err) {
+        announcer.textContent = "Clipboard unavailable; copy clauses manually from the SOW output box.";
+      }
+    });
+
+    document.getElementById("export-json-btn").addEventListener("click", () => {
+      if (!latestPlan) return;
+      const payload = JSON.stringify(latestPlan, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "leesinho-hybrid-retainer-cashflow-plan.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      announcer.textContent = "Exported JSON plan file.";
+    });
+
+    // Progressive WebMCP registration (Chrome 149+ navigator.modelContext / document.modelContext)
+    const modelCtx = navigator.modelContext || document.modelContext;
+    if (modelCtx && typeof modelCtx.registerTool === "function") {
+      try {
+        modelCtx.registerTool({
+          name: "planHybridRetainerCashflowAndPayout",
+          description: "Read-only agency cashflow and payout optimizer calculating Hybrid Retainer margins, 60-70% recurring ratio, mandatory ACH Backup Card-on-File enforcement, DSO < 30d and Day-7 late fees, Polar.sh Usage Meter MoR net VN take-home, and Vietnam affiliate payout rail ranking with Month-5 Impact GBP 25 inactivity rescue alerts.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              pricing_model: { type: "string", enum: ["HYBRID", "FIXED_RETAINER", "PURE_PERFORMANCE"] },
+              base_retainer_usd: { type: "number" },
+              delivery_cost_usd: { type: "number" },
+              qualified_units: { type: "number" },
+              bonus_per_unit_usd: { type: "number" },
+              payment_rail: { type: "string", enum: ["ACH", "CARD_ON_FILE", "CONTRA_0PCT", "WIRE"] },
+              backup_card_on_file: { type: "boolean" },
+              current_dso_days: { type: "number" },
+              invoice_days_overdue: { type: "number" },
+              cash_buffer_months: { type: "number" },
+              monthly_active_buyers: { type: "number" },
+              base_subscription_usd: { type: "number" },
+              overage_units_per_buyer: { type: "number" },
+              pending_payout_usd: { type: "number" },
+              impact_months_since_last_payout: { type: "number" },
+              impact_balance_usd: { type: "number" }
+            }
+          },
+          execute: async (input) => computePlan(input || readFormParams())
+        });
+      } catch (_e) {}
+    }
+
+    render(computePlan(readFormParams()));
+  })();
+  </script>
+</body>
+</html>
