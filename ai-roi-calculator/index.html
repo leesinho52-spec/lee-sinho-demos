@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI &amp; n8n Automation ROI / DEV Calculator + API Margin Planner | Lee Sinho Studio</title>
+  <meta name="description" content="Free client-side AI &amp; n8n automation ROI calculator for solo agencies and SMB ops teams. Compute Direct Economic Value (DEV), anchor setup fees at 20% to 50% of Year-1 DEV, check API cost ratio against the 15% margin guardrail, and copy a client-ready proposal snippet." />
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/ai-roi-calculator/" />
+  <link rel="alternate" type="text/plain" title="LLM Context Guide" href="https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Structured Pricing for AI Agents" href="https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lee Sinho Studio" />
+  <meta property="og:title" content="AI &amp; n8n Automation ROI / DEV Calculator + Pass-Through API Margin Planner" />
+  <meta property="og:description" content="Price n8n and AI automation projects using Direct Economic Value (DEV), verify your 15% API margin floor, compare Pass-Through vs Flat Included API billing, and copy a client proposal snippet." />
+  <meta property="og:url" content="https://leesinho52-spec.github.io/lee-sinho-demos/ai-roi-calculator/" />
+  <meta property="og:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI &amp; n8n Automation ROI / DEV Calculator | Lee Sinho Studio" />
+  <meta name="twitter:description" content="100% browser-based DEV pricing calculator and Pass-Through API margin guardrail planner for solo AI agencies and freelancers." />
+  <meta name="twitter:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AI & n8n Automation ROI / DEV Calculator + Pass-Through API Margin Planner",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/ai-roi-calculator/",
+        "description": "Free client-side calculator helping solo AI agency owners, freelancers, and SMB ops leads calculate Direct Economic Value (DEV), anchor setup fees at 20% to 50% of Year-1 DEV, protect agency margins with a 15% API cost guardrail, and export a client ROI proposal snippet.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Runs 100% locally in your browser with zero tracking and zero server calls.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "Lee Sinho Studio",
+          "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+          "sameAs": [
+            "https://payhip.com/LeeSinhoStudio",
+            "https://github.com/leesinho52-spec"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is Direct Economic Value (DEV) calculated for an n8n or AI automation project?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Monthly Direct Economic Value (DEV) equals Monthly Hours Saved multiplied by the client's Blended Hourly Rate, minus Monthly Operational Cost (LLM/API spend plus n8n hosting). Annual Year-1 DEV multiplies that net monthly value by 12."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should solo agencies anchor setup fees and monthly retainers from DEV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Value-based automation agencies typically anchor the one-time setup fee between 20% and 50% of Year-1 Direct Economic Value so the client achieves payback within 2 to 6 months, paired with an ongoing maintenance retainer around 15% of monthly DEV (minimum $200/month)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should an agency switch from Flat Included API to Pass-Through Client API Keys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep agency-absorbed LLM and API costs at or below 15% of your monthly retainer. Between 15% and 25% is a watch zone requiring strict run caps. Above 25%, switch immediately to Pass-Through Client API Keys so the client pays OpenAI, Google Gemini, or Anthropic directly with their own hard spend cap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this calculator upload or store my client numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every formula, margin check, and proposal snippet runs 100% client-side in your browser using vanilla JavaScript with zero external scripts and zero data collection."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Lee Sinho Studio",
+            "item": "https://leesinho52-spec.github.io/lee-sinho-demos/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AI & n8n ROI / DEV Calculator",
+            "item": "https://leesinho52-spec.github.io/lee-sinho-demos/ai-roi-calculator/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d14;
+      --surface: #0f1724;
+      --surface-2: #152032;
+      --surface-3: #1b2a40;
+      --border: #23344d;
+      --border-strong: #324a6e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --soft: #64748b;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.38);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.13);
+      --sky-border: rgba(56, 189, 248, 0.35);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.4);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.15);
+      --rose-border: rgba(244, 63, 94, 0.42);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.11) 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      accent-color: var(--emerald);
+    }
+
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input { font-family: inherit; }
+
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 18px 68px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--emerald), var(--sky));
+      color: #06131c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .nav-links a {
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      text-decoration: none;
+    }
+    .nav-links a.nav-pill {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    /* Hero + Answer-First GEO Block */
+    .hero {
+      max-width: 860px;
+      margin: 0 auto 22px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.8vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 740px;
+      margin: 0 auto 16px;
+    }
+
+    .answer-first {
+      max-width: 820px;
+      margin: 0 auto 22px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(56, 189, 248, 0.06));
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--emerald);
+      border-radius: 12px;
+      text-align: left;
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+    .answer-first strong { color: #ffffff; }
+
+    /* Presets */
+    .preset-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .preset-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+    .preset-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .preset-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+    .preset-btn.active {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #ecfdf5;
+    }
+
+    /* Main Calculator Workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .workbench { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .pill-tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      color: #7dd3fc;
+    }
+
+    /* Slider Blocks (Modern Web Guidance native range styling) */
+    .slider-stack {
+      display: grid;
+      gap: 12px;
+    }
+    .slider-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .slider-label {
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .slider-readout {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--sky);
+      font-variant-numeric: tabular-nums;
+    }
+    .slider-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      --slider-track-size: 0.45rem;
+      --slider-thumb-size: 1.15rem;
+      --slider-track-radius: 999px;
+      --slider-thumb-radius: 50%;
+      --slider-track-color: #263954;
+      --slider-fill-color: #10b981;
+      --slider-thumb-color: #34d399;
+      --slider-direction: to right;
+      --attr-min: 0;
+      --attr-max: 100;
+      --control-value: 50;
+      --slider-progress: calc(
+        progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%
+      );
+
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      inline-size: 100%;
+      block-size: 2rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    @supports not (opacity: progress(1, 0, 100)) {
+      input[type="range"] {
+        --slider-progress: calc(
+          (var(--control-value) - var(--attr-min)) /
+          (var(--attr-max) - var(--attr-min)) * 100%
+        );
+      }
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      block-size: var(--slider-track-size);
+      border: 0;
+      border-radius: var(--slider-track-radius);
+      background: linear-gradient(
+        var(--slider-direction),
+        var(--slider-fill-color) var(--slider-progress),
+        var(--slider-track-color) var(--slider-progress)
+      );
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      margin-block-start: calc(
+        (var(--slider-track-size) - var(--slider-thumb-size)) / 2
+      );
+      border: 2px solid #08121f;
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    input[type="range"]::-moz-range-track {
+      block-size: var(--slider-track-size);
+      border: 0;
+      border-radius: var(--slider-track-radius);
+      background: var(--slider-track-color);
+    }
+
+    input[type="range"]::-moz-range-progress {
+      block-size: var(--slider-track-size);
+      border-radius: var(--slider-track-radius);
+      background: var(--slider-fill-color);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      border: 2px solid #08121f;
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+    }
+
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .num-input {
+      width: 92px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #0b1220;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Segmented Selectors (Hosting & Billing Model) */
+    .segment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .segment-grid.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 540px) {
+      .segment-grid { grid-template-columns: 1fr; }
+      .segment-grid.two-col { grid-template-columns: 1fr; }
+    }
+
+    .seg-btn {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .seg-btn:hover {
+      border-color: var(--border-strong);
+      background: #101b2e;
+    }
+    .seg-btn.active {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .seg-btn.active.warn-active {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+    .seg-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .seg-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .custom-host-row {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .custom-host-row.show { display: flex; }
+    .custom-host-row label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Output Dashboard */
+    .dev-hero {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.18), rgba(15, 23, 36, 0.96));
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .dev-hero.negative {
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.16), rgba(15, 23, 36, 0.96));
+      border-color: var(--rose-border);
+    }
+    .dev-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6ee7b7;
+    }
+    .dev-hero.negative .dev-kicker { color: #fda4af; }
+    .dev-big-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0;
+    }
+    .dev-big {
+      font-size: clamp(2rem, 4.2vw, 2.7rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .dev-month-pill {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #d1fae5;
+      background: rgba(6, 19, 28, 0.55);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .dev-sub {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    /* Margin Guardrail Banner */
+    .guardrail {
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .guardrail.tone-green {
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+    }
+    .guardrail.tone-amber {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+    }
+    .guardrail.tone-red {
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
+    }
+    .guardrail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .guardrail-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(8, 13, 20, 0.55);
+    }
+    .tone-green .guardrail-badge { color: #6ee7b7; }
+    .tone-amber .guardrail-badge { color: #fcd34d; }
+    .tone-red .guardrail-badge { color: #fda4af; }
+    .guardrail-ratio {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .guardrail-msg {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      line-height: 1.48;
+    }
+    .guardrail-action {
+      display: none;
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #080d14;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .guardrail-action.show { display: inline-flex; }
+    .guardrail-action:hover { background: #152032; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+    }
+    .kpi-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-val.col-emerald { color: #6ee7b7; }
+    .kpi-val.col-sky { color: #7dd3fc; }
+    .kpi-val.col-amber { color: #fcd34d; }
+    .kpi-val.col-rose { color: #fda4af; }
+    .kpi-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Visual Economics Bars */
+    .breakdown-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      font-size: 0.81rem;
+    }
+    .breakdown-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .breakdown-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(35, 52, 77, 0.75);
+      font-variant-numeric: tabular-nums;
+    }
+    .breakdown-line:last-child { border-bottom: none; }
+    .breakdown-line strong { color: #ffffff; font-family: var(--mono); }
+
+    .stacked-bar-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .bar-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .stacked-track {
+      height: 11px;
+      border-radius: 999px;
+      background: #080d14;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+    .seg-profit { background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.2s ease; }
+    .seg-host { background: #38bdf8; transition: width 0.2s ease; }
+    .seg-api { background: #f43f5e; transition: width 0.2s ease; }
+    .bar-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Proposal Snippet & Copy CTA */
+    .snippet-box {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+    }
+    .snippet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .snippet-pre {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      line-height: 1.48;
+      max-height: 165px;
+      overflow-y: auto;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 15px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--emerald);
+      color: #04150f;
+      flex: 1.5;
+      min-width: 210px;
+    }
+    .btn-primary:hover { background: var(--emerald-bright); }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+      flex: 1;
+      min-width: 120px;
+    }
+    .btn-secondary:hover { background: var(--surface-3); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.05); }
+
+    .toast {
+      margin-top: 10px;
+      min-height: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    /* Sections below fold */
+    .section { margin-top: 34px; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-head h2 {
+      font-size: 1.32rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 840px) {
+      .cta-grid { grid-template-columns: 1fr; }
+    }
+    .cta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .cta-card.featured {
+      border-color: var(--emerald-border);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.09), var(--surface));
+    }
+    .cta-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .cta-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6ee7b7;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .cta-tag.tag-sky {
+      color: #7dd3fc;
+      background: var(--sky-soft);
+      border-color: var(--sky-border);
+    }
+    .cta-tag.tag-amber {
+      color: #fcd34d;
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+    .cta-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .cta-card p { font-size: 0.86rem; color: var(--muted); }
+    .disclosure {
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--soft);
+      line-height: 1.4;
+    }
+
+    /* Sibling Tools Bar */
+    .sibling-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 820px) {
+      .sibling-grid { grid-template-columns: 1fr; }
+    }
+    .sibling-link {
+      display: block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .sibling-link:hover {
+      text-decoration: none;
+      border-color: var(--sky-border);
+      background: var(--surface-3);
+    }
+    .sibling-link strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+      color: #ffffff;
+    }
+    .sibling-link span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* FAQ & Formulas */
+    .faq-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+    .faq-item p,
+    .faq-item ul {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.87rem;
+    }
+    .faq-item ul { padding-left: 18px; }
+    .faq-item li { margin-bottom: 4px; }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">LS</span>
+        <span>Lee Sinho Studio | AI ROI &amp; Margin Planner</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html">Studio Home</a>
+        <a href="../cold-email-qa/">Cold Email QA</a>
+        <a href="../ai-cost-calculator/">AI Cost Calculator</a>
+        <a href="../systeme-funnel/">Systeme Funnel</a>
+        <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer" class="nav-pill">Payhip Store</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">Free Client-Side Calculator | Zero API Key | Zero Tracking</span>
+      <h1>AI &amp; n8n Automation ROI / DEV Calculator + Pass-Through API Margin Planner</h1>
+      <p class="hero-sub">
+        Price n8n workflows and AI agents by client Direct Economic Value (DEV) instead of hourly guesswork, and catch LLM margin bleed before you sign a flat-rate retainer.
+      </p>
+      <div class="answer-first">
+        <strong>Quick Formula Summary:</strong> To price an n8n or AI automation project without losing margin, calculate monthly Direct Economic Value (DEV) as team hours saved times blended hourly rate minus monthly API and hosting costs. Anchor your one-time setup fee at 20% to 50% of Year-1 DEV, and switch to pass-through client API keys whenever LLM spend exceeds 15% of your monthly retainer.
+      </div>
+    </section>
+
+    <div class="preset-bar" role="group" aria-label="Workflow pricing presets">
+      <span class="preset-label">Load Preset:</span>
+      <button type="button" class="preset-btn active" data-preset="triage" aria-pressed="true">1. Local Service Lead Triage &amp; Quote Bot</button>
+      <button type="button" class="preset-btn" data-preset="outreach" aria-pressed="false">2. Solo Agency Cold Email QA &amp; Draft Queue</button>
+      <button type="button" class="preset-btn" data-preset="content" aria-pressed="false">3. Multi-Channel Content Repurposer</button>
+      <button type="button" class="preset-btn" data-preset="custom" aria-pressed="false">4. Custom Workflow</button>
+    </div>
+
+    <main class="workbench">
+      <!-- LEFT PANEL: INPUTS -->
+      <section class="panel" aria-label="Automation workload and pricing inputs">
+        <div class="panel-head">
+          <h2 class="panel-title">1. Client Workload &amp; API Inputs</h2>
+          <span class="pill-tag" id="opsBadge">Ops: $23.25 / mo</span>
+        </div>
+
+        <div class="slider-stack">
+          <div class="slider-block">
+            <div class="slider-top">
+              <label class="slider-label" for="hoursWeekRange">Team Hours Saved / Week</label>
+              <span class="slider-readout" id="hoursWeekOut">8.0 hrs/wk</span>
+            </div>
+            <div class="slider-hint">Conservative weekly staff hours eliminated by the workflow (converted at 52 weeks / 12 months).</div>
+            <div class="slider-controls">
+              <input type="range" id="hoursWeekRange" min="1" max="60" step="0.5" value="8" />
+              <input type="number" id="hoursWeekNum" class="num-input" min="0.5" max="200" step="0.5" value="8" aria-label="Team hours saved per week" />
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <label class="slider-label" for="hourlyRateRange">Blended Hourly Rate ($/hr)</label>
+              <span class="slider-readout" id="hourlyRateOut">$45 / hr</span>
+            </div>
+            <div class="slider-hint">Loaded cost of the owner, coordinator, or ops rep currently doing the manual task.</div>
+            <div class="slider-controls">
+              <input type="range" id="hourlyRateRange" min="15" max="250" step="5" value="45" />
+              <input type="number" id="hourlyRateNum" class="num-input" min="5" max="1000" step="5" value="45" aria-label="Blended hourly rate in USD" />
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <label class="slider-label" for="monthlyRunsRange">Monthly Workflow Runs</label>
+              <span class="slider-readout" id="monthlyRunsOut">2,500 runs</span>
+            </div>
+            <div class="slider-hint">Total webhook triggers, scheduled batch checks, or document/post runs per month.</div>
+            <div class="slider-controls">
+              <input type="range" id="monthlyRunsRange" min="100" max="100000" step="100" value="2500" />
+              <input type="number" id="monthlyRunsNum" class="num-input" min="10" max="1000000" step="100" value="2500" aria-label="Monthly workflow runs" />
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <label class="slider-label" for="apiCostRange">Avg LLM / API Cost per 1,000 Runs ($)</label>
+              <span class="slider-readout" id="apiCostOut">$4.50 / 1k</span>
+            </div>
+            <div class="slider-hint">Combined OpenAI, Gemini, Anthropic, or enrichment API cost per 1,000 workflow executions.</div>
+            <div class="slider-controls">
+              <input type="range" id="apiCostRange" min="0.1" max="50" step="0.1" value="4.5" />
+              <input type="number" id="apiCostNum" class="num-input" min="0" max="500" step="0.1" value="4.5" aria-label="Average API cost per 1000 runs in USD" />
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <span class="slider-label">n8n Hosting Cost ($/mo)</span>
+              <span class="slider-readout" id="hostingOut">$12 / mo</span>
+            </div>
+            <div class="slider-hint">Choose self-hosted VPS, n8n Cloud Starter, or enter your own infrastructure cost.</div>
+            <div class="segment-grid" role="group" aria-label="Hosting cost preset">
+              <button type="button" class="seg-btn active" data-host="self" aria-pressed="true">
+                <span class="seg-title">Self-Hosted n8n</span>
+                <span class="seg-sub">$12 / mo VPS</span>
+              </button>
+              <button type="button" class="seg-btn" data-host="cloud" aria-pressed="false">
+                <span class="seg-title">n8n Cloud</span>
+                <span class="seg-sub">$24 / mo Starter</span>
+              </button>
+              <button type="button" class="seg-btn" data-host="custom" aria-pressed="false">
+                <span class="seg-title">Custom Host</span>
+                <span class="seg-sub">Set exact $/mo</span>
+              </button>
+            </div>
+            <div class="custom-host-row" id="customHostRow">
+              <label for="customHostNum">Custom Monthly Hosting Cost (USD):</label>
+              <input type="number" id="customHostNum" class="num-input" min="0" max="2000" step="1" value="30" />
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <label class="slider-label" for="captureRatioRange">Target Value Capture Ratio (% of Year-1 DEV)</label>
+              <span class="slider-readout" id="captureRatioOut">25% of Year-1 DEV</span>
+            </div>
+            <div class="slider-hint">Recommended range is 20% to 50% of Year-1 DEV so the client sees a fast payback window.</div>
+            <div class="slider-controls">
+              <input type="range" id="captureRatioRange" min="20" max="50" step="1" value="25" />
+              <input type="number" id="captureRatioNum" class="num-input" min="10" max="75" step="1" value="25" aria-label="Target capture ratio percent of Year-1 DEV" />
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <span class="slider-label">API Billing Model</span>
+              <span class="slider-readout" id="billingOut">Pass-Through</span>
+            </div>
+            <div class="slider-hint">Decide whether LLM token bills run on the client's official API key or come out of your retainer.</div>
+            <div class="segment-grid two-col" role="group" aria-label="API billing model toggle">
+              <button type="button" class="seg-btn active" data-billing="passthrough" aria-pressed="true">
+                <span class="seg-title">Pass-Through Client API Keys</span>
+                <span class="seg-sub">Client pays LLM directly (0% agency API risk)</span>
+              </button>
+              <button type="button" class="seg-btn" data-billing="flat" aria-pressed="false">
+                <span class="seg-title">Flat Included API</span>
+                <span class="seg-sub">Agency absorbs LLM cost inside retainer</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: LIVE KPI DASHBOARD -->
+      <aside class="panel" aria-label="Live ROI, DEV, and margin guardrail dashboard">
+        <div class="panel-head">
+          <h2 class="panel-title">2. DEV Pricing &amp; Margin Guardrail</h2>
+          <span class="pill-tag" id="activePresetTag">Lead Triage Preset</span>
+        </div>
+
+        <div class="dev-hero" id="devHeroBox">
+          <div class="dev-kicker">Annual Direct Economic Value (Year-1 DEV)</div>
+          <div class="dev-big-row">
+            <div class="dev-big" id="kpiAnnualDev">$18,441</div>
+            <span class="dev-month-pill" id="kpiMonthlyDev">$1,537 / mo DEV</span>
+          </div>
+          <div class="dev-sub" id="devFormulaLine">
+            $1,560/mo labor saved minus $23.25/mo ops cost (34.7 hrs saved/mo).
+          </div>
+        </div>
+
+        <div class="guardrail tone-green" id="guardrailBanner" role="status" aria-live="polite">
+          <div class="guardrail-top">
+            <span class="guardrail-badge" id="guardrailBadge">GREEN: SAFE FLOOR (&lt;= 15%) | PASS-THROUGH ACTIVE</span>
+            <span class="guardrail-ratio" id="guardrailRatio">API Ratio: 4.9%</span>
+          </div>
+          <div class="guardrail-msg" id="guardrailMsg">
+            Underlying LLM cost ($11.25/mo) is only 4.9% of retainer and billed directly to the client's API key. Agency API exposure stays at 0.0% with 94.8% gross margin.
+          </div>
+          <button type="button" class="guardrail-action" id="switchPassThroughBtn">Switch to Pass-Through Client API Keys</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-lbl">Recommended Setup Fee</div>
+            <div class="kpi-val col-emerald" id="kpiSetupFee">$4,610</div>
+            <div class="kpi-sub" id="kpiSetupSub">25% of Year-1 DEV</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Recommended Retainer</div>
+            <div class="kpi-val col-sky" id="kpiRetainer">$230 / mo</div>
+            <div class="kpi-sub" id="kpiRetainerSub">15% of Monthly DEV</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Monthly Hours Saved</div>
+            <div class="kpi-val" id="kpiMonthlyHours">34.7 hrs</div>
+            <div class="kpi-sub" id="kpiAnnualHours">416 hrs / year reclaimed</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Client Payback Period</div>
+            <div class="kpi-val col-emerald" id="kpiPayback">105 days</div>
+            <div class="kpi-sub" id="kpiPaybackSub">~3.5 months net client payback</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Agency Gross Margin</div>
+            <div class="kpi-val col-emerald" id="kpiMargin">94.8%</div>
+            <div class="kpi-sub" id="kpiMarginSub">$218/mo net after agency COGS</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Monthly API Spend</div>
+            <div class="kpi-val" id="kpiApiCost">$11.25 / mo</div>
+            <div class="kpi-sub" id="kpiApiPayer">Paid directly by client API key</div>
+          </div>
+        </div>
+
+        <div class="breakdown-box">
+          <div class="breakdown-title">Monthly Economics &amp; Retainer Split</div>
+          <div class="breakdown-line">
+            <span>Gross Monthly Labor Value</span>
+            <strong id="lineLaborVal">$1,560.00 / mo</strong>
+          </div>
+          <div class="breakdown-line">
+            <span>Monthly LLM / API Cost</span>
+            <strong id="lineApiCost">$11.25 / mo</strong>
+          </div>
+          <div class="breakdown-line">
+            <span>Monthly n8n Hosting Cost</span>
+            <strong id="lineHostCost">$12.00 / mo</strong>
+          </div>
+          <div class="breakdown-line">
+            <span>Agency Monthly Direct COGS</span>
+            <strong id="lineAgencyCogs">$12.00 / mo</strong>
+          </div>
+          <div class="breakdown-line">
+            <span>Client Net Monthly Cash Gain</span>
+            <strong id="lineClientNet">$1,318.75 / mo</strong>
+          </div>
+
+          <div class="stacked-bar-wrap">
+            <div class="bar-caption">
+              <span>Retainer Dollar Breakdown</span>
+              <span id="barSplitLabel">94.8% Net Profit | 5.2% Host | 0.0% API</span>
+            </div>
+            <div class="stacked-track" aria-hidden="true">
+              <div class="seg-profit" id="barProfit" style="width:94.8%"></div>
+              <div class="seg-host" id="barHost" style="width:5.2%"></div>
+              <div class="seg-api" id="barApi" style="width:0%"></div>
+            </div>
+            <div class="bar-legend">
+              <span><span class="legend-dot" style="background:#10b981;"></span>Agency Margin</span>
+              <span><span class="legend-dot" style="background:#38bdf8;"></span>Hosting</span>
+              <span><span class="legend-dot" style="background:#f43f5e;"></span>Agency-Paid API</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="snippet-box">
+          <div class="snippet-head">
+            <span>Client ROI Proposal Snippet (Plain Text)</span>
+            <span>Ready for Email / DM / SOW</span>
+          </div>
+          <pre class="snippet-pre" id="snippetPreview"></pre>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="copyProposalBtn">Copy Client ROI Proposal Snippet</button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">Reset Defaults</button>
+        </div>
+        <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+      </aside>
+    </main>
+
+    <!-- SOFT HONEST CTAS -->
+    <section class="section" aria-label="Production templates and setup options">
+      <div class="sec-head">
+        <h2>Deploy These Workflows Without Starting From Scratch</h2>
+        <p class="sec-sub">Honest tools and ready-to-import n8n packs from Lee Sinho Studio so you ship client automations faster.</p>
+      </div>
+      <div class="cta-grid">
+        <article class="cta-card featured">
+          <div>
+            <span class="cta-tag">Payhip Store | $0+ to $29</span>
+            <h3>n8n Solo Agency Automation Pack</h3>
+            <p>Import 3 production n8n workflows (35 nodes, 9 Sticky Notes): Lead Triage Router, Zero-Link Cold Email QA Guard, and X t.co + Threads 0-Link Queue. Zero hardcoded API keys.</p>
+          </div>
+          <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Browse Lee Sinho Store on Payhip</a>
+        </article>
+
+        <article class="cta-card">
+          <div>
+            <span class="cta-tag tag-sky">Done-For-You | $79 One-Time</span>
+            <h3>45-Min Live Setup &amp; API Guardrail Call</h3>
+            <p>Get all 3 n8n workflows imported into your workspace, official client-safe API keys and hard spend caps configured live, and end-to-end webhook testing completed together.</p>
+          </div>
+          <a href="https://payhip.com/b/J43Sc" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Book $79 Live Setup on Payhip</a>
+        </article>
+
+        <article class="cta-card">
+          <div>
+            <span class="cta-tag tag-amber">Free Funnel + Webhook Feed</span>
+            <h3>Capture Leads Into n8n With Systeme.io ($0 Free Tier)</h3>
+            <p>Need a simple landing page and lead form to trigger your n8n Lead Triage webhook without paying $97/mo? Systeme.io gives you up to 2,000 contacts and 3 funnels on its $0 plan.</p>
+            <p class="disclosure">Affiliate disclosure: This is a partner link. Lee Sinho Studio may earn a commission (up to 60% on paid plans) at zero extra cost to you if you choose to upgrade later.</p>
+          </div>
+          <a href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-ghost">Try Systeme.io Free Tier</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SIBLING FREE TOOLS -->
+    <section class="section" aria-label="More free tools from Lee Sinho Studio">
+      <div class="sec-head">
+        <h2>More Free Client-Side Tools in the Studio</h2>
+        <p class="sec-sub">Zero login, zero tracking, built for solo builders and lean agencies.</p>
+      </div>
+      <div class="sibling-grid">
+        <a class="sibling-link" href="../cold-email-qa/">
+          <strong>Zero-Link Cold Email Scorer &amp; AI-Slop Cleaner</strong>
+          <span>Check the 25 to 75 word zone, catch Email 1 links, strip dashes and AI buzzwords, and forecast outreach revenue.</span>
+        </a>
+        <a class="sibling-link" href="../ai-cost-calculator/">
+          <strong>AI Subscription vs. Prepaid BYOK Calculator</strong>
+          <span>Compare $20 to $200/mo flat AI chat subscriptions against smart prepaid Bring-Your-Own-Key API routing.</span>
+        </a>
+        <a class="sibling-link" href="../systeme-funnel/">
+          <strong>$0 Solo Funnel Stack Savings Calculator</strong>
+          <span>See how much you save annually by replacing legacy funnel, email, and course SaaS bloat with a $0 stack.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ + FORMULA TRANSPARENCY -->
+    <section class="section" aria-label="Frequently asked questions and formula transparency">
+      <div class="sec-head">
+        <h2>DEV Pricing Methodology &amp; FAQ</h2>
+      </div>
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>How is Direct Economic Value (DEV) calculated here?</summary>
+          <ul>
+            <li><strong>Monthly Hours Saved:</strong> Team Hours Saved per Week x (52 / 12).</li>
+            <li><strong>Gross Monthly Labor Value:</strong> Monthly Hours Saved x Blended Hourly Rate.</li>
+            <li><strong>Monthly Ops Cost:</strong> ((Monthly Workflow Runs / 1,000) x Avg API Cost per 1,000 Runs) + Monthly Hosting Cost.</li>
+            <li><strong>Monthly DEV:</strong> Gross Monthly Labor Value - Monthly Ops Cost.</li>
+            <li><strong>Year-1 DEV:</strong> Monthly DEV x 12.</li>
+            <li><strong>Recommended Setup Fee:</strong> Year-1 DEV x Target Capture Ratio (20% to 50%).</li>
+            <li><strong>Recommended Monthly Retainer:</strong> 15% of Monthly DEV (with a $200/month agency support floor whenever Monthly DEV is positive).</li>
+            <li><strong>Client Net Payback (days):</strong> (Setup Fee / Client Net Monthly Cash Gain) x 30, where Client Net Monthly Cash Gain = Gross Labor Value - Retainer - Client-Paid API Cost.</li>
+          </ul>
+        </details>
+        <details class="faq-item">
+          <summary>Why is 15% the safe API margin floor for agency retainers?</summary>
+          <p>When an agency bundles LLM tokens into a flat monthly fee, a single busy week, prompt retry loop, or higher-tier model upgrade can double or triple token bills overnight. Keeping API cost at or below 15% of the retainer protects your gross margin and leaves room for monitoring, hosting, and support labor. Once API spend crosses 15% (watch zone) or 25% (red alert), moving the client onto Pass-Through Client API Keys removes unbounded downside risk from your agency P&amp;L.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I pitch Pass-Through Client API Keys without friction?</summary>
+          <p>Position pass-through billing as radical transparency: the client pays zero markup on OpenAI, Google Gemini, or Anthropic tokens, owns their own usage dashboard and data retention settings, and locks a hard prepaid spending cap directly inside their official billing console. Your retainer strictly covers engineering uptime, prompt maintenance, error alerts, and workflow improvements.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does this tool collect or send any client figures to a server?</summary>
+          <p>No. This calculator is a single self-contained HTML file running 100% in your browser via vanilla JavaScript. No analytics cookies, no third-party CDNs, and no server storage.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div>Built by <strong>Lee Sinho Studio</strong> | Contact: <a href="mailto:leesinho52@gmail.com">leesinho52@gmail.com</a></div>
+      <div>
+        <a href="../index.html">Studio Home</a> &middot;
+        <a href="../cold-email-qa/">Cold Email QA</a> &middot;
+        <a href="../ai-cost-calculator/">AI Cost Calculator</a> &middot;
+        <a href="../systeme-funnel/">Systeme Funnel</a> &middot;
+        <a href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Payhip Store</a> &middot;
+        <a href="../pricing.md">pricing.md</a> &middot;
+        <a href="../llms.txt">llms.txt</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        triage: {
+          label: "Lead Triage Preset",
+          name: "Local Service Lead Triage & Quote Bot",
+          hoursWeek: 8,
+          hourlyRate: 45,
+          monthlyRuns: 2500,
+          apiCostPer1k: 4.5,
+          hostMode: "self",
+          customHost: 30,
+          captureRatio: 25,
+          billingModel: "passthrough"
+        },
+        outreach: {
+          label: "Cold Email QA Preset",
+          name: "Solo Agency Cold Email QA & Draft Queue",
+          hoursWeek: 10,
+          hourlyRate: 65,
+          monthlyRuns: 6000,
+          apiCostPer1k: 2.0,
+          hostMode: "self",
+          customHost: 30,
+          captureRatio: 30,
+          billingModel: "flat"
+        },
+        content: {
+          label: "Content Repurposer Preset",
+          name: "Multi-Channel Content Repurposer",
+          hoursWeek: 12,
+          hourlyRate: 55,
+          monthlyRuns: 18000,
+          apiCostPer1k: 6.5,
+          hostMode: "cloud",
+          customHost: 30,
+          captureRatio: 30,
+          billingModel: "flat"
+        },
+        custom: {
+          label: "Custom Workflow",
+          name: "Custom AI & n8n Automation Workflow",
+          hoursWeek: 6,
+          hourlyRate: 50,
+          monthlyRuns: 10000,
+          apiCostPer1k: 3.5,
+          hostMode: "custom",
+          customHost: 30,
+          captureRatio: 25,
+          billingModel: "flat"
+        }
+      };
+
+      const state = {
+        activePreset: "triage",
+        workflowName: PRESETS.triage.name,
+        hostMode: "self",
+        billingModel: "passthrough",
+        latestSnippet: ""
+      };
+
+      const els = {
+        hoursWeekRange: document.getElementById("hoursWeekRange"),
+        hoursWeekNum: document.getElementById("hoursWeekNum"),
+        hoursWeekOut: document.getElementById("hoursWeekOut"),
+
+        hourlyRateRange: document.getElementById("hourlyRateRange"),
+        hourlyRateNum: document.getElementById("hourlyRateNum"),
+        hourlyRateOut: document.getElementById("hourlyRateOut"),
+
+        monthlyRunsRange: document.getElementById("monthlyRunsRange"),
+        monthlyRunsNum: document.getElementById("monthlyRunsNum"),
+        monthlyRunsOut: document.getElementById("monthlyRunsOut"),
+
+        apiCostRange: document.getElementById("apiCostRange"),
+        apiCostNum: document.getElementById("apiCostNum"),
+        apiCostOut: document.getElementById("apiCostOut"),
+
+        hostingOut: document.getElementById("hostingOut"),
+        customHostRow: document.getElementById("customHostRow"),
+        customHostNum: document.getElementById("customHostNum"),
+
+        captureRatioRange: document.getElementById("captureRatioRange"),
+        captureRatioNum: document.getElementById("captureRatioNum"),
+        captureRatioOut: document.getElementById("captureRatioOut"),
+
+        billingOut: document.getElementById("billingOut"),
+        opsBadge: document.getElementById("opsBadge"),
+        activePresetTag: document.getElementById("activePresetTag"),
+
+        devHeroBox: document.getElementById("devHeroBox"),
+        kpiAnnualDev: document.getElementById("kpiAnnualDev"),
+        kpiMonthlyDev: document.getElementById("kpiMonthlyDev"),
+        devFormulaLine: document.getElementById("devFormulaLine"),
+
+        guardrailBanner: document.getElementById("guardrailBanner"),
+        guardrailBadge: document.getElementById("guardrailBadge"),
+        guardrailRatio: document.getElementById("guardrailRatio"),
+        guardrailMsg: document.getElementById("guardrailMsg"),
+        switchPassThroughBtn: document.getElementById("switchPassThroughBtn"),
+
+        kpiSetupFee: document.getElementById("kpiSetupFee"),
+        kpiSetupSub: document.getElementById("kpiSetupSub"),
+        kpiRetainer: document.getElementById("kpiRetainer"),
+        kpiRetainerSub: document.getElementById("kpiRetainerSub"),
+        kpiMonthlyHours: document.getElementById("kpiMonthlyHours"),
+        kpiAnnualHours: document.getElementById("kpiAnnualHours"),
+        kpiPayback: document.getElementById("kpiPayback"),
+        kpiPaybackSub: document.getElementById("kpiPaybackSub"),
+        kpiMargin: document.getElementById("kpiMargin"),
+        kpiMarginSub: document.getElementById("kpiMarginSub"),
+        kpiApiCost: document.getElementById("kpiApiCost"),
+        kpiApiPayer: document.getElementById("kpiApiPayer"),
+
+        lineLaborVal: document.getElementById("lineLaborVal"),
+        lineApiCost: document.getElementById("lineApiCost"),
+        lineHostCost: document.getElementById("lineHostCost"),
+        lineAgencyCogs: document.getElementById("lineAgencyCogs"),
+        lineClientNet: document.getElementById("lineClientNet"),
+        barSplitLabel: document.getElementById("barSplitLabel"),
+        barProfit: document.getElementById("barProfit"),
+        barHost: document.getElementById("barHost"),
+        barApi: document.getElementById("barApi"),
+
+        snippetPreview: document.getElementById("snippetPreview"),
+        copyProposalBtn: document.getElementById("copyProposalBtn"),
+        resetBtn: document.getElementById("resetBtn"),
+        toastBox: document.getElementById("toastBox")
+      };
+
+      const presetButtons = Array.prototype.slice.call(document.querySelectorAll(".preset-btn"));
+      const hostButtons = Array.prototype.slice.call(document.querySelectorAll("[data-host]"));
+      const billingButtons = Array.prototype.slice.call(document.querySelectorAll("[data-billing]"));
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function fmtCurrencyWhole(n) {
+        const sign = n < 0 ? "-" : "";
+        return sign + "$" + Math.round(Math.abs(n)).toLocaleString("en-US");
+      }
+
+      function fmtCurrency2(n) {
+        const sign = n < 0 ? "-" : "";
+        return sign + "$" + Math.abs(n).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function syncRangeVisual(rangeEl, valueText) {
+        const min = Number(rangeEl.min || 0);
+        const max = Number(rangeEl.max || 100);
+        const cur = clamp(Number(rangeEl.value), min, max);
+        rangeEl.style.setProperty("--attr-min", String(min));
+        rangeEl.style.setProperty("--attr-max", String(max));
+        rangeEl.style.setProperty("--control-value", String(cur));
+        rangeEl.setAttribute("aria-valuetext", valueText);
+      }
+
+      function getHostingCost() {
+        if (state.hostMode === "self") return 12;
+        if (state.hostMode === "cloud") return 24;
+        return clamp(Number(els.customHostNum.value), 0, 2000);
+      }
+
+      function setHostMode(mode) {
+        state.hostMode = mode;
+        hostButtons.forEach(function (btn) {
+          const on = btn.getAttribute("data-host") === mode;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        els.customHostRow.classList.toggle("show", mode === "custom");
+      }
+
+      function setBillingMode(mode) {
+        state.billingModel = mode;
+        billingButtons.forEach(function (btn) {
+          const on = btn.getAttribute("data-billing") === mode;
+          btn.classList.toggle("active", on);
+          btn.classList.toggle("warn-active", on && mode === "flat");
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+
+      function clearActivePresetTag() {
+        state.activePreset = "custom";
+        state.workflowName = "Custom AI & n8n Automation Workflow";
+        els.activePresetTag.textContent = "Custom Inputs";
+        presetButtons.forEach(function (btn) {
+          const isCustom = btn.getAttribute("data-preset") === "custom";
+          btn.classList.toggle("active", isCustom);
+          btn.setAttribute("aria-pressed", isCustom ? "true" : "false");
+        });
+      }
+
+      function showToast(msg) {
+        els.toastBox.textContent = msg;
+        window.clearTimeout(showToast._timer);
+        showToast._timer = window.setTimeout(function () {
+          els.toastBox.textContent = "";
+        }, 2800);
+      }
+
+      function update() {
+        const hoursWeek = clamp(Number(els.hoursWeekNum.value), 0.5, 200);
+        const hourlyRate = clamp(Number(els.hourlyRateNum.value), 5, 1000);
+        const monthlyRuns = clamp(Number(els.monthlyRunsNum.value), 10, 1000000);
+        const apiCostPer1k = clamp(Number(els.apiCostNum.value), 0, 500);
+        const captureRatio = clamp(Number(els.captureRatioNum.value), 10, 75);
+        const hostingCost = getHostingCost();
+
+        els.hoursWeekOut.textContent = hoursWeek.toFixed(1) + " hrs/wk";
+        els.hourlyRateOut.textContent = "$" + Math.round(hourlyRate).toLocaleString("en-US") + " / hr";
+        els.monthlyRunsOut.textContent = Math.round(monthlyRuns).toLocaleString("en-US") + " runs";
+        els.apiCostOut.textContent = fmtCurrency2(apiCostPer1k) + " / 1k";
+        els.hostingOut.textContent = fmtCurrencyWhole(hostingCost) + " / mo";
+        els.captureRatioOut.textContent = Math.round(captureRatio) + "% of Year-1 DEV";
+        els.billingOut.textContent = state.billingModel === "passthrough" ? "Pass-Through Keys" : "Flat Included API";
+
+        syncRangeVisual(els.hoursWeekRange, hoursWeek.toFixed(1) + " hours saved per week");
+        syncRangeVisual(els.hourlyRateRange, "$" + Math.round(hourlyRate) + " per hour");
+        syncRangeVisual(els.monthlyRunsRange, Math.round(monthlyRuns).toLocaleString("en-US") + " runs per month");
+        syncRangeVisual(els.apiCostRange, fmtCurrency2(apiCostPer1k) + " per 1,000 runs");
+        syncRangeVisual(els.captureRatioRange, Math.round(captureRatio) + " percent of Year-1 DEV");
+
+        // Core DEV calculations (52 weeks / 12 months = 4.3333 weeks/month)
+        const monthlyHours = (hoursWeek * 52) / 12;
+        const annualHours = hoursWeek * 52;
+        const monthlyLaborVal = monthlyHours * hourlyRate;
+        const monthlyApiCost = (monthlyRuns / 1000) * apiCostPer1k;
+        const monthlyOpsCost = monthlyApiCost + hostingCost;
+        const monthlyDev = monthlyLaborVal - monthlyOpsCost;
+        const annualDev = monthlyDev * 12;
+
+        // Pricing anchors from Year-1 DEV and Monthly DEV
+        const setupFee = annualDev > 0 ? Math.round(annualDev * (captureRatio / 100)) : 0;
+        const rawRetainer = monthlyDev > 0 ? Math.round((monthlyDev * 0.15) / 10) * 10 : 0;
+        const retainer = monthlyDev > 0 ? Math.max(200, rawRetainer) : 0;
+
+        // Agency economics depending on billing model
+        const isPassThrough = state.billingModel === "passthrough";
+        const agencyApiCost = isPassThrough ? 0 : monthlyApiCost;
+        const agencyDirectCogs = hostingCost + agencyApiCost;
+        const agencyGrossProfit = retainer - agencyDirectCogs;
+        const agencyGrossMarginPct = retainer > 0 ? (agencyGrossProfit / retainer) * 100 : 0;
+
+        // What margin would be under Flat Included vs Pass-Through for comparison
+        const flatGrossMarginPct = retainer > 0 ? ((retainer - (hostingCost + monthlyApiCost)) / retainer) * 100 : 0;
+        const passThroughMarginPct = retainer > 0 ? ((retainer - hostingCost) / retainer) * 100 : 0;
+
+        // API Cost Ratio against monthly retainer (key guardrail metric)
+        const apiRatioPct = retainer > 0 ? (monthlyApiCost / retainer) * 100 : (monthlyApiCost > 0 ? 100 : 0);
+
+        // Client net monthly gain and payback days
+        const clientApiOutOfPocket = isPassThrough ? monthlyApiCost : 0;
+        const clientMonthlyNetGain = monthlyLaborVal - retainer - clientApiOutOfPocket;
+        const hasPayback = setupFee > 0 && clientMonthlyNetGain > 0;
+        const paybackDays = hasPayback ? Math.ceil((setupFee / clientMonthlyNetGain) * 30) : 0;
+        const paybackMonths = hasPayback ? paybackDays / 30 : 0;
+
+        els.opsBadge.textContent = "Ops: " + fmtCurrency2(monthlyOpsCost) + " / mo";
+
+        // Update DEV Hero
+        els.devHeroBox.classList.toggle("negative", annualDev <= 0);
+        els.kpiAnnualDev.textContent = fmtCurrencyWhole(annualDev);
+        els.kpiMonthlyDev.textContent = fmtCurrencyWhole(monthlyDev) + " / mo DEV";
+        els.devFormulaLine.textContent =
+          fmtCurrencyWhole(monthlyLaborVal) + "/mo labor value minus " +
+          fmtCurrency2(monthlyOpsCost) + "/mo ops cost (" +
+          monthlyHours.toFixed(1) + " hrs saved/mo).";
+
+        // Update KPI Cards
+        els.kpiSetupFee.textContent = fmtCurrencyWhole(setupFee);
+        els.kpiSetupSub.textContent = Math.round(captureRatio) + "% of Year-1 DEV";
+
+        els.kpiRetainer.textContent = fmtCurrencyWhole(retainer) + " / mo";
+        els.kpiRetainerSub.textContent = monthlyDev > 0
+          ? (rawRetainer < 200 ? "Floored at $200/mo support min" : "15% of Monthly DEV")
+          : "Increase hours or cut API cost";
+
+        els.kpiMonthlyHours.textContent = monthlyHours.toFixed(1) + " hrs";
+        els.kpiAnnualHours.textContent = Math.round(annualHours).toLocaleString("en-US") + " hrs / year reclaimed";
+
+        if (hasPayback) {
+          els.kpiPayback.textContent = paybackDays + " days";
+          els.kpiPaybackSub.textContent = "~" + paybackMonths.toFixed(1) + " months net client payback";
+          els.kpiPayback.className = "kpi-val " + (paybackDays <= 120 ? "col-emerald" : (paybackDays <= 180 ? "col-amber" : "col-rose"));
+        } else {
+          els.kpiPayback.textContent = "N/A";
+          els.kpiPaybackSub.textContent = "Positive client net gain required";
+          els.kpiPayback.className = "kpi-val col-rose";
+        }
+
+        els.kpiMargin.textContent = agencyGrossMarginPct.toFixed(1) + "%";
+        els.kpiMarginSub.textContent = fmtCurrencyWhole(agencyGrossProfit) + "/mo net after agency COGS";
+        els.kpiMargin.className = "kpi-val " + (agencyGrossMarginPct >= 75 ? "col-emerald" : (agencyGrossMarginPct >= 55 ? "col-amber" : "col-rose"));
+
+        els.kpiApiCost.textContent = fmtCurrency2(monthlyApiCost) + " / mo";
+        els.kpiApiPayer.textContent = isPassThrough
+          ? "Paid directly by client API key"
+          : "Absorbed inside agency retainer";
+
+        // Update Guardrail Banner (Green <= 15%, Amber 15-25%, Red > 25%)
+        els.guardrailBanner.classList.remove("tone-green", "tone-amber", "tone-red");
+        els.switchPassThroughBtn.classList.remove("show");
+
+        if (apiRatioPct <= 15) {
+          els.guardrailBanner.classList.add("tone-green");
+          els.guardrailRatio.textContent = "API Ratio: " + apiRatioPct.toFixed(1) + "%";
+          if (isPassThrough) {
+            els.guardrailBadge.textContent = "GREEN: SAFE FLOOR (<= 15%) | PASS-THROUGH ACTIVE";
+            els.guardrailMsg.textContent =
+              "Underlying LLM cost (" + fmtCurrency2(monthlyApiCost) + "/mo) is only " + apiRatioPct.toFixed(1) +
+              "% of retainer and billed directly to the client's API key. Agency API exposure stays at 0.0% with " +
+              passThroughMarginPct.toFixed(1) + "% gross margin.";
+          } else {
+            els.guardrailBadge.textContent = "GREEN: SAFE MARGIN FLOOR (<= 15%)";
+            els.guardrailMsg.textContent =
+              "API spend (" + fmtCurrency2(monthlyApiCost) + "/mo) is " + apiRatioPct.toFixed(1) +
+              "% of your monthly retainer, safely inside the 15% floor. Flat-included billing is viable here if you add a soft monthly run cap.";
+          }
+        } else if (apiRatioPct <= 25) {
+          els.guardrailBanner.classList.add("tone-amber");
+          els.guardrailRatio.textContent = "API Ratio: " + apiRatioPct.toFixed(1) + "%";
+          if (isPassThrough) {
+            els.guardrailBadge.textContent = "AMBER WATCH (15% TO 25%) | PROTECTED BY PASS-THROUGH";
+            els.guardrailMsg.textContent =
+              "Underlying client API spend is " + apiRatioPct.toFixed(1) + "% of retainer (" + fmtCurrency2(monthlyApiCost) +
+              "/mo). Pass-Through Client API Keys keeps your agency margin at " + passThroughMarginPct.toFixed(1) +
+              "% instead of " + flatGrossMarginPct.toFixed(1) + "%. Configure a prepaid cap on the client console.";
+          } else {
+            els.guardrailBadge.textContent = "AMBER: MARGIN WATCH ZONE (15% TO 25%)";
+            els.guardrailMsg.textContent =
+              "API spend consumes " + apiRatioPct.toFixed(1) + "% of your retainer (" + fmtCurrency2(monthlyApiCost) +
+              "/mo). A 2x run spike will push you into margin bleed. Add a hard run ceiling or switch to Pass-Through Client API Keys.";
+            els.switchPassThroughBtn.classList.add("show");
+          }
+        } else {
+          if (isPassThrough) {
+            els.guardrailBanner.classList.add("tone-amber");
+            els.guardrailBadge.textContent = "PASS-THROUGH SHIELD ACTIVE (RAW API > 25%)";
+            els.guardrailRatio.textContent = "Client API: " + apiRatioPct.toFixed(1) + "% | Agency: 0.0%";
+            els.guardrailMsg.textContent =
+              "Underlying LLM volume equals " + apiRatioPct.toFixed(1) + "% of retainer (" + fmtCurrency2(monthlyApiCost) +
+              "/mo), which would crush flat-rate margin to " + flatGrossMarginPct.toFixed(1) +
+              "%. Because Pass-Through Client API Keys is active, your agency gross margin stays protected at " +
+              passThroughMarginPct.toFixed(1) + "%.";
+          } else {
+            els.guardrailBanner.classList.add("tone-red");
+            els.guardrailBadge.textContent = "RED ALERT: MARGIN BLEED (> 25% API COST RATIO)";
+            els.guardrailRatio.textContent = "API Ratio: " + apiRatioPct.toFixed(1) + "%";
+            els.guardrailMsg.textContent =
+              "Warning: LLM calls eat " + apiRatioPct.toFixed(1) + "% of your monthly retainer (" + fmtCurrency2(monthlyApiCost) +
+              "/mo), pulling agency gross margin down to " + flatGrossMarginPct.toFixed(1) +
+              "%. Switch to Pass-Through Client API Keys immediately to restore " + passThroughMarginPct.toFixed(1) + "% margin.";
+            els.switchPassThroughBtn.classList.add("show");
+          }
+        }
+
+        // Breakdown Lines & Stacked Retainer Bar
+        els.lineLaborVal.textContent = fmtCurrency2(monthlyLaborVal) + " / mo";
+        els.lineApiCost.textContent = fmtCurrency2(monthlyApiCost) + " / mo";
+        els.lineHostCost.textContent = fmtCurrency2(hostingCost) + " / mo";
+        els.lineAgencyCogs.textContent = fmtCurrency2(agencyDirectCogs) + " / mo";
+        els.lineClientNet.textContent = fmtCurrency2(clientMonthlyNetGain) + " / mo";
+
+        let profitPctBar = 0;
+        let hostPctBar = 0;
+        let apiPctBar = 0;
+        if (retainer > 0) {
+          const totalBarBase = Math.max(retainer, agencyDirectCogs);
+          profitPctBar = Math.max(0, (agencyGrossProfit / totalBarBase) * 100);
+          hostPctBar = Math.max(0, (hostingCost / totalBarBase) * 100);
+          apiPctBar = Math.max(0, (agencyApiCost / totalBarBase) * 100);
+        }
+        els.barProfit.style.width = profitPctBar.toFixed(1) + "%";
+        els.barHost.style.width = hostPctBar.toFixed(1) + "%";
+        els.barApi.style.width = apiPctBar.toFixed(1) + "%";
+        els.barSplitLabel.textContent =
+          profitPctBar.toFixed(1) + "% Net Profit | " +
+          hostPctBar.toFixed(1) + "% Host | " +
+          apiPctBar.toFixed(1) + "% API";
+
+        // Build Plain-Text Client ROI Proposal Snippet (strictly zero em/en dashes)
+        const billingClause = isPassThrough
+          ? "Pass-Through Client API Keys (you pay OpenAI/Gemini/Anthropic directly at zero markup with a hard prepaid cap; estimated " + fmtCurrency2(monthlyApiCost) + "/mo at " + Math.round(monthlyRuns).toLocaleString("en-US") + " runs/mo)."
+          : "Flat Included API up to " + Math.round(monthlyRuns).toLocaleString("en-US") + " runs/mo (estimated " + fmtCurrency2(monthlyApiCost) + "/mo LLM spend covered inside retainer; overages billed at cost).";
+
+        const paybackLine = hasPayback
+          ? paybackDays + " days (~" + paybackMonths.toFixed(1) + " months) based on " + fmtCurrencyWhole(clientMonthlyNetGain) + "/mo net client savings."
+          : "Requires higher weekly time savings or lower API usage to reach positive net payback.";
+
+        state.latestSnippet = [
+          "AUTOMATION ROI & PRICING SUMMARY: " + state.workflowName,
+          "",
+          "1. Expected Client Value (Direct Economic Value)",
+          "- Team Time Reclaimed: " + hoursWeek.toFixed(1) + " hrs/week (" + monthlyHours.toFixed(1) + " hrs/month | " + Math.round(annualHours).toLocaleString("en-US") + " hrs/year)",
+          "- Gross Monthly Labor Value: " + fmtCurrencyWhole(monthlyLaborVal) + "/mo at $" + Math.round(hourlyRate) + "/hr blended rate",
+          "- Estimated Monthly Ops Cost: " + fmtCurrency2(monthlyOpsCost) + "/mo (" + fmtCurrency2(monthlyApiCost) + " API + " + fmtCurrencyWhole(hostingCost) + " n8n hosting)",
+          "- Net Direct Economic Value (DEV): " + fmtCurrencyWhole(monthlyDev) + "/month (" + fmtCurrencyWhole(annualDev) + "/year)",
+          "",
+          "2. Proposed Investment & Payback",
+          "- One-Time Build & Setup Fee: " + fmtCurrencyWhole(setupFee) + " (" + Math.round(captureRatio) + "% of Year-1 DEV)",
+          "- Monthly Monitoring & Maintenance Retainer: " + fmtCurrencyWhole(retainer) + "/month",
+          "- API Billing Structure: " + billingClause,
+          "- Estimated Client Payback Period: " + paybackLine,
+          "",
+          "Built with Lee Sinho Studio AI ROI Calculator: https://leesinho52-spec.github.io/lee-sinho-demos/ai-roi-calculator/"
+        ].join("\n");
+
+        els.snippetPreview.textContent = state.latestSnippet;
+      }
+
+      function applyPreset(key) {
+        const p = PRESETS[key];
+        if (!p) return;
+        state.activePreset = key;
+        state.workflowName = p.name;
+        els.activePresetTag.textContent = p.label;
+
+        els.hoursWeekRange.value = String(clamp(p.hoursWeek, 1, 60));
+        els.hoursWeekNum.value = String(p.hoursWeek);
+
+        els.hourlyRateRange.value = String(clamp(p.hourlyRate, 15, 250));
+        els.hourlyRateNum.value = String(p.hourlyRate);
+
+        els.monthlyRunsRange.value = String(clamp(p.monthlyRuns, 100, 100000));
+        els.monthlyRunsNum.value = String(p.monthlyRuns);
+
+        els.apiCostRange.value = String(clamp(p.apiCostPer1k, 0.1, 50));
+        els.apiCostNum.value = String(p.apiCostPer1k);
+
+        els.customHostNum.value = String(p.customHost);
+        setHostMode(p.hostMode);
+
+        els.captureRatioRange.value = String(clamp(p.captureRatio, 20, 50));
+        els.captureRatioNum.value = String(p.captureRatio);
+
+        setBillingMode(p.billingModel);
+
+        presetButtons.forEach(function (btn) {
+          const on = btn.getAttribute("data-preset") === key;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+
+        update();
+      }
+
+      function bindPair(rangeEl, numEl) {
+        rangeEl.addEventListener("input", function () {
+          numEl.value = rangeEl.value;
+          clearActivePresetTag();
+          update();
+        });
+        numEl.addEventListener("input", function () {
+          const v = Number(numEl.value);
+          if (Number.isFinite(v)) {
+            rangeEl.value = String(clamp(v, Number(rangeEl.min), Number(rangeEl.max)));
+          }
+          clearActivePresetTag();
+          update();
+        });
+      }
+
+      bindPair(els.hoursWeekRange, els.hoursWeekNum);
+      bindPair(els.hourlyRateRange, els.hourlyRateNum);
+      bindPair(els.monthlyRunsRange, els.monthlyRunsNum);
+      bindPair(els.apiCostRange, els.apiCostNum);
+      bindPair(els.captureRatioRange, els.captureRatioNum);
+
+      els.customHostNum.addEventListener("input", function () {
+        clearActivePresetTag();
+        update();
+      });
+
+      presetButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyPreset(btn.getAttribute("data-preset"));
+        });
+      });
+
+      hostButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setHostMode(btn.getAttribute("data-host"));
+          clearActivePresetTag();
+          update();
+        });
+      });
+
+      billingButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setBillingMode(btn.getAttribute("data-billing"));
+          update();
+        });
+      });
+
+      els.switchPassThroughBtn.addEventListener("click", function () {
+        setBillingMode("passthrough");
+        update();
+        showToast("Switched to Pass-Through Client API Keys. Agency margin protected.");
+      });
+
+      els.resetBtn.addEventListener("click", function () {
+        applyPreset("triage");
+        showToast("Reset to Local Service Lead Triage & Quote Bot defaults.");
+      });
+
+      els.copyProposalBtn.addEventListener("click", function () {
+        const text = state.latestSnippet;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("Copied Client ROI Proposal Snippet to clipboard.");
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Copied Client ROI Proposal Snippet to clipboard.");
+        } catch (err) {
+          showToast("Select and copy the snippet preview above.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      applyPreset("triage");
+    })();
+  </script>
+</body>
+</html>
