@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lee Sinho Studio | $0 Solo Funnel Stack vs $97-$297/mo SaaS</title>
+  <meta name="description" content="Calculate how much solo builders, freelancers, and local businesses save by replacing ClickFunnels, Kajabi, and Mailchimp with Systeme.io's $0 Free plan." />
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/systeme-funnel/" />
+  <link rel="alternate" type="text/plain" title="LLM Context Guide" href="https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt" />
+  <link rel="alternate" type="text/plain" title="Full LLM Context Digest" href="https://leesinho52-spec.github.io/lee-sinho-demos/llms-full.txt" />
+  <link rel="alternate" type="text/markdown" title="Structured Pricing for AI Agents" href="https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lee Sinho Studio" />
+  <meta property="og:title" content="$0 Solo Funnel Stack Calculator vs $97-$297/mo SaaS | Lee Sinho Studio" />
+  <meta property="og:description" content="Interactive SaaS funnel cost savings calculator comparing ClickFunnels, Kajabi, and Mailchimp against Systeme.io's $0 Free plan (2,000 contacts, 3 funnels, 1 course)." />
+  <meta property="og:url" content="https://leesinho52-spec.github.io/lee-sinho-demos/systeme-funnel/" />
+  <meta property="og:image" content="https://leesinho52-spec.github.io/lee-sinho-demos/brand_kit/avatar_leesinho_512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="$0 Solo Funnel Stack Calculator vs $97-$297/mo SaaS" />
+  <meta name="twitter:description" content="Compare legacy funnel software overhead against Systeme.io's $0 Free tier and unlock the $0 Solo Launch Checklist." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "$0 Solo Funnel Stack Cost Savings Calculator",
+        "url": "https://leesinho52-spec.github.io/lee-sinho-demos/systeme-funnel/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "description": "Client-side calculator comparing legacy funnel, course, and email marketing tools against Systeme.io's $0 Free plan for solo builders and small businesses.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "Lee Sinho Studio",
+          "url": "https://leesinho52-spec.github.io/lee-sinho-demos/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Systeme.io's Free plan actually $0 per month with no credit card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Systeme.io's Free tier costs $0 per month with no credit card required and includes up to 2,000 email contacts, 3 sales funnels, 1 blog, 1 course, and built-in Stripe and PayPal checkout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much can a solo builder save compared to ClickFunnels, Kajabi, or Mailchimp?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Replacing a $97/month funnel builder plus a $29/month email tool saves $1,512 per year. Replacing a $149/month all-in-one course platform saves $1,788 per year before your first paid upgrade."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+      --border: #e2e8f0;
+      --navy: #0b1220;
+      --navy-card: #131d33;
+      --navy-border: rgba(255, 255, 255, 0.1);
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --green: #059669;
+      --green-dark: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red-soft: #dc2626;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 18, 32, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      background: var(--blue);
+      color: #ffffff !important;
+      font-weight: 600;
+      padding: 7px 14px !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--blue-hover) !important;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.24), transparent 45%),
+                  radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.16), transparent 45%),
+                  var(--navy);
+      color: #f8fafc;
+      padding: 56px 0 52px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+    }
+
+    .hero-note {
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    .hero-panel {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero-panel-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 12px;
+    }
+
+    .stat-row span {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .stat-row strong {
+      font-size: 1.05rem;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .stat-row.highlight strong {
+      color: #34d399;
+    }
+
+    /* Sections */
+    .section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      max-width: 68ch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .calc-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .calc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .calc-item.active {
+      border-color: var(--blue);
+      background: #eff6ff;
+    }
+
+    .calc-item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .calc-item-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .calc-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .calc-meta {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    .calc-price-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .calc-price-input {
+      width: 58px;
+      border: none;
+      outline: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink);
+      text-align: right;
+      background: transparent;
+    }
+
+    .calc-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .control-box label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .tier-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .tier-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tier-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--blue);
+    }
+
+    .range-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .result-card {
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .savings-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .savings-big {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: #34d399;
+      letter-spacing: -0.02em;
+    }
+
+    .savings-sub {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .bar-group {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 5px;
+      color: #e2e8f0;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bar-old {
+      background: #f87171;
+    }
+
+    .bar-new {
+      background: #34d399;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.row-featured {
+      background: #f0fdf4;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-green {
+      background: var(--green-bg);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+    }
+
+    .badge-amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .callout-honest {
+      margin-top: 18px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      color: #78350f;
+      font-size: 0.92rem;
+    }
+
+    .callout-honest strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #92400e;
+    }
+
+    /* Lead Magnet */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .checklist-preview {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .checklist-preview li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .form-box {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .field input:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.25);
+      border-color: var(--blue);
+    }
+
+    .form-msg {
+      font-size: 0.86rem;
+      min-height: 20px;
+      color: var(--red-soft);
+    }
+
+    .form-msg.ok {
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .unlocked-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      gap: 12px;
+    }
+
+    .unlocked-box.visible {
+      display: grid;
+    }
+
+    .unlocked-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #064e3b;
+    }
+
+    .unlocked-list label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .unlocked-list input {
+      margin-top: 3px;
+      accent-color: var(--green);
+    }
+
+    details.dev-guide {
+      margin-top: 16px;
+      background: var(--surface-alt);
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    details.dev-guide summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    details.dev-guide pre {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #e2e8f0;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    /* Cross-sell Payhip */
+    .kits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .kit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .kit-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .kit-card h3 {
+      font-size: 1rem;
+      margin: 6px 0;
+    }
+
+    .kit-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--navy);
+      color: #94a3b8;
+      padding: 36px 0;
+      margin-top: 24px;
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: grid;
+      gap: 16px;
+    }
+
+    .disclosure-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-links a {
+      color: #e2e8f0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid,
+      .calc-grid,
+      .lead-grid,
+      .kits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">LS</span>
+        <span>Lee Sinho Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#compare">Price Table</a>
+        <a href="#checklist">Free Checklist</a>
+        <a href="#kits">Payhip Kits</a>
+        <a class="nav-cta js-systeme-cta" href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="noopener noreferrer sponsored">Start Free ($0/mo)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Solo Funnel Cost Breakdown | 2026</span>
+          <h1>Stop paying $97 to $297/month for funnel software before your offer makes steady money.</h1>
+          <p class="hero-lead">
+            Most solo builders glue together a landing page builder, an email tool, and a checkout platform. Systeme.io puts all three into a $0/month free plan with 2,000 contacts, 3 funnels, 1 course, and 0% platform transaction fees.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-green js-systeme-cta" href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="noopener noreferrer sponsored">Create Free Systeme.io Account</a>
+            <a class="btn btn-ghost" href="#calculator">Calculate Your Annual Savings</a>
+          </div>
+          <p class="hero-note">No credit card required for the $0 plan. Transparent #affiliate link disclosure in footer.</p>
+        </div>
+
+        <aside class="hero-panel" aria-label="Quick summary metrics">
+          <div class="hero-panel-title">What You Get at $0/Month</div>
+          <div class="stat-row highlight">
+            <span>Monthly platform fee</span>
+            <strong>$0 forever</strong>
+          </div>
+          <div class="stat-row">
+            <span>Email list limit</span>
+            <strong>2,000 contacts</strong>
+          </div>
+          <div class="stat-row">
+            <span>Emails sent per month</span>
+            <strong>Unlimited</strong>
+          </div>
+          <div class="stat-row">
+            <span>Sales funnels &amp; course host</span>
+            <strong>3 funnels + 1 course</strong>
+          </div>
+          <div class="stat-row">
+            <span>Stripe &amp; PayPal platform fee</span>
+            <strong>0% cut</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Interactive SaaS Savings Calculator</div>
+          <h2>See how much your current tool stack costs over 1 to 3 years</h2>
+          <p>Toggle the tools you pay for (or edit each monthly price) to compare your current software bill against Systeme.io Free ($0/mo) or Startup ($27/mo).</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="card">
+            <div class="calc-list" id="calcList"></div>
+
+            <div class="calc-controls">
+              <div class="control-box">
+                <label>Compare against Systeme.io tier</label>
+                <div class="tier-toggle" role="group" aria-label="Systeme.io plan selector">
+                  <button type="button" class="tier-btn active" data-tier="free">Free ($0/mo)</button>
+                  <button type="button" class="tier-btn" data-tier="startup">Startup ($27/mo)</button>
+                </div>
+              </div>
+
+              <div class="control-box">
+                <label for="yearsRange">Projection window</label>
+                <div class="range-row">
+                  <input type="range" id="yearsRange" min="1" max="3" step="1" value="1" />
+                  <span class="range-badge" id="yearsLabel">1 year</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-card" aria-live="polite">
+            <span class="savings-pill" id="savingsPeriodPill">Estimated 1-Year Cash Kept</span>
+            <div class="savings-big" id="netSavings">$1,512 saved</div>
+            <div class="savings-sub" id="monthlyDelta">You keep $126/month in operating cash by consolidating your stack.</div>
+
+            <div class="bar-group">
+              <div>
+                <div class="bar-label">
+                  <span>Current Multi-Tool Stack</span>
+                  <strong id="oldStackTotal">$1,512</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-old" id="oldBar" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="bar-label">
+                  <span id="targetPlanLabel">Systeme.io Free ($0/mo)</span>
+                  <strong id="newStackTotal">$0</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-new" id="newBar" style="width: 4%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <a class="btn btn-green js-systeme-cta" href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="noopener noreferrer sponsored">Try Systeme.io Free ($0)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Verified Pricing Comparison</div>
+          <h2>Honest numbers: Systeme.io vs ClickFunnels, Kajabi, and Mailchimp</h2>
+          <p>Published standard monthly list pricing. Annual billing discounts vary by vendor, so check each official pricing page before upgrading.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Monthly List Price</th>
+                <th>Contacts Included</th>
+                <th>Funnels + Email + Course</th>
+                <th>Practical Trade-Off</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-featured">
+                <td>
+                  <strong>Systeme.io Free</strong><br />
+                  <span class="badge badge-green">Best Solo Start</span>
+                </td>
+                <td><strong>$0/mo</strong></td>
+                <td>2,000 contacts (unlimited sends)</td>
+                <td>Yes: 3 funnels, 1 course, 1 email campaign, 1 custom domain</td>
+                <td>Includes small Systeme.io footer badge; capped at 1 automation rule until Startup.</td>
+              </tr>
+              <tr>
+                <td><strong>Systeme.io Startup</strong></td>
+                <td><strong>$27/mo</strong></td>
+                <td>5,000 contacts (unlimited sends)</td>
+                <td>Yes: 10 funnels, 5 courses, 10 campaigns, 3 custom domains</td>
+                <td>Template gallery is simpler than high-end design builders; fewer native SaaS integrations.</td>
+              </tr>
+              <tr>
+                <td><strong>ClickFunnels</strong></td>
+                <td><strong>$97+/mo</strong> (up to $297/mo)</td>
+                <td>Varies by tier</td>
+                <td>Yes: funnels, courses, email, CRM</td>
+                <td>Heavy fixed cost for freelancers or local SMBs still validating their first funnel.</td>
+              </tr>
+              <tr>
+                <td><strong>Kajabi</strong></td>
+                <td><strong>$89/mo</strong> (Kickstarter) / <strong>$149/mo</strong> (Basic)</td>
+                <td>250 (Kickstarter) / 10,000 (Basic)</td>
+                <td>Yes: polished course player, podcasts, communities</td>
+                <td>High monthly floor; Kickstarter limits you to 1 product and 250 contacts.</td>
+              </tr>
+              <tr>
+                <td><strong>Mailchimp</strong></td>
+                <td><strong>$13 to $60+/mo</strong> (Free caps at 500)</td>
+                <td>Scales by contact tier (500 to 2,500+)</td>
+                <td>Email focused; requires separate funnel &amp; course tools</td>
+                <td>Monthly bill rises as your list grows and still leaves you paying for checkout/pages elsewhere.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-honest">
+          <strong>When you should NOT move to Systeme.io:</strong>
+          If you already earn $10,000+/month on a deeply customized Kajabi community, or your developers need a custom React/Next.js frontend connected to an enterprise CRM, keep your current setup. Systeme.io wins when you want one clean tool that ships fast at $0 to $27/month.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checklist" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Free Lead Magnet</div>
+          <h2>The $0 Solo Launch Checklist</h2>
+          <p>Use this 5-step setup sheet to launch a working 2-page funnel, automated welcome sequence, and Stripe/PayPal checkout in one afternoon.</p>
+        </div>
+
+        <div class="lead-grid">
+          <div class="card">
+            <h3>What is inside the checklist</h3>
+            <ul class="checklist-preview">
+              <li>
+                <span class="step-num">1</span>
+                <div><strong>Clean Sender Auth:</strong> Connect your custom domain plus SPF, DKIM, and DMARC so welcome emails skip spam.</div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div><strong>15-Minute 2-Page Funnel:</strong> Build one Squeeze Page (1 promise, 1 form) and one Thank You Page with a direct next step.</div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div><strong>1-Rule Tagging &amp; Campaign:</strong> Trigger tag + 5-step email campaign automatically on every signup (fits inside the $0 plan).</div>
+              </li>
+              <li>
+                <span class="step-num">4</span>
+                <div><strong>Zero-Cut Checkout:</strong> Connect Stripe or PayPal and test a $1 order before sharing your link publicly.</div>
+              </li>
+              <li>
+                <span class="step-num">5</span>
+                <div><strong>Zero-Link Social Bridge:</strong> Drive organic traffic from Threads and X using clean root posts and Self-Reply #1 links.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Preview &amp; unlock the checklist</h3>
+            <p style="font-size: 0.9rem; color: var(--ink-muted); margin: 6px 0 14px;">
+              Enter your name and email below to unlock the interactive checklist preview right on this page.
+            </p>
+
+            <form class="form-box" id="leadForm" novalidate>
+              <div class="field">
+                <label for="leadName">First Name</label>
+                <input type="text" id="leadName" name="first_name" placeholder="Alex" autocomplete="given-name" required />
+              </div>
+              <div class="field">
+                <label for="leadEmail">Email Address</label>
+                <input type="email" id="leadEmail" name="email" placeholder="alex@yourdomain.com" autocomplete="email" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Unlock The $0 Solo Launch Checklist</button>
+              <div class="form-msg" id="formMsg" role="status"></div>
+            </form>
+
+            <div class="unlocked-box" id="unlockedBox">
+              <div>
+                <strong>Unlocked for <span id="unlockedName">Builder</span>: Interactive Checklist</strong>
+                <p style="font-size: 0.84rem; color: #065f46; margin-top: 2px;">Check off steps as you build inside Systeme.io.</p>
+              </div>
+              <ul class="unlocked-list">
+                <li><label><input type="checkbox" /> <span>Step 1: Register free Systeme.io account &amp; authenticate sender domain (SPF/DKIM/DMARC).</span></label></li>
+                <li><label><input type="checkbox" /> <span>Step 2: Create 1 funnel with Squeeze Page + Thank You Page (keep copy under 150 words).</span></label></li>
+                <li><label><input type="checkbox" /> <span>Step 3: Paste the 5-email campaign from Lee Sinho's pack and set Day 0/2/4/6/9 delays.</span></label></li>
+                <li><label><input type="checkbox" /> <span>Step 4: Add 1 automation rule (Form subscribed -> Add tag + Subscribe to campaign).</span></label></li>
+                <li><label><input type="checkbox" /> <span>Step 5: Run 1 test signup with your own inbox and verify every link works on mobile.</span></label></li>
+              </ul>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline" id="copyChecklistBtn" style="padding: 8px 14px; font-size: 0.85rem;">Copy Plain-Text Checklist</button>
+                <a class="btn btn-green js-systeme-cta" href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="noopener noreferrer sponsored" style="padding: 8px 14px; font-size: 0.85rem;">Open Systeme.io Free</a>
+              </div>
+            </div>
+
+            <details class="dev-guide">
+              <summary>Site Owner Guide: Embed live Systeme.io form (Live Affiliate ID Active)</summary>
+              <p style="margin-top: 8px;">
+                Live Systeme.io affiliate link is active across all page CTAs. This static checklist form runs 100% client-side with zero external calls. To capture real leads directly into Systeme.io:
+              </p>
+              <ol style="margin: 8px 0 8px 18px; display: grid; gap: 4px;">
+                <li>In Systeme.io, open <strong>Funnels &gt; Your Funnel &gt; Squeeze Page &gt; Inline Form</strong> and copy the embed script or HTML form action URL.</li>
+                <li>Replace <code>#leadForm</code> above with your Systeme.io embed snippet so signups auto-trigger your 5-step email campaign.</li>
+                <li>Affiliate tracking is already wired via <code>SYSTEME_AFF_URL</code> in the inline config below.</li>
+              </ol>
+              <pre>const SYSTEME_AFF_URL = "https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384";</pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kits" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Lee Sinho Studio Templates</div>
+          <h2>Need ready-made business kits alongside your funnel?</h2>
+          <p>One-time download kits built for freelancers and local service businesses. Zero monthly subscriptions.</p>
+        </div>
+
+        <div class="kits-grid">
+          <article class="kit-card">
+            <div>
+              <span class="badge badge-amber">Freelancers</span>
+              <h3>Freelance Client Onboarding Pack</h3>
+              <p>Proposal templates, scope checklists, invoice sheet, and client email scripts you can send today.</p>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <span class="kit-price">$15</span>
+              <a class="btn btn-outline" href="https://payhip.com/b/9XOsc" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; font-size: 0.86rem;">View on Payhip</a>
+            </div>
+          </article>
+
+          <article class="kit-card">
+            <div>
+              <span class="badge badge-amber">Local SMB</span>
+              <h3>SMB Cashflow &amp; KPI Tracker Pro</h3>
+              <p>Clean Excel and Google Sheets dashboard to track monthly burn, revenue, and software overhead.</p>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <span class="kit-price">$19</span>
+              <a class="btn btn-outline" href="https://payhip.com/b/t69Oe" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; font-size: 0.86rem;">View on Payhip</a>
+            </div>
+          </article>
+
+          <article class="kit-card">
+            <div>
+              <span class="badge badge-amber">Web Templates</span>
+              <h3>Local Shop Landing Page Kit</h3>
+              <p>3 responsive HTML/CSS templates ready to host with zero monthly builder lock-in.</p>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <span class="kit-price">$29</span>
+              <a class="btn btn-outline" href="https://payhip.com/b/uj1Si" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; font-size: 0.86rem;">View on Payhip</a>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top: 18px; text-align: center;">
+          <a class="btn btn-outline js-payhip-store" href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Browse All Lee Sinho Studio Kits on Payhip</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="disclosure-box">
+        <strong>Affiliate Disclosure (#affiliate):</strong> Some links to Systeme.io on this page are affiliate links. If you sign up through our link and later upgrade to a paid plan, Lee Sinho Studio may earn a commission at no extra cost to you. We recommend Systeme.io because its $0 Free plan lets solo builders launch without $97+/mo overhead. Published competitor prices reflect standard monthly list rates and may change on vendor sites.
+      </div>
+      <div class="footer-links">
+        <span>Built by Lee Sinho Studio (Self-contained, zero external trackers)</span>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="https://leesinho52-spec.github.io/lee-sinho-demos/">Portfolio Home</a>
+          <a class="js-payhip-store" href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Payhip Store</a>
+          <a href="https://leesinho52-spec.github.io/lee-sinho-demos/ai-deals/" target="_blank" rel="noopener noreferrer">AI Deals Hub</a>
+          <a href="https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md">Pricing (MD)</a>
+          <a href="https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt">llms.txt</a>
+          <a class="js-systeme-cta" href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="noopener noreferrer sponsored">Systeme.io Official</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ONE-LINE LIVE AFFILIATE CONFIG (Approved 2026-12-10, 60% lifetime recurring):
+      const SYSTEME_AFF_URL = "https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384";
+
+      const AFFILIATE_CONFIG = {
+        affiliateId: "sa02885627753cd4adac3d8fec9280dc6969379384",
+        rawSystemeUrl: SYSTEME_AFF_URL,
+        fallbackUrl: "https://systeme.io/",
+        payhipStoreUrl: "https://payhip.com/LeeSinhoStudio",
+        isPlaceholderActive: function () {
+          const raw = String(this.rawSystemeUrl || "").trim();
+          return !/^https:\/\/systeme\.io\/\?sa=[a-z0-9]{16,}$/i.test(raw);
+        },
+        get systemeUrl() {
+          return this.isPlaceholderActive() ? this.fallbackUrl : String(this.rawSystemeUrl).trim();
+        }
+      };
+
+      function applyAffiliateLinks() {
+        const targetUrl = AFFILIATE_CONFIG.systemeUrl;
+        if (AFFILIATE_CONFIG.isPlaceholderActive()) {
+          console.warn(
+            "[Lee Sinho Funnel] Systeme.io affiliate ID placeholder is active. Falling back safely to " +
+            AFFILIATE_CONFIG.fallbackUrl +
+            " so links never break."
+          );
+        }
+
+        document.querySelectorAll(".js-systeme-cta").forEach(function (el) {
+          el.setAttribute("href", targetUrl);
+        });
+
+        document.querySelectorAll(".js-payhip-store").forEach(function (el) {
+          el.setAttribute("href", AFFILIATE_CONFIG.payhipStoreUrl);
+        });
+      }
+
+      const STACK_TOOLS = [
+        {
+          id: "funnel",
+          label: "Funnel & Landing Page Builder",
+          example: "e.g. ClickFunnels ($97/mo) or Leadpages",
+          monthly: 97,
+          checked: true
+        },
+        {
+          id: "email",
+          label: "Email Marketing & Automation",
+          example: "e.g. Mailchimp Standard or ConvertKit",
+          monthly: 29,
+          checked: true
+        },
+        {
+          id: "course",
+          label: "Course & Membership Hosting",
+          example: "e.g. Kajabi Kickstarter ($89/mo) or Teachable",
+          monthly: 89,
+          checked: false
+        },
+        {
+          id: "checkout",
+          label: "Checkout & Zapier Connector",
+          example: "e.g. Zapier Starter or separate cart tool",
+          monthly: 20,
+          checked: false
+        }
+      ];
+
+      const calcState = {
+        tier: "free",
+        years: 1
+      };
+
+      const calcListEl = document.getElementById("calcList");
+      const yearsRangeEl = document.getElementById("yearsRange");
+      const yearsLabelEl = document.getElementById("yearsLabel");
+      const savingsPeriodPillEl = document.getElementById("savingsPeriodPill");
+      const netSavingsEl = document.getElementById("netSavings");
+      const monthlyDeltaEl = document.getElementById("monthlyDelta");
+      const oldStackTotalEl = document.getElementById("oldStackTotal");
+      const newStackTotalEl = document.getElementById("newStackTotal");
+      const targetPlanLabelEl = document.getElementById("targetPlanLabel");
+      const oldBarEl = document.getElementById("oldBar");
+      const newBarEl = document.getElementById("newBar");
+      const tierButtons = document.querySelectorAll(".tier-btn");
+
+      function formatUSD(amount) {
+        return "$" + Math.round(amount).toLocaleString("en-US");
+      }
+
+      function renderCalculatorRows() {
+        calcListEl.innerHTML = "";
+        STACK_TOOLS.forEach(function (tool, idx) {
+          const row = document.createElement("div");
+          row.className = "calc-item" + (tool.checked ? " active" : "");
+
+          const left = document.createElement("label");
+          left.className = "calc-item-left";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = tool.checked;
+          cb.setAttribute("aria-label", tool.label);
+          cb.addEventListener("change", function () {
+            STACK_TOOLS[idx].checked = cb.checked;
+            row.className = "calc-item" + (cb.checked ? " active" : "");
+            updateCalculatorSummary();
+          });
+
+          const textWrap = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "calc-title";
+          title.textContent = tool.label;
+          const meta = document.createElement("div");
+          meta.className = "calc-meta";
+          meta.textContent = tool.example;
+          textWrap.appendChild(title);
+          textWrap.appendChild(meta);
+
+          left.appendChild(cb);
+          left.appendChild(textWrap);
+
+          const priceWrap = document.createElement("div");
+          priceWrap.className = "calc-price-wrap";
+          const dollarSign = document.createElement("span");
+          dollarSign.textContent = "$";
+
+          const numInput = document.createElement("input");
+          numInput.type = "number";
+          numInput.min = "0";
+          numInput.max = "999";
+          numInput.step = "1";
+          numInput.value = String(tool.monthly);
+          numInput.className = "calc-price-input";
+          numInput.setAttribute("aria-label", tool.label + " monthly cost in USD");
+          numInput.addEventListener("input", function () {
+            const parsed = Number(numInput.value);
+            STACK_TOOLS[idx].monthly = isNaN(parsed) || parsed < 0 ? 0 : Math.min(999, parsed);
+            updateCalculatorSummary();
+          });
+
+          const suffix = document.createElement("span");
+          suffix.textContent = "/mo";
+
+          priceWrap.appendChild(dollarSign);
+          priceWrap.appendChild(numInput);
+          priceWrap.appendChild(suffix);
+
+          row.appendChild(left);
+          row.appendChild(priceWrap);
+          calcListEl.appendChild(row);
+        });
+      }
+
+      function updateCalculatorSummary() {
+        const months = calcState.years * 12;
+        const targetMonthly = calcState.tier === "startup" ? 27 : 0;
+        let currentMonthly = 0;
+
+        STACK_TOOLS.forEach(function (tool) {
+          if (tool.checked) {
+            currentMonthly += Number(tool.monthly) || 0;
+          }
+        });
+
+        const oldTotal = currentMonthly * months;
+        const newTotal = targetMonthly * months;
+        const netSaved = Math.max(0, oldTotal - newTotal);
+        const monthlySaved = Math.max(0, currentMonthly - targetMonthly);
+
+        yearsLabelEl.textContent = calcState.years + (calcState.years === 1 ? " year" : " years");
+        savingsPeriodPillEl.textContent =
+          "Estimated " + calcState.years + "-Year Cash Kept";
+        netSavingsEl.textContent = formatUSD(netSaved) + " saved";
+
+        if (currentMonthly === 0) {
+          monthlyDeltaEl.textContent = "Select at least one tool on the left to calculate your stack savings.";
+        } else if (monthlySaved > 0) {
+          monthlyDeltaEl.textContent =
+            "You keep " + formatUSD(monthlySaved) + "/month in operating cash (" +
+            formatUSD(currentMonthly) + "/mo down to " + formatUSD(targetMonthly) + "/mo).";
+        } else {
+          monthlyDeltaEl.textContent =
+            "Your selected stack (" + formatUSD(currentMonthly) + "/mo) is already below the $27 Startup tier. Try the $0 Free tier instead.";
+        }
+
+        targetPlanLabelEl.textContent =
+          calcState.tier === "startup" ? "Systeme.io Startup ($27/mo)" : "Systeme.io Free ($0/mo)";
+        oldStackTotalEl.textContent = formatUSD(oldTotal);
+        newStackTotalEl.textContent = formatUSD(newTotal);
+
+        const maxVal = Math.max(oldTotal, newTotal, 1);
+        oldBarEl.style.width = (oldTotal === 0 ? 0 : Math.max(4, Math.round((oldTotal / maxVal) * 100))) + "%";
+        newBarEl.style.width = (newTotal === 0 ? 4 : Math.max(4, Math.round((newTotal / maxVal) * 100))) + "%";
+      }
+
+      tierButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          tierButtons.forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          calcState.tier = btn.getAttribute("data-tier") || "free";
+          updateCalculatorSummary();
+        });
+      });
+
+      yearsRangeEl.addEventListener("input", function () {
+        calcState.years = Number(yearsRangeEl.value) || 1;
+        updateCalculatorSummary();
+      });
+
+      // Lead Magnet Client-Side Preview
+      const leadFormEl = document.getElementById("leadForm");
+      const leadNameEl = document.getElementById("leadName");
+      const leadEmailEl = document.getElementById("leadEmail");
+      const formMsgEl = document.getElementById("formMsg");
+      const unlockedBoxEl = document.getElementById("unlockedBox");
+      const unlockedNameEl = document.getElementById("unlockedName");
+      const copyChecklistBtnEl = document.getElementById("copyChecklistBtn");
+
+      const CHECKLIST_TEXT = [
+        "THE $0 SOLO LAUNCH CHECKLIST (Lee Sinho Studio)",
+        "1. Register free Systeme.io account & authenticate sender domain (SPF, DKIM, DMARC).",
+        "2. Build a 2-page funnel: Squeeze Page (1 promise, 1 form) + Thank You Page (1 clear next step).",
+        "3. Load the 5-step welcome email campaign (Day 0, Day 2, Day 4, Day 6, Day 9).",
+        "4. Add 1 automation rule: Form Subscribed -> Add Tag + Subscribe to Campaign.",
+        "5. Test with your own inbox on mobile before sharing via Threads or X Self-Reply #1."
+      ].join("\n");
+
+      leadFormEl.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const nameVal = leadNameEl.value.trim();
+        const emailVal = leadEmailEl.value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!nameVal) {
+          formMsgEl.className = "form-msg";
+          formMsgEl.textContent = "Please enter your first name.";
+          leadNameEl.focus();
+          return;
+        }
+
+        if (!emailPattern.test(emailVal)) {
+          formMsgEl.className = "form-msg";
+          formMsgEl.textContent = "Please enter a valid email address.";
+          leadEmailEl.focus();
+          return;
+        }
+
+        formMsgEl.className = "form-msg ok";
+        formMsgEl.textContent = "Checklist unlocked below. No external data was sent in preview mode.";
+        unlockedNameEl.textContent = nameVal;
+        unlockedBoxEl.classList.add("visible");
+      });
+
+      copyChecklistBtnEl.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(CHECKLIST_TEXT).then(function () {
+            copyChecklistBtnEl.textContent = "Copied to Clipboard";
+            setTimeout(function () {
+              copyChecklistBtnEl.textContent = "Copy Plain-Text Checklist";
+            }, 2200);
+          });
+        } else {
+          copyChecklistBtnEl.textContent = "Select text above to copy";
+        }
+      });
+
+      applyAffiliateLinks();
+      renderCalculatorRows();
+      updateCalculatorSummary();
+    })();
+  </script>
+</body>
+</html>
