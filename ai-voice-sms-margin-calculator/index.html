@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Voice Receptionist & Twilio A2P 10DLC Margin Calculator | Lee Sinho Studio</title>
+  <meta name="description" content="Free client-side calculator for Retell AI, Vapi AI, and Twilio A2P 10DLC SMS margins. Catch unlimited-voice losses, UCS-2 emoji traps, and generate a TCPA-safe 3-tier Pass-Through proposal.">
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/ai-voice-sms-margin-calculator/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "AI Voice Receptionist & Twilio A2P 10DLC Margin Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web Browser", "url": "https://leesinho52-spec.github.io/lee-sinho-demos/ai-voice-sms-margin-calculator/", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free client-side calculator modeling real 2026 Retell AI, Vapi AI, and Twilio US A2P 10DLC SMS unit costs, GSM-7 vs UCS-2 emoji traps, TCPA 8am-9pm quiet-hours risk, and 3-tier Pass-Through agency retainers.", "author": {"@type": "Organization", "name": "Lee Sinho Studio", "url": "https://leesinho52-spec.github.io/lee-sinho-demos/", "knowsAbout": ["Twilio A2P 10DLC Compliance", "TCPA Quiet Hours Automation", "Retell AI Voice Receptionist Unit Economics", "Vapi AI Pass-Through Pricing", "n8n Workflow Automation", "Local Service Agency Retainers"], "sameAs": ["https://github.com/leesinho52-spec", "https://payhip.com/LeeSinhoStudio"]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do unlimited AI voice receptionist retainers lose money for agencies?", "acceptedAnswer": {"@type": "Answer", "text": "Retell AI and Vapi voice stacks average $0.11 to $0.14 per minute once telephony, speech-to-text, LLM, and text-to-speech are combined. If a busy HVAC or roofing client uses 2,000 minutes during peak season, raw voice COGS hits $280 per month and turns a $249 flat retainer negative immediately."}}, {"@type": "Question", "name": "How much does Twilio US A2P 10DLC setup cost in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "A US Low-Volume Standard brand with an EIN costs roughly $21.00 upfront ($4.50 brand registration, $15.00 campaign vetting, plus $1.50/month campaign maintenance and $1.15/month local number). Effective GSM-7 SMS cost including US carrier surcharges averages $0.0118 to $0.0133 per 160-character segment."}}, {"@type": "Question", "name": "How does TCPA quiet-hours compliance affect Missed-Call Text-Back?", "acceptedAnswer": {"@type": "Answer", "text": "Federal TCPA rules limit automated marketing and callback texts to 8:00 AM to 9:00 PM in the called party's local timezone. Sending automated SMS replies at night creates $500 to $1,500 per-message penalty exposure unless after-hours missed calls are queued until 08:05 AM local time."}}]}]}</script>
+  <style>
+    :root {
+      --bg: #09111f;
+      --surface: #111c30;
+      --surface-2: #172540;
+      --border: #2a3b5c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-2); }
+    .wrap { max-inline-size: 1120px; margin-inline: auto; padding: 1.25rem; }
+    .disclosure-bar {
+      background: #142238;
+      border: 1px solid #334e73;
+      border-inline-start: 4px solid var(--warn);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      margin-block-end: 1.25rem;
+    }
+    header {
+      background: linear-gradient(135deg, #0f2036 0%, #0d2b2a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-block-end: 1.25rem;
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    h1 { margin: 0.6rem 0 0.5rem; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; }
+    .lead { margin: 0; color: #cbd5e1; max-inline-size: 72ch; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: 1rem; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; align-items: start; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    h2 { margin-block-start: 0; font-size: 1.2rem; color: #f8fafc; }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      margin: 0 0 1rem;
+    }
+    legend { font-weight: 700; color: #a7f3d0; padding-inline: 0.4rem; font-size: 0.95rem; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; margin-block-end: 0.9rem; }
+    .field:last-child { margin-block-end: 0; }
+    label { font-weight: 600; font-size: 0.95rem; color: #e2e8f0; }
+    .hint { font-size: 0.82rem; color: var(--muted); }
+    input, select, textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+      padding: 0.65rem 0.8rem;
+      border-radius: 9px;
+      border: 1px solid #475569;
+      background: #0a1426;
+      color: var(--text);
+      inline-size: 100%;
+    }
+    input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent-2);
+      outline-offset: 2px;
+    }
+    input:user-invalid { border-color: var(--danger); }
+    .radio-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .radio-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 48px;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #0c172b;
+      cursor: pointer;
+    }
+    .radio-opt input[type="radio"], .check-opt input[type="checkbox"] {
+      inline-size: 1.2rem;
+      block-size: 1.2rem;
+      min-height: auto;
+      accent-color: var(--accent);
+      margin: 0;
+    }
+    .check-opt {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 48px;
+      cursor: pointer;
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: 1rem; }
+    button {
+      font: inherit;
+      font-weight: 700;
+      min-height: 48px;
+      padding: 0.6rem 1rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    button.secondary { background: #1e3a5f; border-color: #38bdf8; color: #e0f2fe; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi {
+      background: #0b1528;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); }
+    .kpi-val { font-size: 1.4rem; font-weight: 800; margin-block-start: 0.2rem; }
+    .status-box {
+      border-radius: 10px;
+      padding: 0.9rem;
+      margin-block-end: 1rem;
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .status-ok { background: rgba(16, 185, 129, 0.14); border-color: var(--accent); color: #a7f3d0; }
+    .status-warn { background: rgba(245, 158, 11, 0.14); border-color: var(--warn); color: #fde68a; }
+    .status-bad { background: rgba(239, 68, 68, 0.15); border-color: var(--danger); color: #fecaca; }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-block: 1rem;
+    }
+    table { border-collapse: separate; border-spacing: 0; inline-size: 100%; font-size: 0.92rem; }
+    caption { text-align: start; padding: 0.75rem; font-weight: 700; color: #e2e8f0; background: #0d1a30; }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: #162642; }
+    th, td { padding: 0.7rem 0.8rem; border-block-end: 1px solid var(--border); text-align: start; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #101d35; }
+    @container (width < 560px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin-block-end: 0.9rem; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+      tbody th { position: sticky; inset-block-start: 0; z-index: 2; background: #172744; }
+      td::before { content: attr(data-label) ": "; font-weight: 700; color: #94a3b8; }
+    }
+    pre {
+      background: #070e1b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      font-size: 0.86rem;
+      color: #dbeafe;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: 1rem; }
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0.65rem 1rem;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .cta-payhip { background: var(--accent); color: #052e16; }
+    .cta-aff { background: #1e293b; color: #f8fafc; border: 1px solid #475569; }
+    footer { margin-block-start: 2rem; padding-block-start: 1rem; border-block-start: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="disclosure-bar" role="note">
+      <strong>Disclosure:</strong> This free calculator runs 100% locally in your browser with zero signup. Some external vendor links below (such as Systeme.io, Retell AI, or GoHighLevel) are affiliate links marked <code>rel="sponsored"</code>; we may earn a commission at no extra cost to you. Pricing data audited 2026-12-11.
+    </div>
+
+    <header>
+      <span class="pill">FREE ZERO-GATE AGENCY TOOL #8  |  2026 VERIFIED UNIT MATH</span>
+      <h1>AI Voice Receptionist &amp; Twilio A2P 10DLC Margin Calculator</h1>
+      <p class="lead">Model real Retell AI, Vapi AI, and Twilio US A2P 10DLC costs before quoting local trades. Catch unlimited-voice retainer losses, emoji UCS-2 billing traps, and TCPA quiet-hours exposure in 30 seconds.</p>
+      <nav class="nav-links" aria-label="Studio tools navigation">
+        <a href="../index.html">Studio Hub</a>
+        <a href="../gbp-conversion-audit/">GBP 5-Point Audit</a>
+        <a href="../missed-call-calculator/">Missed-Call Leak Calc</a>
+        <a href="../mcp-n8n-blueprint-estimator/">MCP + n8n Estimator</a>
+        <a href="../proposal-fee-calculator/">Contra / Polar Fee Calc</a>
+        <a href="../ai-deals/">AI Deals (52 Tools)</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../pricing.md">pricing.md</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <section class="card" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading">1. Client Call Volume &amp; Telecom Stack</h2>
+        <div class="preset-row" aria-label="Quick trade presets">
+          <button type="button" data-preset="solo">Solo Plumber (220m)</button>
+          <button type="button" data-preset="clinic">Dental Clinic (480m)</button>
+          <button type="button" data-preset="hvac">Peak HVAC Trap (1,800m)</button>
+        </div>
+
+        <form id="margin-form" action="#" method="GET" aria-labelledby="inputs-heading">
+          <fieldset>
+            <legend>AI Voice Engine (2026 Verified Per-Minute Averages)</legend>
+            <div class="radio-row">
+              <label class="radio-opt"><input type="radio" name="engine" value="retell" checked> Retell AI ($0.125/m)</label>
+              <label class="radio-opt"><input type="radio" name="engine" value="vapi"> Vapi AI ($0.115/m)</label>
+              <label class="radio-opt"><input type="radio" name="engine" value="twilio"> Twilio AI ($0.095/m)</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Monthly Usage &amp; Retainer Quote</legend>
+            <div class="field">
+              <label for="voice-mins">Monthly AI Voice Minutes</label>
+              <input id="voice-mins" name="voice_mins" type="number" inputmode="numeric" min="0" max="20000" step="10" value="400" required>
+              <span class="hint">Typical 2-to-5 truck shop runs 300 to 600 mins/month; peak HVAC hits 1,500+.</span>
+            </div>
+            <div class="field">
+              <label for="sms-count">Monthly Missed-Call &amp; Reminder SMS</label>
+              <input id="sms-count" name="sms_count" type="number" inputmode="numeric" min="0" max="50000" step="25" value="350" required>
+            </div>
+            <div class="field">
+              <label for="retainer-usd">Monthly Agency Retainer Price (USD)</label>
+              <input id="retainer-usd" name="retainer_usd" type="number" inputmode="decimal" min="49" max="10000" step="10" value="349" required>
+            </div>
+            <div class="field">
+              <label for="cap-mins">Included Voice Cap (Minutes/Month)</label>
+              <input id="cap-mins" name="cap_mins" type="number" inputmode="numeric" min="50" max="5000" step="50" value="300" required>
+            </div>
+            <div class="field">
+              <label for="a2p-type">Twilio US A2P 10DLC Registration Tier</label>
+              <select id="a2p-type" name="a2p_type">
+                <option value="ein" selected>Low-Volume Standard (EIN): $21.00 setup + $2.65/mo</option>
+                <option value="sole">Sole Proprietor (No EIN): $21.50 setup + $3.15/mo</option>
+                <option value="std">Standard High-Volume (EIN): $62.50 setup + $11.15/mo</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Billing &amp; Compliance Guardrails</legend>
+            <label class="check-opt">
+              <input id="byok-pass" name="byok_pass" type="checkbox">
+              <span>Client-Owned BYOK Pass-Through (client pays Twilio + Retell directly)</span>
+            </label>
+            <label class="check-opt">
+              <input id="emoji-trap" name="emoji_trap" type="checkbox">
+              <span>Simulate UCS-2 Emoji SMS Trap (70-char cap triples segment spend)</span>
+            </label>
+            <label class="check-opt">
+              <input id="tcpa-guard" name="tcpa_guard" type="checkbox" checked>
+              <span>Enforce TCPA 8:00 AM to 9:00 PM Local Quiet Hours (Workflow #11)</span>
+            </label>
+          </fieldset>
+
+          <button type="submit" class="primary">Recalculate Margin &amp; Refresh Proposal</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="results-heading">
+        <h2 id="results-heading">2. Live Unit Economics &amp; Margin Shield</h2>
+        <div id="verdict-box" class="status-box status-ok" role="status" aria-live="polite">
+          Margin Healthy: Telecom COGS stays within safe agency limits.
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Monthly Voice + SMS COGS</div>
+            <div class="kpi-val" id="kpi-cogs">$57.13</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Agency Net Gross Margin</div>
+            <div class="kpi-val" id="kpi-margin">$291.87</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">COGS % of Retainer</div>
+            <div class="kpi-val" id="kpi-pct">16.4%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">A2P 10DLC One-Time Setup</div>
+            <div class="kpi-val" id="kpi-a2p">$21.00</div>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="stack-table-caption" class="table-wrapper">
+          <table>
+            <caption id="stack-table-caption">2026 Verified Voice + SMS Stack Cost Comparison (Monthly)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Stack Option</th>
+                <th scope="col">Voice Rate</th>
+                <th scope="col">Est. Telecom COGS</th>
+                <th scope="col">Net Retainer Margin</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-body">
+              <tr>
+                <th scope="row">Retell AI + Twilio A2P</th>
+                <td data-label="Voice Rate">$0.125/min</td>
+                <td data-label="Est. Telecom COGS">$57.13</td>
+                <td data-label="Net Retainer Margin">$291.87 (83.6%)</td>
+              </tr>
+              <tr>
+                <th scope="row">Vapi AI + Twilio A2P</th>
+                <td data-label="Voice Rate">$0.115/min</td>
+                <td data-label="Est. Telecom COGS">$53.13</td>
+                <td data-label="Net Retainer Margin">$295.87 (84.8%)</td>
+              </tr>
+              <tr>
+                <th scope="row">BYOK Client Pass-Through</th>
+                <td data-label="Voice Rate">Client Direct</td>
+                <td data-label="Est. Telecom COGS">$0.00 (Agency)</td>
+                <td data-label="Net Retainer Margin">$349.00 (100.0%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Ready-to-Paste Scope-Guard Proposal Snippet</h2>
+        <pre id="proposal-out"></pre>
+        <div class="cta-row">
+          <button type="button" id="copy-proposal" class="secondary">Copy Proposal Snippet</button>
+          <a class="cta-link cta-payhip" href="https://payhip.com/LeeSinhoStudio" target="_blank" rel="noopener noreferrer">Get Product #11 Full Kit ($49)</a>
+          <a class="cta-link cta-aff" href="https://systeme.io/?sa=sa02885627753cd4adac3d8fec9280dc6969379384" target="_blank" rel="sponsored noopener noreferrer">Free Funnel Stack (Systeme.io)</a>
+          <a class="cta-link cta-aff" href="https://www.retellai.com/" target="_blank" rel="sponsored noopener noreferrer">Explore Retell AI</a>
+        </div>
+        <div id="copy-status" class="hint" role="status" aria-live="polite" style="margin-block-start:0.5rem;"></div>
+      </section>
+    </main>
+
+    <footer>
+      Built by Lee Sinho Studio (2026-12-11). Zero backend, zero cookies, zero tracking. Reference benchmarks verified against Twilio US A2P 10DLC, Retell AI, and Vapi public pricing schedules.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('margin-form');
+      const voiceMinsEl = document.getElementById('voice-mins');
+      const smsCountEl = document.getElementById('sms-count');
+      const retainerEl = document.getElementById('retainer-usd');
+      const capMinsEl = document.getElementById('cap-mins');
+      const a2pEl = document.getElementById('a2p-type');
+      const byokEl = document.getElementById('byok-pass');
+      const emojiEl = document.getElementById('emoji-trap');
+      const tcpaEl = document.getElementById('tcpa-guard');
+
+      const verdictBox = document.getElementById('verdict-box');
+      const kpiCogs = document.getElementById('kpi-cogs');
+      const kpiMargin = document.getElementById('kpi-margin');
+      const kpiPct = document.getElementById('kpi-pct');
+      const kpiA2p = document.getElementById('kpi-a2p');
+      const compBody = document.getElementById('comparison-body');
+      const proposalOut = document.getElementById('proposal-out');
+      const copyBtn = document.getElementById('copy-proposal');
+      const copyStatus = document.getElementById('copy-status');
+
+      const RATES = { retell: 0.125, vapi: 0.115, twilio: 0.095 };
+      const A2P = {
+        ein: { setup: 21.0, monthly: 2.65, label: 'Low-Volume Standard (EIN)' },
+        sole: { setup: 21.5, monthly: 3.15, label: 'Sole Proprietor' },
+        std: { setup: 62.5, monthly: 11.15, label: 'Standard High-Volume (EIN)' }
+      };
+      const PRESETS = {
+        solo: { mins: 220, sms: 250, retainer: 249, cap: 250, byok: false, emoji: false },
+        clinic: { mins: 480, sms: 600, retainer: 449, cap: 500, byok: false, emoji: false },
+        hvac: { mins: 1800, sms: 900, retainer: 299, cap: 300, byok: false, emoji: true }
+      };
+
+      function fmt(n) {
+        return '$' + Number(n).toFixed(2);
+      }
+
+      function getEngine() {
+        const checked = form.querySelector('input[name="engine"]:checked');
+        return checked ? checked.value : 'retell';
+      }
+
+      function render() {
+        const mins = Math.max(0, Number(voiceMinsEl.value) || 0);
+        const sms = Math.max(0, Number(smsCountEl.value) || 0);
+        const retainer = Math.max(1, Number(retainerEl.value) || 349);
+        const cap = Math.max(1, Number(capMinsEl.value) || 300);
+        const a2p = A2P[a2pEl.value] || A2P.ein;
+        const eng = getEngine();
+        const rate = RATES[eng] || 0.125;
+        const byok = byokEl.checked;
+        const segMult = emojiEl.checked ? 3 : 1;
+        const tcpaSafe = tcpaEl.checked;
+
+        const smsUnit = 0.0128 * segMult;
+        const smsCost = sms * smsUnit;
+        const rawVoiceCost = mins * rate;
+        const rawTotalCogs = rawVoiceCost + smsCost + a2p.monthly;
+        const overageMin = Math.max(0, mins - cap);
+        const overageBill = byok ? 0 : overageMin * 0.22;
+        const agencyCogs = byok ? 0 : rawTotalCogs;
+        const netMargin = retainer + overageBill - agencyCogs;
+        const cogsPct = (agencyCogs / retainer) * 100;
+
+        kpiCogs.textContent = fmt(agencyCogs);
+        kpiMargin.textContent = fmt(netMargin);
+        kpiPct.textContent = cogsPct.toFixed(1) + '%';
+        kpiA2p.textContent = fmt(a2p.setup);
+
+        verdictBox.className = 'status-box';
+        if (!tcpaSafe) {
+          verdictBox.classList.add('status-bad');
+          verdictBox.textContent = 'TCPA Warning: Sending automated texts outside 8:00 AM to 9:00 PM local time risks $500-$1,500 per-message fines. Enable quiet-hours queuing.';
+        } else if (!byok && (netMargin < 0 || cogsPct >= 25)) {
+          verdictBox.classList.add('status-bad');
+          verdictBox.textContent = 'Margin Alert (' + cogsPct.toFixed(1) + '% COGS): Switch immediately to Client-Owned BYOK Pass-Through or enforce a ' + cap + '-min cap + $0.22/min overage.';
+        } else if (!byok && (cogsPct >= 15 || emojiEl.checked)) {
+          verdictBox.classList.add('status-warn');
+          verdictBox.textContent = 'Watch Margin (' + cogsPct.toFixed(1) + '% COGS): ' + (emojiEl.checked ? 'UCS-2 emoji mode triples SMS spend; strip emojis to GSM-7! ' : '') + 'Keep 80% cap alert active.';
+        } else {
+          verdictBox.classList.add('status-ok');
+          verdictBox.textContent = byok
+            ? 'Optimal BYOK Margin (100% Net Retainer): Client pays raw carrier spend (' + fmt(rawTotalCogs) + '/mo) directly.'
+            : 'Healthy Margin (' + cogsPct.toFixed(1) + '% COGS): Well below the 15% telecom danger line with TCPA guard active.';
+        }
+
+        const rows = [
+          ['Retell AI + Twilio A2P', '$0.125/min', mins * 0.125 + smsCost + a2p.monthly],
+          ['Vapi AI + Twilio A2P', '$0.115/min', mins * 0.115 + smsCost + a2p.monthly],
+          ['Twilio Voice AI + A2P', '$0.095/min', mins * 0.095 + smsCost + a2p.monthly],
+          ['Client-Owned BYOK Pass-Through', 'Client Direct', 0]
+        ];
+        compBody.innerHTML = '';
+        rows.forEach(function (r) {
+          const tr = document.createElement('tr');
+          const m = retainer - r[2];
+          const pct = ((m / retainer) * 100).toFixed(1) + '%';
+          tr.innerHTML =
+            '<th scope="row">' + r[0] + '</th>' +
+            '<td data-label="Voice Rate">' + r[1] + '</td>' +
+            '<td data-label="Est. Telecom COGS">' + fmt(r[2]) + '</td>' +
+            '<td data-label="Net Retainer Margin">' + fmt(m) + ' (' + pct + ')</td>';
+          compBody.appendChild(tr);
+        });
+
+        const billingClause = byok
+          ? 'Telecom & AI Voice Billing: 100% Client-Owned Pass-Through (client card on Twilio + ' + eng.toUpperCase() + ' sub-account; est. ' + fmt(rawTotalCogs) + '/mo raw carrier spend).'
+          : 'Telecom & AI Voice Pool: Includes up to ' + cap + ' AI voice minutes + ' + sms + ' GSM-7 SMS/mo. Overage billed transparently at $0.22/min (automated alert at 80% and 100% usage).';
+
+        proposalOut.textContent = [
+          'AI VOICE & TCPA-SAFE MISSED-CALL SMS PROPOSAL',
+          '--------------------------------------------',
+          'Setup Fee: $999 USD (includes ' + a2p.label + ' A2P 10DLC registration & webhook build)',
+          'Monthly Retainer: ' + fmt(retainer) + '/mo',
+          billingClause,
+          'TCPA Compliance: Quiet hours locked 8:00 AM to 9:00 PM local time (after-hours queued to 08:05 AM) + automatic STOP opt-out + GSM-7 clean encoding.',
+          'Scope-Guard Terms: 50% deposit via Contra (0% fee) / Payoneer / PayPal Invoice, 2 revision rounds included, extra integrations via written Change Order, 25% kill fee if canceled mid-build.'
+        ].join('\n');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        render();
+      });
+      form.addEventListener('input', render);
+      form.addEventListener('change', render);
+
+      document.querySelectorAll('[data-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const p = PRESETS[btn.getAttribute('data-preset')];
+          if (!p) return;
+          voiceMinsEl.value = p.mins;
+          smsCountEl.value = p.sms;
+          retainerEl.value = p.retainer;
+          capMinsEl.value = p.cap;
+          byokEl.checked = p.byok;
+          emojiEl.checked = p.emoji;
+          render();
+        });
+      });
+
+      copyBtn.addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(proposalOut.textContent);
+          copyStatus.textContent = 'Copied proposal snippet to clipboard.';
+        } catch (err) {
+          copyStatus.textContent = 'Clipboard unavailable; select and copy the text box manually.';
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
