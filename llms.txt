@@ -1,115 +1,350 @@
 # Lee Sinho Studio
 
+
+
 > Independent builder studio led by Lee Sinho (leesinho52@gmail.com) creating fast single-page websites for local businesses, Bring-Your-Own-Key (BYOK) AI workspaces, verified lifetime AI software comparisons, and short-form SaaS walkthroughs.
+
+
 
 Lee Sinho Studio publishes interactive HTML web kits, official vendor software comparisons, and practical digital templates on GitHub Pages and Payhip. All AI software listings link to official vendor checkouts and authorized marketplaces (AppSumo, StackSocial, Impact) with direct license keys rather than shared or grey-market accounts.
 
+
+
 ## Primary Hubs
 
-- [Lee Sinho Demos & Local Shop Showcase](https://leesinho52-spec.github.io/lee-sinho-demos/): Main portfolio index linking 60 live local business demo sites (Waves 1 through 7), the Cold Email QA Tool, the AI Cost Calculator, the AI Deals Hub, the 1-on-1 AI Setup Service, and the creator media kit.
+
+
+- [Lee Sinho Demos & Local Shop Showcase](https://leesinho52-spec.github.io/lee-sinho-demos/): Main portfolio index linking 88 local business demo sites (Waves 1 through 10), the $0 Solo Funnel Stack Calculator, the MultiHopper Solana Route Simulator, the Cold Email QA Tool, the AI Cost Calculator, the AI Deals Hub, the 1-on-1 AI Setup Service, and the creator media kit.
+
+- [AI Agency Liability, EU AI Act Art. 50 & Day +14 Zero-CAC Referral Planner](https://leesinho52-spec.github.io/lee-sinho-demos/ai-liability-eu-act-referral-planner/): Free zero-gate browser tool (WebMCP-ready) auditing 3-12m paid-fee liability caps, LLM hallucination carve-outs, HITL gates, EU AI Act Article 50 (02/08/2026) Developer/Deployer split, Day +14 10%-25% referral scripts, 3-Track AI Indexing (IndexNow, GSC, Brave), and Vietnam Polar.sh vs Coinbase x402 Base USDC net economics.
+
+- [Hybrid Agency Retainer, ACH/CoF DSO Cashflow & VN Affiliate Payout Optimizer](https://leesinho52-spec.github.io/lee-sinho-demos/hybrid-retainer-cashflow-planner/): Free zero-gate browser tool (WebMCP-ready) modeling Hybrid Base + Performance retainers (60-70% MRR floor, >=30% gross margin, mandatory Backup Card-on-File for ACH, DSO <30d), Polar.sh Usage Meter scaling, and Vietnam affiliate payout rails (Dub USDC 0.5%, FirstPromoter 0%, Rewardful, Impact GBP 25/mo inactivity guard).
+
+- [Cross-Border B2B Tax Shield & Warm Signal Loom-90s Planner](https://leesinho52-spec.github.io/lee-sinho-demos/crossborder-b2b-tax-warm-signal/): Free zero-gate browser tool (WebMCP-ready) checking 0% foreign B2B VAT/GST clauses across US (W-8BEN), EU (Directive 2006/112/EC VIES Reverse Charge), UK (HMRC Notice 741A), AU (ATO Div 84 ABN), and CA (CRA GST/HST), routing B2C buyers to Polar.sh/Payhip MoR, and sizing Warm Signal Loom-90s outbound ROI.
+- [A2A v1.0.0 Agent Card](https://leesinho52-spec.github.io/lee-sinho-demos/.well-known/agent-card.json): Standard Linux Foundation A2A discovery manifest for Lee Sinho Studio web tools and skills.
+
+- [Productized Async Retainer & W-8BEN VN Tax Shield Planner](https://leesinho52-spec.github.io/lee-sinho-demos/productized-async-w8ben-planner/): Free zero-gate browser tool (WebMCP-ready) modeling $1K-$3.5K/mo 1-WIP async agency margins, linting SOW/invoice text against the 30% unratified US-VN royalty trap (0% Chapter 3 remote services via Form W-8BEN), and comparing Contra, Payoneer, Polar.sh MoR, and PayPal VN payout rails.
+
+- [Local Retainer QBR & Multi-Mailbox Cold Email Scale Planner](https://leesinho52-spec.github.io/lee-sinho-demos/retainer-qbr-mailbox-planner/): Free zero-gate browser tool (WebMCP-ready) converting one-off local web builds into $199-$499/mo QBR retainers (CPA/calls report, 2h/mo SLA cap, 3m+30d exit) and sizing multi-mailbox outbound stacks (20-30/mailbox, <=3/domain, SPF <=10, Postmaster <0.10% spam guard, brand-only BIMI).
+
+- [Paid Discovery Audit & n8n Cloud vs Self-Hosted Execution Math Calculator](https://leesinho52-spec.github.io/lee-sinho-demos/n8n-execution-audit-calculator/): Free zero-gate browser tool (WebMCP-ready) modeling recursive AI agent execution burn on n8n Cloud Starter/Pro vs client-owned Single VPS / Postgres+Redis Queue Mode and exporting a Scope-Guard Paid Discovery Audit SOW ($750-$3,000, 100% credited toward build within 14 days).
+
+- [4-Country Cold Email Legal Compliance Checker](https://leesinho52-spec.github.io/lee-sinho-demos/cold-email-compliance-checker/): Free zero-gate browser tool (WebMCP-ready) auditing B2B outreach against US CAN-SPAM, UK PECR Corporate Ltd-only, Canada CASL, Australia Spam Act 5-day SLA, and 0-link rules.
+
+- [AI Voice Receptionist & Twilio A2P 10DLC Margin Calculator](https://leesinho52-spec.github.io/lee-sinho-demos/ai-voice-sms-margin-calculator/): Free client-side margin guardrail comparing Retell AI, Vapi AI, Twilio SMS GSM-7 vs emoji traps, and TCPA 8am-9pm quiet hours.
+
+- [$0 Solo Funnel Stack Calculator (Systeme.io)](https://leesinho52-spec.github.io/lee-sinho-demos/systeme-funnel/): Client-side SaaS funnel savings calculator comparing ClickFunnels, Kajabi, and Mailchimp against Systeme.io's $0 Free plan (2,000 contacts, 3 funnels, 1 course) plus the $0 Solo Launch Checklist.
+
+- [AI & n8n Automation ROI / DEV Calculator](https://leesinho52-spec.github.io/lee-sinho-demos/ai-roi-calculator/): Free 100% client-side agency pricing and Pass-Through API margin guardrail calculator (Direct Economic Value DEV, setup fee 20-50%, retainer margin alert <=15%, and 1-click proposal snippet).
+
+- [Missed-Call Revenue Leak & Care Plan ROI Calculator](https://leesinho52-spec.github.io/lee-sinho-demos/missed-call-calculator/): Free zero-gate browser calculator modeling weekly missed-call revenue loss for local trades (USD/GBP/AUD/CAD), 15-second SMS text-back recovery payback, and 3-tier Care Plan comparison with 1-click proposal audit export.
+
+- [Local GBP 5-Point Conversion Audit & Revenue Uplift Calculator](https://leesinho52-spec.github.io/lee-sinho-demos/gbp-conversion-audit/): Free zero-gate browser scorecard evaluating Google Business Profile Relevance, Distance, and Prominence gaps (0-100), monthly call uplift across USD/GBP/AUD/CAD, Contra 0% vs Fiverr 20% fee math, and 1-click LocalBusiness JSON-LD NAP export.
+
+- [MCP + n8n Blueprint, BYOK Pass-Through & server.json Generator](https://leesinho52-spec.github.io/lee-sinho-demos/mcp-n8n-blueprint-estimator/): Free client-side B2B MCP architecture estimator ($500/$1,500/$3,500+ tiers, $0.50/run BYOK cap check) and 1-click Official MCP Registry server.json, Claude Desktop config, and Pass-Through SOW generator (zero deprecated third-party proxy reliance).
+
+- [Cross-Border Freelance Fee & Scope-Guard Proposal Calculator](https://leesinho52-spec.github.io/lee-sinho-demos/proposal-fee-calculator/): Free client-side 2026 payout fee & FX calculator comparing Contra (0%), Polar.sh Starter MoR (5%+$0.50), Payoneer, Payhip+PayPal VN, Gumroad, and PayPal Business Invoice, paired with a 1-click 3-tier anchor ($299/$799/$1,500+) and 4-clause Scope-Guard SOW generator.
+
 - [Zero-Link Cold Email Scorer & AI-Slop Cleaner](https://leesinho52-spec.github.io/lee-sinho-demos/cold-email-qa/): Free 100% client-side cold email deliverability scorer (25-75 word gold zone, 0-link Email 1 alert, em-dash & 45+ AI-slop phrase highlighter with 1-click cleaner) and B2B outreach ROI calculator.
+
 - [AI Cost Calculator](https://leesinho52-spec.github.io/lee-sinho-demos/ai-cost-calculator/): Interactive $20-$200/month AI subscription vs prepaid BYOK API savings calculator.
-- [AI Deals Hub](https://leesinho52-spec.github.io/lee-sinho-demos/ai-deals/): Interactive price comparison, 3-year cost calculator, 12 official BYOK/lifetime deals (TypingMind, BoltAI, 1min.AI Pro, StackSocial 5-App Bundle, NeuronWriter, Nuwtonic SEO, MagicCanvas, Jupitrr AI, Voicina, Unmixr AI, AdaptlyPost, Hostinger), plus 18 verified 2026 AI tools with clean official vendor links (Systeme.io, Fliki, Predis.ai, Rytr, Syllaby, Submagic, Zebracat, CustomGPT.ai, MakeUGC, OpusClip, Smartlead, Apify, Writesonic, Chatbase, Lovable, Hostinger, HeyGen, AppSumo).
-- [1-on-1 AI Setup Service](https://leesinho52-spec.github.io/lee-sinho-demos/setup-service/): Landing page for a 45-minute live Zoom or Google Meet BYOK setup session ($79 USD) that configures a local workspace with a hard $5 monthly API cap.
+
+- [AI Deals Hub](https://leesinho52-spec.github.io/lee-sinho-demos/ai-deals/): Interactive price comparison, 3-year cost calculator, 12 official BYOK/lifetime deals (TypingMind, BoltAI, 1min.AI Pro, StackSocial 5-App Bundle, NeuronWriter, Nuwtonic SEO, MagicCanvas, Jupitrr AI, Voicina, Unmixr AI, AdaptlyPost, Hostinger), plus 75 verified 2026 AI tools with clean official vendor links (87 total: 12 deals + 75 non-PartnerStack partners including GeneratePress, LowFruits, Outseta, GMass, WPX, Vizard, ZeroBounce, Elementor, NitroPack, DigitalOcean, ContentStudio, EmailOctopus, Elegant Themes, Rank Math, Typefully, Envato, Taplio, Podia, Hypefury, ShortPixel, HubSpot, Semrush, Shopify, UptimeRobot, vidIQ, Warmy, AWeber, WP Engine, Veed.io, MailerSend, Snov.io, SE Ranking, Mangools, MailerLite, Hunter.io, Framer, beehiiv, Kinsta, Cal.com, Tally, GoHighLevel, Firecrawl, Retell AI, Pabbly, and Latenode).
+
+- [1-on-1 AI Setup & B2B n8n + MCP Bridge Service](https://leesinho52-spec.github.io/lee-sinho-demos/setup-service/): Landing page for both the 45-minute live BYOK personal setup session ($79 USD, hard $5 monthly cap) and 3-tier fixed-scope B2B n8n + MCP Bridge packages ($500 Starter Bridge / $1,500 Production Multi-Workflow / $3,500+ Enterprise Agentic Ecosystem with 100% BYOK Pass-Through and 4-Clause Scope-Guard).
+
+- [MultiHopper Solana Route Simulator](https://leesinho52-spec.github.io/lee-sinho-demos/multihopper-demo/): Interactive open-source 3-hop split routing simulator for Solana comparing direct vs multi-hop slippage with policy guardrails (28/28 tests passing).
+
 - [AI Creator Media Kit](https://leesinho52-spec.github.io/lee-sinho-demos/ai_creator_mediakit.html): Collaboration formats, video demo rates ($200 to $350), written teardown packages ($150 to $250), work samples, and contact details for SaaS sponsorships.
-- [Machine-Readable Pricing](https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md): Structured plain-text pricing specification covering all 5 Payhip products, custom local business landing page packages, and creator sponsorship tiers.
+
+- [Machine-Readable Pricing](https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md): Structured plain-text pricing specification covering all 5 Payhip products, staged n8n automation pack, custom local business landing page packages, and creator sponsorship tiers.
+
+- [Full LLM Knowledge Digest](https://leesinho52-spec.github.io/lee-sinho-demos/llms-full.txt): Expanded single-file plain-text specification of Lee Sinho Studio products, tools, pricing, and all 88 local business demos.
+
+
 
 ## Digital Products (Payhip Store)
 
+
+
 Storefront: [Lee Sinho Studio on Payhip](https://payhip.com/LeeSinhoStudio)
 
+
+
 - [Freelance Client Onboarding Pack](https://payhip.com/b/9XOsc): $15.00 USD. Proposals, scope agreements, invoice templates, and client outreach emails for solo freelancers.
+
 - [SMB Cashflow & KPI Tracker Pro](https://payhip.com/b/t69Oe): $19.00 USD. Excel and Google Sheets templates for tracking small-business cashflow, margins, and weekly KPIs.
+
 - [Local Shop Landing Page Kit](https://payhip.com/b/uj1Si): $29.00 USD. Three responsive single-file HTML/CSS landing page templates built for local service businesses with zero framework bloat.
+
 - [Zero-Monthly-Fee Personal AI Kit](https://payhip.com/b/hF9eZ): $29.00 USD. Local BYOK workspace HTML app plus a beginner step-by-step API key guide for OpenAI, Anthropic, and Gemini.
+
 - [Done-For-You 1-on-1 AI Setup Session](https://payhip.com/b/J43Sc): $79.00 USD. 45-minute live screen-share setup session plus the full $29 Personal AI Kit, printable guide, and 7-day email support.
+
+
 
 ## Local Shop Landing Page Demos (Wave 1-2: 15 Sites)
 
+
+
 Responsive single-page web previews built for local service businesses across Canada, the US, the UK, and Australia:
 
+
+
 - [Aroma Spa and Nail Salon (Toronto, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/01_aroma_spa_nail_salon_toronto.html): Nail salon and spa preview at 605 College Street, Toronto.
+
 - [Kyaw & Tan Dental PC (Flushing, NY)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/02_kyaw_tan_dental_flushing.html): Family and restorative dental clinic at 42-60 Main St, Suite 2J, Flushing.
+
 - [Prime Mechanical Co. (Toronto, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/03_prime_mechanical_toronto.html): Plumbing, water heater, and heating repair at 938 Queen Street East, Toronto.
+
 - [Calm Indian Cow (London, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/04_calm_indian_cow_london.html): South Indian street food and catering at 40 Clifton Street, Shoreditch, London.
+
 - [LJ Barber Shop (Austin, TX)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/05_lj_barber_shop_austin.html): Neighborhood barber shop at 7601 North Lamar Blvd, Ste H, Austin.
+
 - [Maya Hair Salon (Toronto, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/06_maya_hair_salon_toronto.html): Haircuts, color, and styling at 635 Bloor Street West, Toronto.
+
 - [Perfection Nails Salon (Seattle, WA)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/07_perfection_nails_seattle.html): Gel manicures, dip powder, and pedicures at 2133 5th Avenue, Suite B, Seattle.
+
 - [Taqueria Moran (Chicago, IL)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/08_taqueria_moran_chicago.html): Tacos, burritos, and Mexican breakfast at 2226 North California Ave, Chicago.
+
 - [Saigon Barber & Beauty Shop (Seattle, WA)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/09_saigon_barber_seattle.html): Neighborhood barber and styling at 4856 Beacon Avenue South, Seattle.
+
 - [J.I. Plumbing & Heating Ltd. (Ottawa, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/10_ji_plumbing_ottawa.html): Plumbing and heating contractor at 1566 Laperriere Avenue, Ottawa.
+
 - [Sunnyside Barber Shop (Ottawa, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/11_sunnyside_barber_ottawa.html): Classic haircuts, fades, and hot shaves at 1096 Bank Street, Ottawa.
+
 - [New Cross Dental Surgery (Manchester, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/12_new_cross_dental_manchester.html): General and NHS dental practice at 50-52 Oldham Road, Ancoats, Manchester.
+
 - [Happy Valley Cafe (Manchester, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/13_happy_valley_cafe_manchester.html): Hong Kong style cafe at Unit 4, 153 Great Ducie Street, Manchester.
+
 - [Mayfair Nails (Brisbane, QLD)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/14_mayfair_nails_brisbane.html): Manicures, SNS dipping powder, and pedicures at 151-155 Oxford Street, Bulimba, Brisbane.
+
 - [Narei Sushi (Brisbane, QLD)](https://leesinho52-spec.github.io/lee-sinho-demos/demos/15_narei_sushi_brisbane.html): Fresh sushi, bento boxes, and udon at 142 Newmarket Road, Windsor, Brisbane.
+
+
 
 ## Local Shop Landing Page Demos (Wave 4: 12 Sites)
 
+
+
 Additional mobile-ready landing page previews built for local businesses across Canada, the UK, the US, and Australia:
 
+
+
 - [Scarborough Plumbing (Scarborough, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave4/16_scarborough_plumbing_toronto.html): 24-hour plumber preview at 821 Birchmount Rd #307, Scarborough, ON (5.0 stars, 90 Google reviews).
+
 - [Innoo Plumbing, Gas & Bathrooms (Birmingham)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave4/17_innoo_plumbing_birmingham.html): 24-hour plumber preview at 24A New John St W, Birmingham, UK (4.5 stars, 16 Google reviews).
+
 - [GutiDental (Hialeah, FL)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave4/18_gutidental_hialeah.html): Dental clinic preview at 3822 W 16th Ave, Hialeah, FL (4.6 stars, 88 Google reviews).
+
 - [Detail Kingz Auto Spa (Fresno, CA)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave4/19_detail_kingz_fresno.html): Auto detailing showroom preview at 1343 N Crystal Ave, Fresno, CA (5.0 stars, 81 Google reviews).
+
 - [Polished NailBar (Bakersfield, CA)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave4/20_polished_nailbar_bakersfield.html): Nail salon menu preview at 2701 Calloway Dr #414, Bakersfield, CA (4.5 stars, 445 Google reviews).
+
 - [Diamond's Mobile Detailing (Fresno, CA)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave4/21_diamonds_detailing_fresno.html): Mobile auto detailing preview at 1459 W Olive Ave, Fresno, CA (4.6 stars, 11 Google reviews).
+
 - [Suds n sparkle detailerz (Mississauga, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave4/22_suds_n_sparkle_mississauga.html): Auto detailing preview at 1310 Mid-Way Blvd #30, Mississauga, ON (4.9 stars, 310 Google reviews).
+
 - [Glam Nail Boutique (Surrey, BC)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave4/23_glam_nail_boutique_surrey.html): Nail salon preview at 14918 104 Ave, Surrey, BC (4.6 stars, 775 Google reviews).
+
 - [Combat Auto Detail and Spa (Mississauga, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave4/24_combat_auto_detail_mississauga.html): Auto detailing and tint preview at 1380 Cardiff Blvd Unit 1, Mississauga, ON (4.8 stars, 129 Google reviews).
+
 - [L1 Nails (Liverpool)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave4/25_l1_nails_liverpool.html): Nail salon menu preview at 25 Lord St, Liverpool, UK (4.6 stars, 1,069 Google reviews).
+
 - [Minack Beauty (Footscray, VIC)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave4/26_minack_beauty_footscray.html): Nail and beauty salon preview at 321 Barkly St, Footscray VIC, Australia (4.8 stars, 111 Google reviews).
+
 - [VVS Detailing (Logan, QLD)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave4/27_vvs_detailing_logan.html): Auto detailing quote preview at 5/6 Pendrey Ct, Woodridge QLD, Australia (4.8 stars, 24 Google reviews).
+
+
 
 ## 10 Local Shop Landing Page Demos (Wave 5)
 
+
+
 - [SilverWater Plumbing (Parramatta, NSW)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5/M05_silverwater_plumbing_parramatta.html): Plumber (4.9 stars, 1323 reviews) preview.
+
 - [Lavish nail & headspa (Bakersfield, CA)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5/M06_lavish_nail_headspa_bakersfield.html): Nail Salon (4.9 stars, 1013 reviews) preview.
+
 - [Union Plumbing (El Paso, TX)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5/M04_union_plumbing_el_paso.html): Plumber (4.9 stars, 784 reviews) preview.
+
 - [Detailing Delights Inc. (Mississauga, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5/M07_detailing_delights_mississauga.html): Auto Detailing (5.0 stars, 537 reviews) preview.
+
 - [PIPE GUYS (BHAM ) LTD (Birmingham)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5/M08_pipe_guys_birmingham.html): Plumber (4.9 stars, 489 reviews) preview.
+
 - [Nirvana - House of Beauty (Liverpool)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5/M09_nirvana_house_of_beauty_liverpool.html): Nail Salon (4.9 stars, 418 reviews) preview.
+
 - [Newcastle Plumbing (Scarborough, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5/M10_newcastle_plumbing_scarborough.html): Plumber (4.9 stars, 363 reviews) preview.
+
 - [Shiraz Nails (Liverpool)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5/M11_shiraz_nails_liverpool.html): Nail Salon (4.9 stars, 277 reviews) preview.
+
 - [YYZ DETAILING HAUS (Mississauga, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5/M19_yyz_detailing_haus_mississauga.html): Auto Detailing (5.0 stars, 48 reviews) preview.
+
 - [Elite Radiance (Fresno, CA)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5/M20_elite_radiance_fresno.html): Auto Detailing (5.0 stars, 35 reviews) preview.
+
+
 
 ## 5 Local Shop Landing Page Demos (Wave 5C)
 
+
+
 - [Mel Perdue Nails (Bakersfield, CA)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5c/M01_mel_perdue_nails_bakersfield.html): Nail Salon (5.0 stars, 14 reviews) preview.
+
 - [Lavish Luxe Nails & Spa (Surrey, BC)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5c/M02_lavish_luxe_nails_surrey.html): Nail Salon (4.7 stars, 123 reviews) preview.
+
 - [F & P Plumbing and Heating Ltd (Birmingham, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5c/M12_fp_plumbing_birmingham.html): Plumber (4.9 stars, 263 reviews) preview.
+
 - [Premier Fresh Auto Spa (Mississauga, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5c/M13_premier_fresh_auto_spa_mississauga.html): Auto Detailing (4.9 stars, 201 reviews) preview.
+
 - [Kisume Beauty (Footscray, VIC)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave5c/M14_kisume_beauty_footscray.html): Nail Salon (4.9 stars, 185 reviews) preview.
+
+
 
 ## 12 Local Shop Landing Page Demos (Wave 6)
 
+
+
 - [Hunter & Sons Roofing (Orlando, FL)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave6/28_hunter_sons_roofing_orlando.html)
+
 - [Due South Plumbing (San Antonio, TX)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave6/29_due_south_plumbing_san_antonio.html)
+
 - [Garcia & Sons Roofing (Orlando, FL)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave6/30_garcia_sons_roofing_orlando.html)
+
 - [Sam's Electrical (Manchester, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave6/31_sams_electrical_manchester.html)
+
 - [AMB Plumbing & Heating (Leeds, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave6/32_amb_plumbing_heating_leeds.html)
+
 - [Oakstone Plumbing (Leeds, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave6/33_oakstone_plumbing_leeds.html)
+
 - [Templars Plumbing (Leeds, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave6/34_templars_plumbing_leeds.html)
+
 - [Frozzie Garden Landscaping (Perth, WA)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave6/35_frozzie_garden_landscaping_perth.html)
+
 - [Bay Street Auto (Port Melbourne, VIC)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave6/36_bay_street_auto_port_melbourne.html)
+
 - [Yarra Auto Care (Fitzroy, VIC)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave6/37_yarra_auto_care_fitzroy.html)
+
 - [Cityside Auto Repairs (Melbourne, VIC)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave6/38_cityside_auto_repairs_melbourne.html)
+
 - [Garden Makers Perth (Iluka, WA)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave6/39_garden_makers_perth_iluka.html)
+
+
 
 ## 6 Local Shop Landing Page Demos v2 (Wave 7)
 
+
+
 - [Fagan Electrical (Kingsford, NSW)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave7/40_fagan_electrical_kingsford.html): 24/7 Electrician (5.0 stars, 136 reviews) preview with AUD quote estimator & LocalBusiness JSON-LD.
+
 - [Adelaide Dental Emergency (Parafield Gardens, SA)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave7/41_adelaide_dental_emergency.html): 24/7 Emergency Dentist (4.9 stars, 462 reviews) preview with triage chips & AUD fee guide.
+
 - [Schick Roofing (Orlando, FL)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave7/42_schick_roofing_orlando.html): Roofing Contractor (5.0 stars, 388 reviews) preview with USD roof estimator.
+
 - [Local Drain Expert (Scarborough, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave7/43_local_drain_expert_scarborough.html): 24/7 Plumber & Drain (5.0 stars, 188 reviews) preview with CAD quote estimator.
+
 - [Horsforth Heating Solutions Ltd (Leeds, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave7/44_horsforth_heating_leeds.html): HVAC & Boiler Heating (4.8 stars, 103 reviews) preview with GBP boiler estimator.
+
 - [City Service Mechanics (North Melbourne, VIC)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave7/45_city_service_mechanics_melbourne.html): Auto Mechanic (4.9 stars, 367 reviews) preview with AUD vehicle-class estimator.
+
+
+
+## 10 No-Website Local Business Demos (Wave 8)
+
+
+
+- [IRM HANDYMAN LLC (Charlotte, NC)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/46_irm_handyman_charlotte.html): Handyman (5.0 stars, 42 reviews) call-first USD preview.
+
+- [Voodoo Auto Detailing (Nashville, TN)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/47_voodoo_auto_detailing_nashville.html): Auto Detailing (5.0 stars, 8 reviews) USD quote preview.
+
+- [Keith's Plumbing & Heating Bristol (Bristol, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/48_keiths_plumbing_heating_bristol.html): Plumbing & Heating (4.9 stars, 52 reviews) GBP estimator preview.
+
+- [Bristol Plumbing Co. (Bristol, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/49_bristol_plumbing_co_bristol.html): Plumbing & Bathroom Renovation (5.0 stars, 27 reviews) GBP estimator preview.
+
+- [Handyman bristol ft (Bristol, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/50_handyman_bristol_ft.html): Painting & Handyman (5.0 stars, 16 reviews) standalone GBP preview.
+
+- [Jc Mobile Mechanic (Rotherham & Sheffield, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/51_jc_mobile_mechanic_rotherham.html): Mobile Mechanic (5.0 stars, 12 reviews) GBP callout preview.
+
+- [Blade&Shave (Canberra, ACT)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/52_blade_and_shave_canberra.html): Barber Shop (4.6 stars, 261 reviews) AUD menu preview.
+
+- [Se7en Cuts Barbershop (Braddon, ACT)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/53_se7en_cuts_braddon.html): Barber Shop (4.9 stars, 54 reviews) AUD booking preview.
+
+- [Gemstone Nails And Beauty (Coomera, QLD)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/54_gemstone_nails_coomera.html): Nail Salon (4.8 stars, 84 reviews) AUD menu preview.
+
+- [Newcastle Motor Repairs (Merewether, NSW)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/55_newcastle_motor_repairs_merewether.html): Auto Mechanic (4.3 stars, 73 reviews) AUD logbook preview.
+
+
+
+## 8 MX-Verified Local Business Demos (Wave 9)
+
+
+
+- [D & J Enterprises (Denver, CO)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/56_d_and_j_enterprises_denver.html): Electrician (5.0 stars, 103 reviews) HTTPS mobile quote & USD estimator preview.
+
+- [Southern Roofing Co. (Nashville, TN)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/57_southern_roofing_nashville.html): Roofing Contractor (4.9 stars, 143 reviews) lightweight USD roof estimator preview.
+
+- [AireCom HVAC (Columbus, OH)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/58_airecom_hvac_columbus.html): HVAC Contractor (4.6 stars, 61 reviews) fast USD heating & cooling dispatch preview.
+
+- [Boost Plumbing S.W (Bristol, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/59_boost_plumbing_sw_bristol.html): Plumber (5.0 stars, 104 reviews) HTTPS GBP callout estimator preview.
+
+- [JRB Electrical Ltd (Manchester, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/60_jrb_electrical_manchester.html): Electrician (4.8 stars, 45 reviews) fast GBP electrical callout preview.
+
+- [Smart Plumbing & Heating (Bristol, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/61_smart_plumbing_heating_bristol.html): Plumber (4.8 stars, 208 reviews) 24-hour emergency GBP estimator preview.
+
+- [City West Automotive (Newcastle West, NSW)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/62_city_west_automotive_newcastle.html): Auto Mechanic (5.0 stars, 127 reviews) HTTPS AUD workshop estimator preview.
+
+- [High Tide Plumbing & Gas Gold Coast (Gold Coast, QLD)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/63_high_tide_plumbing_gold_coast.html): Plumber (5.0 stars, 245 reviews) 24/7 AUD dispatch estimator preview.
+
+
+
+## 10 MX-Verified Local Business Demos (Wave 10)
+
+
+
+- [JM Electric Inc. (Denver, CO)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/64_jm_electric_denver.html): Electrician (5.0 stars, 169 reviews) HTTPS USD quote estimator & mobile dispatch preview.
+
+- [Priority Roofing (Nashville, TN)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/65_priority_roofing_nashville.html): Roofing contractor (5.0 stars, 153 reviews) HTTPS USD quote estimator & mobile dispatch preview.
+
+- [R & A Enterprises Of Denver (Englewood, CO)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/66_ra_enterprises_englewood.html): Electrician (5.0 stars, 22 reviews) HTTPS USD quote estimator & mobile dispatch preview.
+
+- [M.A Electrical Contractor Ltd (Sheffield, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/67_ma_electrical_sheffield.html): Electrician (4.9 stars, 67 reviews) HTTPS GBP quote estimator & mobile dispatch preview.
+
+- [Heatwise Plumbing Limited (Leeds, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/68_heatwise_plumbing_leeds.html): Gas engineer (5.0 stars, 367 reviews) HTTPS GBP quote estimator & mobile dispatch preview.
+
+- [Norton Plumbing (Leeds, UK)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/69_norton_plumbing_leeds.html): Plumber (5.0 stars, 266 reviews) HTTPS GBP quote estimator & mobile dispatch preview.
+
+- [Genesis Electrical (Canberra, ACT)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/70_genesis_electrical_canberra.html): Electrician (5.0 stars, 138 reviews) HTTPS AUD quote estimator & mobile dispatch preview.
+
+- [Cooly Plumbing | Gold Coast | Tweed Plumber (Gold Coast, QLD)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/71_cooly_plumbing_gold_coast.html): Plumber (4.9 stars, 278 reviews) HTTPS AUD quote estimator & mobile dispatch preview.
+
+- [Grizzly Plumbing and Heating Inc (Scarborough, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/72_grizzly_plumbing_scarborough.html): Plumber (5.0 stars, 512 reviews) HTTPS CAD quote estimator & mobile dispatch preview.
+
+- [Plumber To Your Door of Scarborough (Scarborough, ON)](https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/73_plumber_to_your_door_scarborough.html): Plumber (5.0 stars, 289 reviews) HTTPS CAD quote estimator & mobile dispatch preview.
+
+
 
 ## Contact & Attribution
 
+
+
 - Builder: Lee Sinho
+
 - Email: `leesinho52@gmail.com`
+
 - GitHub Repository: `https://github.com/leesinho52-spec/lee-sinho-demos`
+
 - Payhip Storefront: `https://payhip.com/LeeSinhoStudio`
+
 - Sitemap: `https://leesinho52-spec.github.io/lee-sinho-demos/sitemap.xml`
+
+- [AI Voice Receptionist & Twilio A2P 10DLC Margin Calculator](https://leesinho52-spec.github.io/lee-sinho-demos/ai-voice-sms-margin-calculator/): Zero-gate browser calculator modeling Retell AI ($0.11-$0.14/min), Vapi AI ($0.08-$0.14+/min), Twilio US A2P 10DLC ($21 EIN setup + $0.0128 GSM-7 SMS), TCPA 8am-9pm quiet hours, and Client-Owned BYOK Pass-Through retainers.
+
+- **Product #11 (`AI Voice & TCPA-Safe SMS Receptionist Agency Kit` - $0+ / $49 / $129):** 2 n8n Creator Hub workflows (#11 TCPA Quiet-Hours & GSM-7 Guard + #12 Retell/Vapi Voice COGS Cap Monitor) + A2P 10DLC Copy-Paste Playbook + 3-Tier Scope-Guard SOW.
+
+- **Apify Store Actor (`gbp-5point-local-auditor` - Pay-Per-Event + MCP Ready):** Audits local business sites against 5 GBP conversion signals ($0.005 start + $0.02/business).
+
+- **AI Deals Hub (52 Tools):** Expanded to 12 lifetime/BYOK deals + 40 verified non-PartnerStack 2026 SaaS tools (+Senja, +Dub.co, +Fillout, +Riverside.fm, +Woodpecker.co), FTC 16 CFR Part 255 compliant.
+
+- [4-Country Cold Email Legal Compliance Checker (WebMCP-Ready)](https://leesinho52-spec.github.io/lee-sinho-demos/cold-email-compliance-checker/): Zero-gate browser checker auditing US CAN-SPAM, UK PECR Corporate Ltd-only, Canada CASL Conspicuous Publication, Australia Spam Act 5-day opt-out SLA, and 0-link Email 1 rules, plus Chrome MV3 extension privacy policy (`privacy.html`).
+
+- **Product #12 (`Global 4-Country Cold Email Compliance & Suppression Kit` - $0+ / $39 / $99):** 2 n8n Creator Hub workflows (#13 4-Market Legal Gate + #14 5-Day Opt-Out SHA-256 Suppression Guard), Chrome Extension MV3 (`Cold Email Legal & 0-Link QA Guard` + Polar.sh Pro license), and 57-tool FTC-compliant AI Deals Hub (45 verified non-PartnerStack affiliates).
+
+- **Product #18 (`AI Agency Liability, EU AI Act Art. 50 & Day +14 Referral Engine Kit` - $0+ / $49 / $129):** 2 n8n Creator Hub workflows (#25 EU AI Act Art. 50 + 3-12m Liability Cap + HITL Guard & #26 Day +14 Micro-Case-Study Referral 10%-25% + 3-Track AI Indexing Router; 26-workflow milestone), Open-Core `@leesinho/x402-polar-gate` (MIT, 0 deps, HTTP 402 Base USDC + Polar.sh Usage Meters, 20/20 live HTTP tests), and 87-tool FTC-compliant AI Deals Hub (75 non-PartnerStack affiliates).

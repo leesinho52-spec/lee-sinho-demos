@@ -1,10 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Primary Hubs (5) -->
+  <!-- Primary Hubs (16) -->
   <url>
     <loc>https://leesinho52-spec.github.io/lee-sinho-demos/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/ai-liability-eu-act-referral-planner/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/hybrid-retainer-cashflow-planner/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/productized-async-w8ben-planner/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/retainer-qbr-mailbox-planner/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/n8n-execution-audit-calculator/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/cold-email-compliance-checker/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/ai-voice-sms-margin-calculator/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/gbp-conversion-audit/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/mcp-n8n-blueprint-estimator/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/systeme-funnel/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/ai-roi-calculator/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/missed-call-calculator/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/proposal-fee-calculator/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://leesinho52-spec.github.io/lee-sinho-demos/cold-email-qa/</loc>
@@ -13,13 +78,18 @@
   </url>
   <url>
     <loc>https://leesinho52-spec.github.io/lee-sinho-demos/ai-deals/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://leesinho52-spec.github.io/lee-sinho-demos/setup-service/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/multihopper-demo/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://leesinho52-spec.github.io/lee-sinho-demos/ai_creator_mediakit.html</loc>
@@ -27,10 +97,20 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Machine-Readable Pricing (1) -->
+  <!-- Machine-Readable Discovery & Pricing (3) -->
   <url>
     <loc>https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/llms-full.txt</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
 
@@ -401,5 +481,105 @@
     <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave8/55_newcastle_motor_repairs_merewether.html</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
+  </url>
+
+  <!-- Wave 9 MX-Verified Local Business Demos (8) -->
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/56_d_and_j_enterprises_denver.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/57_southern_roofing_nashville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/58_airecom_hvac_columbus.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/59_boost_plumbing_sw_bristol.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/60_jrb_electrical_manchester.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/61_smart_plumbing_heating_bristol.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/62_city_west_automotive_newcastle.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave9/63_high_tide_plumbing_gold_coast.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Wave 10 MX-Verified Local Business Demos (10) -->
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/64_jm_electric_denver.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/65_priority_roofing_nashville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/66_ra_enterprises_englewood.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/67_ma_electrical_sheffield.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/68_heatwise_plumbing_leeds.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/69_norton_plumbing_leeds.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/70_genesis_electrical_canberra.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/71_cooly_plumbing_gold_coast.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/72_grizzly_plumbing_scarborough.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave10/73_plumber_to_your_door_scarborough.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leesinho52-spec.github.io/lee-sinho-demos/crossborder-b2b-tax-warm-signal/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>

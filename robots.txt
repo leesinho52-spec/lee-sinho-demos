@@ -1,6 +1,6 @@
 # Robots policy for Lee Sinho Studio (https://leesinho52-spec.github.io/lee-sinho-demos/)
-# Allow standard search engines and AI search discovery crawlers full access to public pages,
-# demos, llms.txt, and pricing.md.
+# Search Discovery & User-Triggered Retrieval Crawlers: FULL ACCESS to public hubs,
+# local business demos, /llms.txt, /llms-full.txt, and /pricing.md.
 
 User-agent: *
 Allow: /
@@ -17,6 +17,10 @@ Allow: /
 User-agent: Claude-SearchBot
 Allow: /
 
+# Meta Search & Web Indexer
+User-agent: meta-webindexer
+Allow: /
+
 # User-Triggered Retrieval Agents
 User-agent: ChatGPT-User
 Allow: /
@@ -27,4 +31,8 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
+# Machine-Readable Discovery Endpoints
+# https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt
+# https://leesinho52-spec.github.io/lee-sinho-demos/llms-full.txt
+# https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md
 Sitemap: https://leesinho52-spec.github.io/lee-sinho-demos/sitemap.xml
