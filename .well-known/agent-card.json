@@ -1,0 +1,107 @@
+{
+  "protocolVersion": "1.0.0",
+  "name": "Lee Sinho Studio Agentic Discovery Hub",
+  "description": "Zero-gate B2B automation calculators, EU AI Act Art. 50 liability guards, Day +14 referral kits, x402+Polar rails, 5-market tax checks, local GBP audits, and n8n Creator Hub templates.",
+  "url": "https://leesinho52-spec.github.io/lee-sinho-demos/",
+  "provider": {
+    "organization": "Lee Sinho Studio",
+    "url": "https://leesinho52-spec.github.io/lee-sinho-demos/"
+  },
+  "version": "3.0.0",
+  "documentationUrl": "https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt",
+  "pricingUrl": "https://leesinho52-spec.github.io/lee-sinho-demos/pricing.md",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "webMcpTools": true,
+    "staticDiscovery": true
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
+  "skills": [
+    {
+      "id": "ai-liability-eu-act-referral-planner",
+      "name": "AI Agency Liability, EU AI Act Art. 50 & Day +14 Zero-CAC Referral Planner",
+      "description": "Audits 3-12 month AI agency liability caps, LLM hallucination carve-outs, HITL approval gates, EU AI Act Article 50 (effective 2026-08-02) Developer/Deployer split, Day +14 10%-25% zero-CAC referral notes, 3-Track AI Search Indexing, and Vietnam Polar.sh vs x402 Base USDC net economics.",
+      "tags": [
+        "eu-ai-act",
+        "liability-cap",
+        "hitl",
+        "day14-referral",
+        "x402",
+        "3track-indexing",
+        "webmcp"
+      ],
+      "url": "https://leesinho52-spec.github.io/lee-sinho-demos/ai-liability-eu-act-referral-planner/"
+    },
+    {
+      "id": "hybrid-retainer-cashflow-planner",
+      "name": "Hybrid Agency Retainer, ACH/CoF DSO Cashflow & VN Affiliate Payout Optimizer",
+      "description": "Models Hybrid Base + Performance agency retainers (60-70% recurring floor, >=30% gross margin, mandatory Backup Card-on-File for ACH, DSO <30d), evaluates Polar.sh Usage Meters, and ranks VN affiliate payout rails with Impact GBP 25/mo dormancy alerts.",
+      "tags": [
+        "hybrid-retainer",
+        "ach-cof",
+        "dso",
+        "polar-meters",
+        "vn-payout",
+        "webmcp"
+      ],
+      "url": "https://leesinho52-spec.github.io/lee-sinho-demos/hybrid-retainer-cashflow-planner/"
+    },
+    {
+      "id": "crossborder-b2b-tax-warm-signal",
+      "name": "5-Market Cross-Border B2B Tax & Warm Signal Loom-90s Planner",
+      "description": "Checks 0% foreign B2B VAT/GST invoice clauses across US, EU, UK, AU, and CA, enforces Polar.sh/Payhip MoR for B2C, and scores warm-signal outbound.",
+      "tags": [
+        "tax",
+        "vat-reverse-charge",
+        "w8ben",
+        "warm-signal",
+        "webmcp"
+      ],
+      "url": "https://leesinho52-spec.github.io/lee-sinho-demos/crossborder-b2b-tax-warm-signal/"
+    },
+    {
+      "id": "productized-async-w8ben-planner",
+      "name": "Productized Async Retainer & W-8BEN Tax Shield Planner",
+      "description": "Models 1-WIP async retainer margins ($1K-$3.5K/mo), pause-credit math, and US-VN Form W-8BEN 0% foreign-source service protection.",
+      "tags": [
+        "async-retainer",
+        "w8ben",
+        "pricing",
+        "webmcp"
+      ],
+      "url": "https://leesinho52-spec.github.io/lee-sinho-demos/productized-async-w8ben-planner/"
+    },
+    {
+      "id": "n8n-mcp-bridge-starter",
+      "name": "Official MCP Registry & n8n Native Bridge Blueprint",
+      "description": "Generates Official MCP Registry server.json manifests, claude_desktop_config.json, and fixed-scope B2B n8n+MCP pricing ($500-$3,500+).",
+      "tags": [
+        "mcp",
+        "n8n",
+        "server-json",
+        "byok"
+      ],
+      "url": "https://leesinho52-spec.github.io/lee-sinho-demos/mcp-n8n-blueprint-estimator/"
+    },
+    {
+      "id": "gbp-conversion-audit",
+      "name": "Local GBP 5-Point Conversion Audit & LocalBusiness JSON-LD",
+      "description": "Scores Google Business Profile conversion gaps across US/UK/AU/CA trades and outputs LocalBusiness JSON-LD.",
+      "tags": [
+        "local-seo",
+        "gbp",
+        "json-ld",
+        "agency"
+      ],
+      "url": "https://leesinho52-spec.github.io/lee-sinho-demos/gbp-conversion-audit/"
+    }
+  ]
+}
