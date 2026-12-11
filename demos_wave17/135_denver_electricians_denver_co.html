@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Denver Electricians | Fast Mobile Quote Preview (Denver, CO)</title>
+  <meta name="description" content="Private mobile quote & Google Business Profile speed preview built for Denver Electricians in Denver, CO.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Electrician", "name": "Denver Electricians", "telephone": "+1 303-951-8006", "address": {"@type": "PostalAddress", "streetAddress": "1093 S Federal Blvd", "addressLocality": "Denver, CO", "addressCountry": "US"}, "areaServed": "Denver, CO", "url": "https://leesinho52-spec.github.io/lee-sinho-demos/demos_wave17/135_denver_electricians_denver_co.html"}</script>
+  <style>
+    :root { --bg:#0b1220; --card:#131f35; --ink:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --ok:#10b981; --border:#243554; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:920px; margin:0 auto; padding:22px 16px 52px; }
+    .pill { display:inline-block; background:#064e3b; color:#d1fae5; font-size:0.8rem; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 8px; font-size:clamp(1.6rem,3.2vw,2.3rem); line-height:1.18; }
+    .sub { color:var(--muted); margin:0 0 18px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px 18px; border-radius:10px; font-weight:700; text-decoration:none; border:0; cursor:pointer; }
+    .btn-call { background:var(--ok); color:#042f2e; }
+    .btn-quote { background:var(--accent); color:#082f49; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width:740px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+    .card h2 { margin:0 0 10px; font-size:1.15rem; }
+    .score { font-size:1.8rem; font-weight:800; color:var(--accent); }
+    ul { margin:8px 0 0; padding-left:18px; color:#cbd5e1; }
+    li { margin-bottom:6px; }
+    label { display:block; font-size:0.88rem; font-weight:600; margin:10px 0 4px; }
+    select, input { width:100%; min-height:44px; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--ink); font:inherit; }
+    .est-box { margin-top:14px; padding:12px; border-radius:10px; background:#0f2942; border:1px solid var(--accent); font-weight:700; }
+    footer { margin-top:26px; font-size:0.84rem; color:var(--muted); border-top:1px solid var(--border); padding-top:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="pill">Private Speed &amp; Conversion Preview (Noindex)</span>
+    <h1>Denver Electricians</h1>
+    <p class="sub">Electrician serving Denver, CO  |  1093 S Federal Blvd, Denver, CO 80219, United States</p>
+    <div class="cta-row">
+      <a class="btn btn-call" href="tel:+13039518006">Tap to Call +1 303-951-8006</a>
+      <a class="btn btn-quote" href="#estimator">Instant USD Job Estimator</a>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Live GBP 5-Point Conversion Audit</h2>
+        <div class="score">65 / 100</div>
+        <p style="font-size:0.9rem; color:#94a3b8; margin:4px 0 8px;">Measured on your live site (341.5 KB HTML, 1.73s response):</p>
+        <ul>
+          <li>Heavy or slow initial mobile HTML load (1.73s response, 341.5 KB raw HTML)</li>
+          <li>No instant online booking widget or UTM-tracked Google Business Profile booking link detected</li>
+        </ul>
+      </section>
+
+      <section id="estimator" class="card">
+        <h2>Instant Mobile Service Estimator (USD)</h2>
+        <label for="jobTier">Service Urgency</label>
+        <select id="jobTier">
+          <option value="180">Standard Inspection / Diagnostic</option>
+          <option value="390">Same-Day Repair / Replacement</option>
+          <option value="850">Full System / Priority Upgrade</option>
+        </select>
+        <label for="afterHours">Time Window</label>
+        <select id="afterHours">
+          <option value="1">Standard Business Hours (1.0x)</option>
+          <option value="1.25">After-Hours / Weekend Emergency (1.25x)</option>
+        </select>
+        <div id="estOut" class="est-box" aria-live="polite">Estimated Range: $180 to $235 USD</div>
+      </section>
+    </div>
+
+    <footer>
+      Private lightweight mobile preview prepared by Lee Sinho Studio for Denver Electricians (Denver, CO). Loads under 12 KB with clean LocalBusiness JSON-LD parity and zero monthly builder lock-in.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const sym = "$";
+      const curr = "USD";
+      const tierEl = document.getElementById("jobTier");
+      const hrsEl = document.getElementById("afterHours");
+      const outEl = document.getElementById("estOut");
+      function updateEst() {
+        const base = Number(tierEl.value || 180);
+        const mult = Number(hrsEl.value || 1);
+        const low = Math.round(base * mult);
+        const high = Math.round(low * 1.3);
+        outEl.textContent = "Estimated Range: " + sym + low + " to " + sym + high + " " + curr;
+      }
+      tierEl.addEventListener("change", updateEst);
+      hrsEl.addEventListener("change", updateEst);
+      updateEst();
+    })();
+  </script>
+</body>
+</html>
