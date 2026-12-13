@@ -6,7 +6,7 @@
 
 
 
-> Updated: 2026-12-11 | Canonical: https://leesinho52-spec.github.io/lee-sinho-demos/ | Contact: leesinho52@gmail.com
+> Updated: 2026-12-13 | Canonical: https://leesinho52-spec.github.io/lee-sinho-demos/ | Contact: leesinho52@gmail.com
 
 
 
@@ -141,7 +141,7 @@ Lee Sinho Studio publishes interactive HTML web kits, official vendor software c
 
 
 
-- [MultiHopper Solana Route Simulator](https://leesinho52-spec.github.io/lee-sinho-demos/multihopper-demo/): Interactive open-source 3-hop split routing simulator for Solana comparing direct vs multi-hop slippage with policy guardrails (28/28 tests passing).
+- [MultiHopper Solana Route Simulator](https://leesinho52-spec.github.io/lee-sinho-demos/multihopper-demo/): Interactive open-source 3-hop split routing simulator for Solana comparing direct vs multi-hop slippage with policy guardrails (28/28 tests passing; live MIT repo: https://github.com/leesinho52-spec/multihopper-solana-router).
 
 
 
@@ -673,7 +673,7 @@ Additional mobile-ready landing page previews built for local businesses across 
 
 
 
-> Last updated: 2026-12-11
+> Last updated: 2026-12-13
 
 
 
@@ -1117,7 +1117,7 @@ All prices below are flat one-time fees unless explicitly marked as revenue-shar
 
 
 
-- MultiHopper Solana 3-Hop Split Route Simulator (Open Source): https://leesinho52-spec.github.io/lee-sinho-demos/multihopper-demo/
+- MultiHopper Solana 3-Hop Split Route Simulator (Open Source, MIT Repo `https://github.com/leesinho52-spec/multihopper-solana-router`): https://leesinho52-spec.github.io/lee-sinho-demos/multihopper-demo/
 
 
 
