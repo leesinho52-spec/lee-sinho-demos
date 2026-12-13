@@ -4,6 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MultiHopper Solana Route Simulator | solana-agent-kit v2 + MCP</title>
+  <meta name="description" content="Deterministic 3-hop split route simulator, TRM compliance budget controller, and MCP tool inspector for solana-agent-kit v2." />
+  <link rel="canonical" href="https://leesinho52-spec.github.io/lee-sinho-demos/multihopper-demo/" />
+  <link rel="alternate" type="text/plain" title="LLM Context Guide" href="https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MultiHopper Solana Route Simulator",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "url": "https://leesinho52-spec.github.io/lee-sinho-demos/multihopper-demo/",
+    "codeRepository": "https://github.com/leesinho52-spec/multihopper-solana-router",
+    "license": "https://github.com/leesinho52-spec/multihopper-solana-router/blob/main/LICENSE",
+    "dateModified": "2026-12-13",
+    "description": "Deterministic 3-hop split routing simulator, TRM screening budget controller, and MCP tool inspector for solana-agent-kit v2.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Lee Sinho Studio",
+      "url": "https://leesinho52-spec.github.io/lee-sinho-demos/"
+    }
+  }
+  </script>
   <style>
     :root {
       --bg: #070b12;
@@ -144,6 +171,32 @@
     .btn-primary:hover {
       background: linear-gradient(135deg, #2ef8a4, #0fd39b);
       border-color: transparent;
+    }
+
+    a.btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-links {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+
+    .footer-links a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--mint);
+      text-decoration: underline;
     }
 
     .layout {
@@ -554,6 +607,8 @@
         </div>
       </div>
       <div class="top-actions">
+        <a class="btn" href="https://github.com/leesinho52-spec/multihopper-solana-router" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a class="btn" href="https://leesinho52-spec.github.io/lee-sinho-demos/">All Demos</a>
         <span id="networkPill" class="pill">DEVNET (mh_test_)</span>
         <span id="guardPill" class="pill pass">GUARD PASS</span>
         <button id="resetBtn" class="btn" type="button">Reset</button>
@@ -729,6 +784,12 @@
     <p class="footer-note">
       Self-contained zero-CDN simulator matching src/optimizer.ts, src/guards.ts, and src/plugin.ts. All mainnet examples use dryRun: true by default and placeholder addresses.
     </p>
+    <nav class="footer-links" aria-label="Repository and discovery links">
+      <a href="https://github.com/leesinho52-spec/multihopper-solana-router" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      <a href="https://github.com/leesinho52-spec/multihopper-solana-router/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      <a href="https://leesinho52-spec.github.io/lee-sinho-demos/">Lee Sinho Demos</a>
+      <a href="https://leesinho52-spec.github.io/lee-sinho-demos/llms.txt">llms.txt</a>
+    </nav>
   </div>
 
   <script>
